@@ -27,7 +27,7 @@ class ResumeEditPage extends StatefulWidget {
   State<ResumeEditPage> createState() => _ResumeEditPageState();
 }
 
-class _ResumeEditPageState extends State<ResumeEditPage> {
+class _ResumeEditPageState extends State<ResumeEditPage> with TickerProviderStateMixin {
   late Resume _resume;
   PersonalInfo? _personalInfo;
   List<Experience> _experiences = [];
@@ -40,16 +40,50 @@ class _ResumeEditPageState extends State<ResumeEditPage> {
   
   bool _isLoading = true;
   bool _hasUnsavedChanges = false;
+  bool _isProgressExpanded = false;
   final Uuid _uuid = const Uuid();
   
   // Stream subscriptions
   StreamSubscription<List<Skill>>? _skillsSubscription;
   StreamSubscription<List<Hobby>>? _hobbiesSubscription;
+  
+  // Animation controllers
+  late AnimationController _progressAnimationController;
+  late AnimationController _cardAnimationController;
+  late AnimationController _expandAnimationController;
+  late Animation<double> _progressAnimation;
+  late Animation<double> _cardAnimation;
+  late Animation<double> _expandAnimation;
 
   @override
   void initState() {
     super.initState();
     print('ResumeEditPage: Initializing with resume ID: ${widget.resumeId}');
+    
+    // Initialize animations
+    _progressAnimationController = AnimationController(
+      duration: const Duration(milliseconds: 1500),
+      vsync: this,
+    );
+    _cardAnimationController = AnimationController(
+      duration: const Duration(milliseconds: 300),
+      vsync: this,
+    );
+    _expandAnimationController = AnimationController(
+      duration: const Duration(milliseconds: 300),
+      vsync: this,
+    );
+    
+    _progressAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(parent: _progressAnimationController, curve: Curves.easeInOut),
+    );
+    _cardAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(parent: _cardAnimationController, curve: Curves.easeOut),
+    );
+    _expandAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(parent: _expandAnimationController, curve: Curves.easeInOut),
+    );
+    
     _loadResumeData();
   }
 
@@ -57,6 +91,9 @@ class _ResumeEditPageState extends State<ResumeEditPage> {
   void dispose() {
     _skillsSubscription?.cancel();
     _hobbiesSubscription?.cancel();
+    _progressAnimationController.dispose();
+    _cardAnimationController.dispose();
+    _expandAnimationController.dispose();
     super.dispose();
   }
 
@@ -128,6 +165,7 @@ class _ResumeEditPageState extends State<ResumeEditPage> {
                 _skills = skills;
                 _isLoading = false;
               });
+              _startAnimations();
             }
           }, onError: (error) {
             print('ResumeEditPage: Error in skills stream: $error');
@@ -136,6 +174,7 @@ class _ResumeEditPageState extends State<ResumeEditPage> {
                 _skills = [];
                 _isLoading = false;
               });
+              _startAnimations();
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(content: Text('Error loading skills: $error')),
               );
@@ -150,6 +189,7 @@ class _ResumeEditPageState extends State<ResumeEditPage> {
             _skills = [];
             _isLoading = false;
           });
+          _startAnimations();
         }
       }
 
@@ -201,10 +241,28 @@ class _ResumeEditPageState extends State<ResumeEditPage> {
         setState(() {
           _isLoading = false;
         });
+        _startAnimations();
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('Error loading resume: $e')),
         );
       }
+    }
+  }
+
+  void _startAnimations() {
+    _progressAnimationController.forward();
+    _cardAnimationController.forward();
+  }
+
+  void _toggleProgressExpansion() {
+    setState(() {
+      _isProgressExpanded = !_isProgressExpanded;
+    });
+    
+    if (_isProgressExpanded) {
+      _expandAnimationController.forward();
+    } else {
+      _expandAnimationController.reverse();
     }
   }
 
@@ -388,40 +446,110 @@ class _ResumeEditPageState extends State<ResumeEditPage> {
     return ((completedSections / totalSections) * 100).round();
   }
 
+  String _getCompletionMessage() {
+    final percentage = _getCompletionPercentage();
+    if (percentage == 0) return 'Start building your resume!';
+    if (percentage < 30) return 'Great start! Keep going!';
+    if (percentage < 60) return 'You\'re making good progress!';
+    if (percentage < 90) return 'Almost there! Just a few more sections.';
+    return 'Excellent! Your resume is nearly complete!';
+  }
+
+  List<String> _getNextSteps() {
+    final steps = <String>[];
+    if (_personalInfo == null) steps.add('Add your contact information');
+    if (_experiences.isEmpty) steps.add('Include your work experience');
+    if (_education.isEmpty) steps.add('Add your education background');
+    if (_skills.isEmpty) steps.add('List your key skills');
+    if (_projects.isEmpty) steps.add('Showcase your projects');
+    if (_certifications.isEmpty) steps.add('Add relevant certifications');
+    if (_hobbies.isEmpty) steps.add('Include personal interests');
+    return steps.take(3).toList(); // Show only top 3 next steps
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     
     if (_isLoading) {
       return Scaffold(
-        appBar: AppBar(
-          title: const Text('Edit Resume'),
-        ),
-        body: const Center(
-          child: CircularProgressIndicator(),
+        backgroundColor: theme.colorScheme.surface,
+        body: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              CircularProgressIndicator(
+                color: theme.colorScheme.primary,
+              ),
+              const SizedBox(height: 16),
+              Text(
+                'Loading your resume...',
+                style: theme.textTheme.bodyLarge?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ],
+          ),
         ),
       );
     }
 
     return Scaffold(
+      backgroundColor: theme.colorScheme.surface,
       appBar: AppBar(
+        backgroundColor: theme.colorScheme.surface,
+        elevation: 0,
         leading: IconButton(
           onPressed: () => Navigator.of(context).pop(),
-          icon: const Icon(Icons.arrow_back),
+          icon: Icon(
+            Icons.arrow_back_ios_new,
+            color: theme.colorScheme.onSurface,
+          ),
           tooltip: 'Back',
         ),
-        title: Text(_resume.title),
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              _resume.title,
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            Text(
+              'Resume Builder',
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ],
+        ),
         actions: [
           if (_hasUnsavedChanges)
-            TextButton(
-              onPressed: _saveResume,
-              child: const Text('Save'),
+            Container(
+              margin: const EdgeInsets.only(right: 8),
+              child: ElevatedButton.icon(
+                onPressed: _saveResume,
+                icon: const Icon(Icons.save, size: 18),
+                label: const Text('Save'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: theme.colorScheme.primary,
+                  foregroundColor: theme.colorScheme.onPrimary,
+                  elevation: 0,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                ),
+              ),
             ),
           IconButton(
             onPressed: () {
               context.push(RouteConstants.resumePreviewWithId(widget.resumeId));
             },
-            icon: const Icon(Icons.preview),
+            icon: Icon(
+              Icons.preview,
+              color: theme.colorScheme.onSurface,
+            ),
             tooltip: 'Preview Resume',
           ),
         ],
@@ -429,238 +557,433 @@ class _ResumeEditPageState extends State<ResumeEditPage> {
       body: SafeArea(
         child: Column(
           children: [
-            // Progress indicator
-          Container(
-            padding: const EdgeInsets.all(16),
-            color: theme.colorScheme.surfaceVariant,
-            child: Column(
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      'Resume Completion',
-                      style: theme.textTheme.titleMedium,
+            // Enhanced Progress Section with Expandable Next Steps
+            AnimatedBuilder(
+              animation: _progressAnimation,
+              builder: (context, child) {
+                return Container(
+                  margin: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        theme.colorScheme.primaryContainer,
+                        theme.colorScheme.primaryContainer.withOpacity(0.8),
+                      ],
                     ),
-                    Text(
-                      '${_getCompletionPercentage()}%',
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        color: theme.colorScheme.primary,
-                        fontWeight: FontWeight.bold,
+                    borderRadius: BorderRadius.circular(16),
+                    boxShadow: [
+                      BoxShadow(
+                        color: theme.colorScheme.shadow.withOpacity(0.1),
+                        blurRadius: 10,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  child: Material(
+                    color: Colors.transparent,
+                    child: InkWell(
+                      onTap: _toggleProgressExpansion,
+                      borderRadius: BorderRadius.circular(16),
+                      child: Padding(
+                        padding: const EdgeInsets.all(20),
+                        child: Column(
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        'Resume Progress',
+                                        style: theme.textTheme.titleMedium?.copyWith(
+                                          fontWeight: FontWeight.bold,
+                                          color: theme.colorScheme.onPrimaryContainer,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        _getCompletionMessage(),
+                                        style: theme.textTheme.bodyMedium?.copyWith(
+                                          color: theme.colorScheme.onPrimaryContainer.withOpacity(0.8),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                Row(
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.all(12),
+                                      decoration: BoxDecoration(
+                                        color: theme.colorScheme.primary,
+                                        shape: BoxShape.circle,
+                                      ),
+                                      child: Text(
+                                        '${_getCompletionPercentage()}%',
+                                        style: theme.textTheme.titleMedium?.copyWith(
+                                          color: theme.colorScheme.onPrimary,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    AnimatedRotation(
+                                      turns: _isProgressExpanded ? 0.5 : 0.0,
+                                      duration: const Duration(milliseconds: 300),
+                                      child: Icon(
+                                        Icons.keyboard_arrow_down,
+                                        color: theme.colorScheme.onPrimaryContainer,
+                                        size: 24,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 16),
+                            Stack(
+                              children: [
+                                Container(
+                                  height: 8,
+                                  decoration: BoxDecoration(
+                                    color: theme.colorScheme.onPrimaryContainer.withOpacity(0.3),
+                                    borderRadius: BorderRadius.circular(4),
+                                  ),
+                                ),
+                                AnimatedContainer(
+                                  duration: const Duration(milliseconds: 500),
+                                  height: 8,
+                                  width: MediaQuery.of(context).size.width * 0.7 * (_getCompletionPercentage() / 100),
+                                  decoration: BoxDecoration(
+                                    color: theme.colorScheme.primary,
+                                    borderRadius: BorderRadius.circular(4),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            
+                            // Expandable Next Steps Section
+                            if (_getCompletionPercentage() < 100)
+                              AnimatedBuilder(
+                                animation: _expandAnimation,
+                                builder: (context, child) {
+                                  return SizeTransition(
+                                    sizeFactor: _expandAnimation,
+                                    child: FadeTransition(
+                                      opacity: _expandAnimation,
+                                      child: Column(
+                                        children: [
+                                          const SizedBox(height: 16),
+                                          Container(
+                                            padding: const EdgeInsets.all(16),
+                                            decoration: BoxDecoration(
+                                              color: theme.colorScheme.primary.withOpacity(0.1),
+                                              borderRadius: BorderRadius.circular(12),
+                                              border: Border.all(
+                                                color: theme.colorScheme.primary.withOpacity(0.2),
+                                                width: 1,
+                                              ),
+                                            ),
+                                            child: Column(
+                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              children: [
+                                                Row(
+                                                  children: [
+                                                    Icon(
+                                                      Icons.lightbulb_outline,
+                                                      color: theme.colorScheme.onPrimaryContainer,
+                                                      size: 20,
+                                                    ),
+                                                    const SizedBox(width: 8),
+                                                    Text(
+                                                      'Next Steps',
+                                                      style: theme.textTheme.titleSmall?.copyWith(
+                                                        fontWeight: FontWeight.bold,
+                                                        color: theme.colorScheme.onPrimaryContainer,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                                const SizedBox(height: 12),
+                                                ..._getNextSteps().map((step) => Padding(
+                                                  padding: const EdgeInsets.only(bottom: 8),
+                                                  child: Row(
+                                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                                    children: [
+                                                      Container(
+                                                        margin: const EdgeInsets.only(top: 6),
+                                                        width: 6,
+                                                        height: 6,
+                                                        decoration: BoxDecoration(
+                                                          color: theme.colorScheme.primary,
+                                                          shape: BoxShape.circle,
+                                                        ),
+                                                      ),
+                                                      const SizedBox(width: 12),
+                                                      Expanded(
+                                                        child: Text(
+                                                          step,
+                                                          style: theme.textTheme.bodyMedium?.copyWith(
+                                                            color: theme.colorScheme.onPrimaryContainer.withOpacity(0.9),
+                                                            height: 1.4,
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                )),
+                                              ],
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
+                          ],
+                        ),
                       ),
                     ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                LinearProgressIndicator(
-                  value: _getCompletionPercentage() / 100,
-                  backgroundColor: theme.colorScheme.outline.withOpacity(0.2),
-                  valueColor: AlwaysStoppedAnimation<Color>(
-                    theme.colorScheme.primary,
                   ),
-                ),
-              ],
+                );
+              },
             ),
-          ),
-          
-          // Sections list
-          Expanded(
-            child: ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                _buildSectionCard(
-                  'Personal Information',
-                  'Add your contact details and professional summary',
-                  Icons.person,
-                  _personalInfo != null,
-                  () => _navigateToSection('personal_info'),
-                ),
-                const SizedBox(height: 16),
-                
-                _buildSectionCard(
-                  'Work Experience',
-                  'Add your professional work history',
-                  Icons.work,
-                  _experiences.isNotEmpty,
-                  () => _navigateToSection('experience'),
-                  itemCount: _experiences.length,
-                ),
-                const SizedBox(height: 16),
-                
-                _buildSectionCard(
-                  'Education',
-                  'Add your educational background',
-                  Icons.school,
-                  _education.isNotEmpty,
-                  () => _navigateToSection('education'),
-                  itemCount: _education.length,
-                ),
-                const SizedBox(height: 16),
-                
-                _buildSectionCard(
-                  'Skills',
-                  'Add your technical and soft skills',
-                  Icons.psychology,
-                  _skills.isNotEmpty,
-                  () => _navigateToSection('skills'),
-                  itemCount: _skills.length,
-                ),
-                const SizedBox(height: 16),
-                
-                _buildSectionCard(
-                  'Projects',
-                  'Showcase your projects and achievements',
-                  Icons.folder,
-                  _projects.isNotEmpty,
-                  () => _navigateToSection('projects'),
-                  itemCount: _projects.length,
-                ),
-                const SizedBox(height: 16),
-                
-                _buildSectionCard(
-                  'Certifications',
-                  'Add your professional certifications',
-                  Icons.verified,
-                  _certifications.isNotEmpty,
-                  () => _navigateToSection('certifications'),
-                  itemCount: _certifications.length,
-                ),
-                const SizedBox(height: 16),
-                
-                _buildSectionCard(
-                  'Hobbies',
-                  'Add your hobbies and interests',
-                  Icons.sports_esports,
-                  _hobbies.isNotEmpty,
-                  () => _navigateToSection('hobbies'),
-                  itemCount: _hobbies.length,
-                ),
-                const SizedBox(height: 16),
-                
-                _buildSectionCard(
-                  'Custom Sections',
-                  'Add additional sections as needed',
-                  Icons.add_circle_outline,
-                  _customSections.isNotEmpty,
-                  () {
-                    // TODO: Navigate to custom sections
-                  },
-                  itemCount: _customSections.length,
-                  comingSoon: true,
-                ),
-              ],
+            
+            // Sections Grid
+            Expanded(
+              child: AnimatedBuilder(
+                animation: _cardAnimation,
+                builder: (context, child) {
+                  return Transform.scale(
+                    scale: 0.8 + (0.2 * _cardAnimation.value),
+                    child: Opacity(
+                      opacity: _cardAnimation.value,
+                      child: GridView.builder(
+                        padding: const EdgeInsets.all(16),
+                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          childAspectRatio: 1.1,
+                          crossAxisSpacing: 12,
+                          mainAxisSpacing: 12,
+                        ),
+                        itemCount: 8, // 7 sections + 1 custom
+                        itemBuilder: (context, index) {
+                          return _buildModernSectionCard(index);
+                        },
+                      ),
+                    ),
+                  );
+                },
+              ),
             ),
-          ),
-        ],
+          ],
         ),
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _saveResume,
         icon: const Icon(Icons.save),
         label: const Text('Save Resume'),
+        backgroundColor: theme.colorScheme.primary,
+        foregroundColor: theme.colorScheme.onPrimary,
+        elevation: 4,
       ),
     );
   }
 
-  Widget _buildSectionCard(
-    String title,
-    String description,
-    IconData icon,
-    bool isCompleted,
-    VoidCallback onTap, {
-    int? itemCount,
-    bool comingSoon = false,
-  }) {
+  Widget _buildModernSectionCard(int index) {
     final theme = Theme.of(context);
-    
+    final sections = [
+      {
+        'title': 'Personal Info',
+        'icon': Icons.person_outline,
+        'color': Colors.blue,
+        'completed': _personalInfo != null,
+        'count': null,
+        'onTap': () => _navigateToSection('personal_info'),
+        'description': 'Contact & Summary',
+      },
+      {
+        'title': 'Experience',
+        'icon': Icons.work_outline,
+        'color': Colors.green,
+        'completed': _experiences.isNotEmpty,
+        'count': _experiences.length,
+        'onTap': () => _navigateToSection('experience'),
+        'description': 'Work History',
+      },
+      {
+        'title': 'Education',
+        'icon': Icons.school_outlined,
+        'color': Colors.orange,
+        'completed': _education.isNotEmpty,
+        'count': _education.length,
+        'onTap': () => _navigateToSection('education'),
+        'description': 'Academic Background',
+      },
+      {
+        'title': 'Skills',
+        'icon': Icons.psychology_outlined,
+        'color': Colors.purple,
+        'completed': _skills.isNotEmpty,
+        'count': _skills.length,
+        'onTap': () => _navigateToSection('skills'),
+        'description': 'Technical & Soft Skills',
+      },
+      {
+        'title': 'Projects',
+        'icon': Icons.folder_outlined,
+        'color': Colors.teal,
+        'completed': _projects.isNotEmpty,
+        'count': _projects.length,
+        'onTap': () => _navigateToSection('projects'),
+        'description': 'Portfolio & Achievements',
+      },
+      {
+        'title': 'Certifications',
+        'icon': Icons.verified_outlined,
+        'color': Colors.indigo,
+        'completed': _certifications.isNotEmpty,
+        'count': _certifications.length,
+        'onTap': () => _navigateToSection('certifications'),
+        'description': 'Professional Credentials',
+      },
+      {
+        'title': 'Hobbies',
+        'icon': Icons.sports_esports_outlined,
+        'color': Colors.pink,
+        'completed': _hobbies.isNotEmpty,
+        'count': _hobbies.length,
+        'onTap': () => _navigateToSection('hobbies'),
+        'description': 'Interests & Activities',
+      },
+      {
+        'title': 'Custom',
+        'icon': Icons.add_circle_outline,
+        'color': Colors.grey,
+        'completed': false,
+        'count': _customSections.length,
+        'onTap': () {
+          // TODO: Navigate to custom sections
+        },
+        'description': 'Additional Sections',
+        'comingSoon': true,
+      },
+    ];
+
+    final section = sections[index];
+    final isCompleted = section['completed'] as bool;
+    final count = section['count'] as int?;
+    final comingSoon = section['comingSoon'] as bool? ?? false;
+
     return Card(
+      elevation: isCompleted ? 4 : 2,
+      shadowColor: theme.colorScheme.shadow.withOpacity(0.1),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: isCompleted 
+          ? BorderSide(color: theme.colorScheme.primary.withOpacity(0.3), width: 1)
+          : BorderSide.none,
+      ),
       child: InkWell(
-        onTap: comingSoon ? null : onTap,
-        borderRadius: BorderRadius.circular(12),
-        child: Padding(
+        onTap: comingSoon ? null : section['onTap'] as VoidCallback,
+        borderRadius: BorderRadius.circular(16),
+        child: Container(
           padding: const EdgeInsets.all(16),
-          child: Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: isCompleted
-                      ? theme.colorScheme.primaryContainer
-                      : theme.colorScheme.surfaceVariant,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Icon(
-                  icon,
-                  color: isCompleted
-                      ? theme.colorScheme.onPrimaryContainer
-                      : theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            title,
-                            style: theme.textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                        if (isCompleted)
-                          Icon(
-                            Icons.check_circle,
-                            color: theme.colorScheme.primary,
-                            size: 20,
-                          ),
-                        if (comingSoon)
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 2,
-                            ),
-                            decoration: BoxDecoration(
-                              color: theme.colorScheme.secondaryContainer,
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Text(
-                              'Coming Soon',
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: theme.colorScheme.onSecondaryContainer,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      description,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: theme.colorScheme.outline,
-                      ),
-                    ),
-                    if (itemCount != null) ...[
-                      const SizedBox(height: 4),
-                      Text(
-                        '$itemCount item${itemCount == 1 ? '' : 's'}',
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: theme.colorScheme.primary,
-                        ),
-                      ),
-                    ],
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            gradient: isCompleted
+              ? LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    (section['color'] as Color).withOpacity(0.1),
+                    (section['color'] as Color).withOpacity(0.05),
                   ],
+                )
+              : null,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: isCompleted
+                          ? (section['color'] as Color).withOpacity(0.2)
+                          : theme.colorScheme.surfaceVariant,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Icon(
+                      section['icon'] as IconData,
+                      color: isCompleted
+                          ? section['color'] as Color
+                          : theme.colorScheme.onSurfaceVariant,
+                      size: 20,
+                    ),
+                  ),
+                  if (isCompleted)
+                    Icon(
+                      Icons.check_circle,
+                      color: theme.colorScheme.primary,
+                      size: 20,
+                    ),
+                  if (comingSoon)
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                      decoration: BoxDecoration(
+                        color: theme.colorScheme.secondaryContainer,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Text(
+                        'Soon',
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSecondaryContainer,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 10,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+              const Spacer(),
+              Text(
+                section['title'] as String,
+                style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: isCompleted 
+                    ? theme.colorScheme.onSurface 
+                    : theme.colorScheme.onSurfaceVariant,
                 ),
               ),
-              if (!comingSoon)
-                Icon(
-                  Icons.chevron_right,
-                  color: theme.colorScheme.outline,
+              const SizedBox(height: 4),
+              Text(
+                section['description'] as String,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                  fontSize: 11,
                 ),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+              if (count != null && count > 0) ...[
+                const SizedBox(height: 4),
+                Text(
+                  '$count item${count == 1 ? '' : 's'}',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.primary,
+                    fontWeight: FontWeight.w500,
+                    fontSize: 10,
+                  ),
+                ),
+              ],
             ],
           ),
         ),
