@@ -489,6 +489,12 @@ class _ResumePreviewPageState extends State<ResumePreviewPage> {
         return Icons.palette;
       case 'chronological':
         return Icons.schedule;
+      case 'professional_sidebar':
+        return Icons.view_sidebar;
+      case 'timeline_sidebar':
+        return Icons.timeline;
+      case 'architect':
+        return Icons.architecture;
       default:
         return Icons.description;
     }

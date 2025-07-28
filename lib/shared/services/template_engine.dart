@@ -3,6 +3,9 @@ import 'package:pdf/widgets.dart' as pw;
 import '../models/resume_models.dart';
 import 'dart:typed_data';
 import 'resume_templates.dart';
+import '../../features/resume/pages/templates/professional_template.dart';
+import '../../features/resume/pages/templates/timeline_sidebar_template.dart';
+import '../../features/resume/pages/templates/architect_template.dart';
 
 // Base template interface
 abstract class ResumeTemplate {
@@ -82,6 +85,12 @@ class TemplateFactory {
     registerTemplate(CreativeTemplate());
     // Register chronological as an alias for classic template
     registerTemplate(ChronologicalTemplate());
+    // Register the new professional sidebar template
+    registerTemplate(ProfessionalSidebarTemplate());
+    // Register the new timeline sidebar template
+    registerTemplate(TimelineSidebarTemplate());
+    // Register the new architect template
+    registerTemplate(ArchitectProfessionalTemplate());
   }
 }
 

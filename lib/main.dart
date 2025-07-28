@@ -6,9 +6,13 @@ import 'core/constants/app_constants.dart';
 import 'core/theme/app_theme.dart';
 import 'core/routing/app_router.dart';
 import 'core/database/database.dart';
+import 'shared/services/template_engine.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  
+  // Initialize templates
+  TemplateFactory.initializeTemplates();
   
   // Initialize adaptive theme
   final savedThemeMode = await AdaptiveTheme.getThemeMode();

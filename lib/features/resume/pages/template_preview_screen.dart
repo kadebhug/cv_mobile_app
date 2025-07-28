@@ -12,9 +12,9 @@ class TemplatePreviewScreen extends StatefulWidget {
   final ResumeData resumeData;
 
   const TemplatePreviewScreen({
-    Key? key,
+    super.key,
     required this.resumeData,
-  }) : super(key: key);
+  });
 
   @override
   State<TemplatePreviewScreen> createState() => _TemplatePreviewScreenState();
@@ -147,6 +147,12 @@ class _TemplatePreviewScreenState extends State<TemplatePreviewScreen> {
         return Icons.palette;
       case 'chronological':
         return Icons.schedule;
+      case 'professional_sidebar':
+        return Icons.view_sidebar;
+      case 'timeline_sidebar':
+        return Icons.timeline;
+      case 'architect':
+        return Icons.architecture;
       default:
         return Icons.description;
     }
@@ -414,6 +420,10 @@ class TemplateGalleryScreen extends StatelessWidget {
         return Icons.palette;
       case 'chronological':
         return Icons.schedule;
+      case 'professional_sidebar':
+        return Icons.view_sidebar;
+      case 'timeline_sidebar':
+        return Icons.timeline;
       default:
         return Icons.description;
     }
@@ -431,6 +441,10 @@ class TemplateGalleryScreen extends StatelessWidget {
         return Colors.purple;
       case 'chronological':
         return Colors.indigo;
+      case 'professional_sidebar':
+        return Colors.teal;
+      case 'timeline_sidebar':
+        return Colors.deepPurple;
       default:
         return Colors.blueGrey;
     }
@@ -448,6 +462,10 @@ class TemplateGalleryScreen extends StatelessWidget {
         return 'Artistic & Unique';
       case 'chronological':
         return 'Traditional Chronological';
+      case 'professional_sidebar':
+        return 'Modern Sidebar Layout';
+      case 'timeline_sidebar':
+        return 'Timeline with Sidebar';
       default:
         return 'Professional Template';
     }
