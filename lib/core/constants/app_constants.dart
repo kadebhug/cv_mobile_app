@@ -56,15 +56,6 @@ class AppConstants {
   static const int maxDegreeLength = 100;
   static const int maxSkillLength = 50;
   
-  // Resume Templates
-  static const List<String> availableTemplates = [
-    'chronological',
-    'functional',
-    'hybrid',
-    'modern',
-    'creative'
-  ];
-  
   // Export Formats
   static const List<String> exportFormats = [
     'PDF',

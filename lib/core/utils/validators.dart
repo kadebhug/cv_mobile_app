@@ -74,13 +74,6 @@ class Validators {
     return null;
   }
 
-  static String? validateGPA(double? value) {
-    if (value != null && (value < 0.0 || value > 4.0)) {
-      return 'GPA must be between 0.0 and 4.0';
-    }
-    return null;
-  }
-
   static String? validateProficiencyLevel(int? value) {
     if (value != null && (value < 1 || value > 5)) {
       return 'Proficiency level must be between 1 and 5';
