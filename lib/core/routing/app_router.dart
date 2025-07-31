@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import '../../shared/widgets/not_found_screen.dart';
+import '../../shared/widgets/screens/dashboard_screen.dart';
+import '../../shared/widgets/screens/not_found_screen.dart';
 import '../constants/route_constants.dart';
 import '../../features/auth/auth_exports.dart';
 
@@ -63,7 +64,7 @@ class AppRouter {
         name: RouteConstants.dashboard,
         pageBuilder: (context, state) => CustomPage(
           key: state.pageKey,
-          child: const Scaffold(body: Center(child: Text('Dashboard'))),
+          child: const DashboardScreen(),
           transitionType: TransitionType.scale,
           isProtected: true,
         ),

@@ -1,4 +1,4 @@
-import 'package:cv_app/shared/widgets/error_screen.dart';
+import 'package:cv_app/shared/widgets/screens/error_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:adaptive_theme/adaptive_theme.dart';
 import 'core/constants/app_constants.dart';
