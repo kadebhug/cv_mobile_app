@@ -84,8 +84,10 @@ class ResumeDashboardScreen extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: const LinearGradient(
           colors: [
-            Color(0xFF60A5FA), // Light blue
-            Color(0xFFEC4899), // Pink
+            Color.fromARGB(255, 134, 180, 235),
+            Color.fromARGB(255, 100, 150, 200),
+            Color.fromARGB(255, 243, 124, 183),
+            Color.fromARGB(255, 236, 72, 153),
           ],
           begin: Alignment.centerLeft,
           end: Alignment.centerRight,
@@ -108,8 +110,8 @@ class ResumeDashboardScreen extends StatelessWidget {
           },
           child: Padding(
             padding: const EdgeInsets.symmetric(
-              horizontal: AppConstants.spacingL,
-              vertical: AppConstants.spacingL,
+              horizontal: AppConstants.spacingM,
+              vertical: AppConstants.spacingM,
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,

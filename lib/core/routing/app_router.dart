@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../features/resume/resume_dashboard_screen.dart';
 import '../../shared/widgets/screens/dashboard_screen.dart';
 import '../../shared/widgets/screens/not_found_screen.dart';
 import '../constants/route_constants.dart';
@@ -15,11 +16,8 @@ class AppRouter {
 
   static final GoRouter router = GoRouter(
     debugLogDiagnostics: true,
-    initialLocation: RouteConstants.splash,
+    initialLocation: RouteConstants.dashboard,
     redirect: (context, state) {
-      return RouteConstants.dashboard;
-
-      // Handle authentication and navigation logic here
       return null;
     },
     routes: [
@@ -65,21 +63,23 @@ class AppRouter {
         pageBuilder: (context, state) => CustomPage(
           key: state.pageKey,
           child: const DashboardScreen(),
-          transitionType: TransitionType.scale,
+          transitionType: TransitionType.slideFromRight,
           isProtected: true,
         ),
       ),
       
-      // Resume Dashboard with slide transition
+      // Resume Dashboard as a separate route
       GoRoute(
         path: RouteConstants.resumeDashboard,
         name: RouteConstants.resumeDashboard,
         pageBuilder: (context, state) => CustomPage(
           key: state.pageKey,
-          child: const Scaffold(body: Center(child: Text('Resume Dashboard'))),
+          child: const ResumeDashboardScreen(),
           transitionType: TransitionType.slideFromLeft,
         ),
       ),
+      
+      
     ],
     errorBuilder: (context, state) => const NotFoundScreen(),
   );

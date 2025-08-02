@@ -12,7 +12,7 @@ class RouteConstants {
   static const String dashboard = '/dashboard';
 
   // Resume Routes
-  static const String resumeDashboard = '/resume';
+  static const String resumeDashboard = '$dashboard/resume';
   
   
 } 

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/constants/route_constants.dart';
 
@@ -156,7 +157,7 @@ class DashboardScreen extends StatelessWidget {
               title: 'Resume',
               color: AppConstants.primaryColor,
               onTap: () {
-                Navigator.pushNamed(context, RouteConstants.resumeDashboard);
+                context.pushNamed(RouteConstants.resumeDashboard);
               },
             ),
             _buildQuickAccessCard(
