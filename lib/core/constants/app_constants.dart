@@ -15,6 +15,18 @@ class AppConstants {
   static const Color successColor = Color(0xFF10B981);
   static const Color warningColor = Color(0xFFF59E0B);
   
+  // Gradients
+  static const LinearGradient primaryGradient = LinearGradient(
+    colors: [
+      Color.fromARGB(255, 134, 180, 235),
+      Color.fromARGB(255, 100, 150, 200),
+      Color.fromARGB(255, 243, 124, 183),
+      Color.fromARGB(255, 236, 72, 153),
+    ],
+    begin: Alignment.centerLeft,
+    end: Alignment.centerRight,
+  );
+  
   // Text Colors
   static const Color textPrimary = Color(0xFF1F2937);
   static const Color textSecondary = Color(0xFF6B7280);

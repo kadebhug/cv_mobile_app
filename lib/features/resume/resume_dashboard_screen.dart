@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../../core/constants/app_constants.dart';
+import '../../../core/constants/route_constants.dart';
+import 'resume_builder_screen.dart';
 
 class ResumeDashboardScreen extends StatelessWidget {
   const ResumeDashboardScreen({super.key});
@@ -10,7 +13,6 @@ class ResumeDashboardScreen extends StatelessWidget {
       backgroundColor: AppConstants.backgroundColor,
       appBar: _buildAppBar(),
       body: _buildBody(),
-      bottomNavigationBar: _buildBottomNavigationBar(),
     );
   }
 
@@ -79,58 +81,51 @@ class ResumeDashboardScreen extends StatelessWidget {
   }
 
   Widget _buildStartNewResumeButton() {
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [
-            Color.fromARGB(255, 134, 180, 235),
-            Color.fromARGB(255, 100, 150, 200),
-            Color.fromARGB(255, 243, 124, 183),
-            Color.fromARGB(255, 236, 72, 153),
-          ],
-          begin: Alignment.centerLeft,
-          end: Alignment.centerRight,
-        ),
-        borderRadius: BorderRadius.circular(AppConstants.radiusL),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.1),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
+    return Builder(
+      builder: (context) => Container(
+        width: double.infinity,
+        decoration: BoxDecoration(
+          gradient: AppConstants.primaryGradient,
           borderRadius: BorderRadius.circular(AppConstants.radiusL),
-          onTap: () {
-            // TODO: Navigate to resume builder
-          },
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppConstants.spacingM,
-              vertical: AppConstants.spacingM,
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.1),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
             ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Text(
-                  'Start New Resume',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
+          ],
+        ),
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(AppConstants.radiusL),
+            onTap: () {
+              context.go(RouteConstants.resumeBuilder);
+            },
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppConstants.spacingM,
+                vertical: AppConstants.spacingM,
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Text(
+                    'Start New Resume',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
-                ),
-                const SizedBox(width: AppConstants.spacingS),
-                const Icon(
-                  Icons.arrow_forward,
-                  color: Colors.white,
-                  size: 20,
-                ),
-              ],
+                  const SizedBox(width: AppConstants.spacingS),
+                  const Icon(
+                    Icons.arrow_forward,
+                    color: Colors.white,
+                    size: 20,
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -197,71 +192,81 @@ class ResumeDashboardScreen extends StatelessWidget {
   }
 
   Widget _buildResumeCard(Map<String, dynamic> resume) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppConstants.surfaceColor,
-        borderRadius: BorderRadius.circular(AppConstants.radiusL),
-        border: Border.all(
-          color: AppConstants.borderColor,
-          width: 1,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 5,
-            offset: const Offset(0, 2),
+    return Builder(
+      builder: (context) {
+        return Container(
+          decoration: BoxDecoration(
+            color: AppConstants.surfaceColor,
+            borderRadius: BorderRadius.circular(AppConstants.radiusL),
+            border: Border.all(
+              color: AppConstants.borderColor,
+              width: 1,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.05),
+                blurRadius: 5,
+                offset: const Offset(0, 2),
+              ),
+            ],
           ),
-        ],
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(AppConstants.radiusL),
-          onTap: () {
-            // TODO: Navigate to resume editor
-          },
-          child: Padding(
-            padding: const EdgeInsets.all(AppConstants.spacingM),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Last edited: ${resume['lastEdited']}',
-                        style: const TextStyle(
-                          fontSize: 12,
-                          color: AppConstants.textTertiary,
-                        ),
+          child: Material(
+            color: Colors.transparent,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(AppConstants.radiusL),
+              onTap: () {
+                // Navigate to resume editor in editing mode
+                context.pushNamed(
+                  RouteConstants.resumeBuilder,
+                  extra: {
+                    'mode': ResumeMode.editing,
+                  },
+                );
+              },
+              child: Padding(
+                padding: const EdgeInsets.all(AppConstants.spacingM),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Last edited: ${resume['lastEdited']}',
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: AppConstants.textTertiary,
+                            ),
+                          ),
+                          const SizedBox(height: AppConstants.spacingXS),
+                          Text(
+                            resume['title'],
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: AppConstants.textPrimary,
+                            ),
+                          ),
+                          const SizedBox(height: AppConstants.spacingXS),
+                          Text(
+                            'Progress: ${resume['progress']}%',
+                            style: const TextStyle(
+                              fontSize: 14,
+                              color: AppConstants.textSecondary,
+                            ),
+                          ),
+                        ],
                       ),
-                      const SizedBox(height: AppConstants.spacingXS),
-                      Text(
-                        resume['title'],
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: AppConstants.textPrimary,
-                        ),
-                      ),
-                      const SizedBox(height: AppConstants.spacingXS),
-                      Text(
-                        'Progress: ${resume['progress']}%',
-                        style: const TextStyle(
-                          fontSize: 14,
-                          color: AppConstants.textSecondary,
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                    const SizedBox(width: AppConstants.spacingM),
+                    _buildResumeThumbnail(resume['thumbnailColor']),
+                  ],
                 ),
-                const SizedBox(width: AppConstants.spacingM),
-                _buildResumeThumbnail(resume['thumbnailColor']),
-              ],
+              ),
             ),
           ),
-        ),
-      ),
+        );
+      }
     );
   }
 

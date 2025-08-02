@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../features/resume/resume_dashboard_screen.dart';
+import '../../features/resume/resume_builder_screen.dart';
 import '../../shared/widgets/screens/dashboard_screen.dart';
 import '../../shared/widgets/screens/not_found_screen.dart';
 import '../constants/route_constants.dart';
@@ -77,6 +78,27 @@ class AppRouter {
           child: const ResumeDashboardScreen(),
           transitionType: TransitionType.slideFromLeft,
         ),
+        routes: [
+          // Resume Builder Screen
+          GoRoute(
+            path: 'builder',
+            name: RouteConstants.resumeBuilder,
+            pageBuilder: (context, state) {
+              final extra = state.extra as Map<String, dynamic>?;
+              final mode = extra?['mode'] as ResumeMode? ?? ResumeMode.creating;
+              final existingResume = extra?['resume'] as Map<String, dynamic>?;
+              
+              return CustomPage(
+                key: state.pageKey,
+                child: ResumeBuilderScreen(
+                  mode: mode,
+                  existingResume: existingResume,
+                ),
+                transitionType: TransitionType.slideFromRight,
+              );
+            },
+          ),
+        ],
       ),
       
       

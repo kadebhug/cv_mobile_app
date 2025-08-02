@@ -13,6 +13,7 @@ class RouteConstants {
 
   // Resume Routes
   static const String resumeDashboard = '$dashboard/resume';
+  static const String resumeBuilder = '$dashboard/resume/builder';
   
   
 } 
