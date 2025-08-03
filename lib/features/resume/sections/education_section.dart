@@ -19,9 +19,9 @@ class EducationSection extends StatelessWidget {
       initialEntries: initialEntries,
       onChanged: onChanged,
       formFields: _getEducationFields(),
-      getEntryTitle: (entry) => entry['degree']?.isNotEmpty == true 
-          ? entry['degree'] 
-          : 'Education ${(initialEntries?.indexOf(entry) ?? 0) + 1}',
+      getEntryTitle: (entry, index) => entry['degree']?.isNotEmpty == true
+          ? entry['degree']
+          : 'Education ${index + 1}',
       emptyStateMessage: 'No education added yet.\nClick the + button to add your first entry.',
     );
   }

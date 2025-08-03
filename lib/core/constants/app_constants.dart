@@ -14,6 +14,13 @@ class AppConstants {
   static const Color errorColor = Color(0xFFEF4444);
   static const Color successColor = Color(0xFF10B981);
   static const Color warningColor = Color(0xFFF59E0B);
+
+  // Level Colors
+  static const Color levelNovice = Colors.redAccent;
+  static const Color levelBeginner = Colors.orangeAccent;
+  static const Color levelIntermediate = Colors.amberAccent;
+  static const Color levelAdvanced = Colors.greenAccent;
+  static const Color levelExpert = Colors.teal;
   
   // Gradients
   static const LinearGradient primaryGradient = LinearGradient(

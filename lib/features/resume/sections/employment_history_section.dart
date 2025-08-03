@@ -19,9 +19,9 @@ class EmploymentHistorySection extends StatelessWidget {
       initialEntries: initialEntries,
       onChanged: onChanged,
       formFields: _getEmploymentFields(),
-      getEntryTitle: (entry) => entry['jobTitle']?.isNotEmpty == true 
-          ? entry['jobTitle'] 
-          : 'Employment ${(initialEntries?.indexOf(entry) ?? 0) + 1}',
+      getEntryTitle: (entry, index) => entry['jobTitle']?.isNotEmpty == true
+          ? entry['jobTitle']
+          : 'Employment ${index + 1}',
       emptyStateMessage: 'No employment history added yet.\nClick the + button to add your first entry.',
     );
   }

@@ -1,6 +1,7 @@
 // reusable_section_card.dart
 import 'package:flutter/material.dart';
 
+import '../../../core/constants/app_constants.dart';
 import 'field_builder.dart';
 
 // Base class for section field definitions
@@ -38,6 +39,79 @@ class TextSectionField extends SectionFormField {
         hint: hint,
         maxLines: maxLines,
       ),
+    );
+  }
+}
+
+class LevelSelector extends SectionFormField {
+  final List<String> levels;
+  final List<Color> levelColors;
+  final Color accentColor;
+
+  const LevelSelector({
+    required super.key,
+    required super.label,
+    required this.levels,
+    this.levelColors = const [
+      AppConstants.levelNovice, // Red for Advanced
+      AppConstants.levelBeginner, // Green for Beginner
+      AppConstants.levelIntermediate, // Yellow for Intermediate  
+      AppConstants.levelAdvanced, // Red for Advanced
+      AppConstants.levelExpert, // Purple for Expert
+    ],
+    this.accentColor = const Color(0xFF8B5CF6),
+  });
+
+  @override
+  Widget buildField(Map<String, dynamic> entry, Function(String, dynamic) onChanged) {
+    final selectedLevel = entry[key] ?? levels.first;
+    final selectedIndex = levels.indexOf(selectedLevel);
+    
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: const TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+            color: Colors.black,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Row(
+          children: levels.asMap().entries.map((entry) {
+            final index = entry.key;
+            final level = entry.value;
+            final isActive = index <= selectedIndex;
+            final isSelected = index == selectedIndex;
+            final levelColor = levelColors[index % levelColors.length];
+            
+            return Expanded(
+              child: GestureDetector(
+                onTap: () => onChanged(key, level),
+                child: Container(
+                  margin: EdgeInsets.only(
+                    right: index < levels.length - 1 ? 8 : 0,
+                  ),
+                  padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 8),
+                  decoration: BoxDecoration(
+                    color: isActive ? levelColor.withOpacity(0.5) : Colors.grey[300],
+                    borderRadius: BorderRadius.circular(8),
+                    boxShadow: isSelected ? [
+                      BoxShadow(
+                        color: levelColor.withOpacity(0.1),
+                        blurRadius: 4,
+                        offset: const Offset(0, 2),
+                      )
+                    ] : null,
+                  ),
+                ),
+              ),
+            );
+          }).toList(),
+        ),
+      ],
     );
   }
 }
@@ -104,7 +178,7 @@ class ReusableSectionCard extends StatefulWidget {
   final List<Map<String, dynamic>>? initialEntries;
   final Function(List<Map<String, dynamic>>)? onChanged;
   final List<SectionFormField> formFields;
-  final String Function(Map<String, dynamic>) getEntryTitle;
+  final String Function(Map<String, dynamic>, int index) getEntryTitle;
   final String emptyStateMessage;
   final bool allowReordering;
   final Color? accentColor;
@@ -233,10 +307,14 @@ class _ReusableSectionCardState extends State<ReusableSectionCard> {
               border: Border.all(color: Colors.grey[300]!),
             ),
             child: Center(
-              child: Text(
-                widget.emptyStateMessage,
-                textAlign: TextAlign.center,
-                style: const TextStyle(color: Colors.grey),
+              child: Column(
+                children: [
+                  Text(
+                    widget.emptyStateMessage,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(color: Colors.grey),
+                  ),
+                ],
               ),
             ),
           )
@@ -294,7 +372,7 @@ class _ReusableSectionCardState extends State<ReusableSectionCard> {
                 ],
                 Expanded(
                   child: Text(
-                    widget.getEntryTitle(entry),
+                    widget.getEntryTitle(entry, index),
                     style: const TextStyle(fontWeight: FontWeight.w600),
                   ),
                 ),
