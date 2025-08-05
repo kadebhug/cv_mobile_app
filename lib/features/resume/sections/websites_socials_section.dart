@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../shared/widgets/general/reordable_card.dart';
+
 class WebsitesSocialsSection extends StatelessWidget {
   final Map<String, String>? initialData;
   final Function(Map<String, String>)? onChanged;
@@ -12,50 +14,26 @@ class WebsitesSocialsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Text(
-          'Websites & Socials',
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-            color: Colors.black,
-          ),
-        ),
-        const SizedBox(height: 16),
-        _buildTextField('LinkedIn', 'linkedin.com/in/username'),
-        const SizedBox(height: 12),
-        _buildTextField('GitHub', 'github.com/username'),
-        const SizedBox(height: 12),
-        _buildTextField('Portfolio Website', 'yourwebsite.com'),
-        const SizedBox(height: 12),
-        _buildTextField('Twitter', '@username'),
-      ],
+    return ReusableSectionCard(
+      sectionTitle: 'Websites & Socials',
+      formFields: _getSkillFields(),
+      getEntryTitle: (entry, index) => entry['label']?.isNotEmpty == true
+          ? '${entry['label']}'
+          : 'Website ${index + 1}',
+      emptyStateMessage: 'No websites & socials added yet.\nClick the + button to add your first website & social.',
     );
   }
 
-  Widget _buildTextField(String label, String initialValue) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: const TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
-            color: Colors.black,
-          ),
-        ),
-        const SizedBox(height: 4),
-        TextFormField(
-          initialValue: initialValue,
-          decoration: const InputDecoration(
-            border: InputBorder.none,
-            contentPadding: EdgeInsets.symmetric(vertical: 8),
-          ),
-        ),
-      ],
-    );
+  List<SectionFormField> _getSkillFields() {
+    return [
+      const TextSectionField(
+        key: 'lavel',
+        label: 'Label',
+      ),
+      const TextSectionField(
+        key: 'url',
+        label: 'URL',
+      ),
+    ];
   }
 } 
