@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "26004209308",
+    "project_id": "resume-4c646",
+    "storage_bucket": "resume-4c646.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:26004209308:android:2dbd8eacadc9d754c73759",
+        "android_client_info": {
+          "package_name": "com.example.cv_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "26004209308-l9gr6fcpi0u3rbluudpm30lve03c2428.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBYc8SLL9bH8HpnGz5mHS4D2Fj0uirgCvw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "26004209308-l9gr6fcpi0u3rbluudpm30lve03c2428.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

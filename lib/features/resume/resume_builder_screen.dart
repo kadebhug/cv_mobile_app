@@ -1,11 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:uuid/uuid.dart';
 import '../../core/constants/app_constants.dart';
 import 'sections/sections_exports.dart';
+import '../../shared/models/models_exports.dart' as models;
+import 'bloc/resume_creation_bloc.dart';
+import 'bloc/resume_creation_event.dart';
+import '../../shared/repositories/resume_repository.dart';
+import '../../shared/repositories/resume_repository_impl.dart';
+import '../../shared/services/validation_service.dart';
+import '../../core/database/database.dart' as db;
 
 enum ResumeMode { creating, editing }
-enum OnboardingStep { personalDetails, professionalSummary, employmentHistory, education, skills, websitesSocials }
+enum OnboardingStep { templateSelection, personalDetails, professionalSummary, employmentHistory, education, skills, websitesSocials }
 
-class ResumeBuilderScreen extends StatefulWidget {
+class ResumeBuilderScreen extends StatelessWidget {
   final ResumeMode mode;
   final Map<String, dynamic>? existingResume;
 
@@ -16,21 +25,72 @@ class ResumeBuilderScreen extends StatefulWidget {
   });
 
   @override
-  State<ResumeBuilderScreen> createState() => _ResumeBuilderScreenState();
+  Widget build(BuildContext context) {
+    return MultiRepositoryProvider(
+      providers: [
+        RepositoryProvider<db.ResumeDatabase>(
+          create: (context) => db.ResumeDatabase(),
+        ),
+        RepositoryProvider<ResumeRepository>(
+          create: (context) => ResumeRepositoryImpl(
+            context.read<db.ResumeDatabase>(),
+          ),
+        ),
+      ],
+      child: BlocProvider(
+        create: (context) {
+          final bloc = ResumeCreationBloc(
+            resumeRepository: context.read<ResumeRepository>(),
+            validationService: ValidationService(),
+          );
+          
+          // Initialize or load existing resume
+          if (mode == ResumeMode.editing && existingResume != null) {
+            bloc.add(LoadExistingResume(resumeId: existingResume!['id']));
+          } else {
+            bloc.add(InitializeResumeCreation(template: 'professional'));
+          }
+          
+          return bloc;
+        },
+        child: _ResumeBuilderScreenContent(
+          mode: mode,
+          existingResume: existingResume,
+        ),
+      ),
+    );
+  }
 }
 
-class _ResumeBuilderScreenState extends State<ResumeBuilderScreen> {
+class _ResumeBuilderScreenContent extends StatefulWidget {
+  final ResumeMode mode;
+  final Map<String, dynamic>? existingResume;
+
+  const _ResumeBuilderScreenContent({
+    required this.mode,
+    this.existingResume,
+  });
+
+  @override
+  State<_ResumeBuilderScreenContent> createState() => _ResumeBuilderScreenState();
+}
+
+class _ResumeBuilderScreenState extends State<_ResumeBuilderScreenContent> {
   final _formKey = GlobalKey<FormState>();
   
   // Current mode (can change from creating to editing)
   late ResumeMode _currentMode;
   
   // Onboarding state
-  OnboardingStep _currentStep = OnboardingStep.personalDetails;
-  double _progress = 0.17; // 1/6 steps = ~17%
+  OnboardingStep _currentStep = OnboardingStep.templateSelection;
+  double _progress = 0.14; // 1/7 steps = ~14%
+  
+  // Template selection
+  String _selectedTemplate = 'professional';
   
   // Editing state
   final Map<String, bool> _expandedSections = {
+    'templateSelection': false,
     'personalDetails': false,
     'professionalSummary': false,
     'employmentHistory': false,
@@ -46,14 +106,26 @@ class _ResumeBuilderScreenState extends State<ResumeBuilderScreen> {
 
   // Resume data
   final Map<String, dynamic> _resumeData = {};
+  
+  // Generate or use existing resume ID
+  late final String _resumeId;
 
   @override
   void initState() {
     super.initState();
     _currentMode = widget.mode;
+    
+    // Initialize resume ID
     if (widget.mode == ResumeMode.editing && widget.existingResume != null) {
       _resumeData.addAll(widget.existingResume!);
+      _resumeId = widget.existingResume!['id'] ?? const Uuid().v4();
+      // If editing, start with personal details instead of template selection
+      _currentStep = OnboardingStep.personalDetails;
+    } else {
+      _resumeId = const Uuid().v4();
+      _resumeData['id'] = _resumeId;
     }
+    
     _updateProgress();
   }
 
@@ -61,6 +133,14 @@ class _ResumeBuilderScreenState extends State<ResumeBuilderScreen> {
     if (_currentMode == ResumeMode.creating) {
       _progress = (_currentStep.index + 1) / OnboardingStep.values.length;
     }
+  }
+
+  void _onTemplateSelected(String templateId) {
+    setState(() {
+      _selectedTemplate = templateId;
+    });
+    // Store the selected template in resume data
+    _resumeData['template'] = templateId;
   }
 
   @override
@@ -75,6 +155,35 @@ class _ResumeBuilderScreenState extends State<ResumeBuilderScreen> {
   }
 
   PreferredSizeWidget _buildAppBar() {
+    String title;
+    if (_currentMode == ResumeMode.creating) {
+      switch (_currentStep) {
+        case OnboardingStep.templateSelection:
+          title = 'Choose Template';
+          break;
+        case OnboardingStep.personalDetails:
+          title = 'Personal Details';
+          break;
+        case OnboardingStep.professionalSummary:
+          title = 'Professional Summary';
+          break;
+        case OnboardingStep.employmentHistory:
+          title = 'Employment History';
+          break;
+        case OnboardingStep.education:
+          title = 'Education';
+          break;
+        case OnboardingStep.skills:
+          title = 'Skills';
+          break;
+        case OnboardingStep.websitesSocials:
+          title = 'Websites & Socials';
+          break;
+      }
+    } else {
+      title = 'Edit Resume';
+    }
+
     return AppBar(
       backgroundColor: Colors.white,
       elevation: 0,
@@ -83,7 +192,7 @@ class _ResumeBuilderScreenState extends State<ResumeBuilderScreen> {
         onPressed: () => Navigator.of(context).pop(),
       ),
       title: Text(
-        _currentMode == ResumeMode.creating ? 'New Resume' : 'Edit Resume',
+        title,
         style: const TextStyle(
           color: Colors.black,
           fontWeight: FontWeight.bold,
@@ -176,10 +285,17 @@ class _ResumeBuilderScreenState extends State<ResumeBuilderScreen> {
 
   Widget _buildCurrentOnboardingStep() {
     switch (_currentStep) {
+      case OnboardingStep.templateSelection:
+        return TemplateSelectionSection(
+          onTemplateSelected: _onTemplateSelected,
+          selectedTemplate: _selectedTemplate,
+        );
       case OnboardingStep.personalDetails:
         return PersonalDetailsSection(
           formKey: _formKey,
-          onPhotoUpload: _uploadPhoto,
+          resumeId: _resumeId,
+          initialPhotoPath: _resumeData['photoPath'],
+          onPhotoChanged: _onPhotoChanged,
         );
       case OnboardingStep.professionalSummary:
         return ProfessionalSummarySection();
@@ -222,12 +338,24 @@ class _ResumeBuilderScreenState extends State<ResumeBuilderScreen> {
     return Column(
       children: [
         _buildCollapsibleSection(
+          'Template Selection',
+          'templateSelection',
+          Icons.brush,
+          TemplatePreviewSection(
+            selectedTemplate: _selectedTemplate,
+            onChangeTemplate: _showTemplateSelectionDialog,
+          ),
+        ),
+        const SizedBox(height: 16),
+        _buildCollapsibleSection(
           'Personal Details',
           'personalDetails',
           Icons.person,
           PersonalDetailsSection(
             formKey: _formKey,
-            onPhotoUpload: _uploadPhoto,
+            resumeId: _resumeId,
+            initialPhotoPath: _resumeData['photoPath'],
+            onPhotoChanged: _onPhotoChanged,
           ),
         ),
         const SizedBox(height: 16),
@@ -257,6 +385,20 @@ class _ResumeBuilderScreenState extends State<ResumeBuilderScreen> {
           'skills',
           Icons.psychology,
           SkillsSection(),
+        ),
+        const SizedBox(height: 16),
+        _buildCollapsibleSection(
+          'Projects',
+          'projects',
+          Icons.folder,
+          const ProjectsSection(),
+        ),
+        const SizedBox(height: 16),
+        _buildCollapsibleSection(
+          'Certifications',
+          'certifications',
+          Icons.verified,
+          const CertificationsSection(),
         ),
         const SizedBox(height: 16),
         _buildCollapsibleSection(
@@ -298,10 +440,79 @@ class _ResumeBuilderScreenState extends State<ResumeBuilderScreen> {
           'Custom Section',
           'custom',
           Icons.add_circle_outline,
-          CustomSection(),
+          const CustomSectionWidget(),
         ),
       ],
     );
+  }
+
+  void _showTemplateSelectionDialog() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return Dialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Container(
+            constraints: const BoxConstraints(maxHeight: 600),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(20),
+                  decoration: const BoxDecoration(
+                    color: Color(0xFF8B5CF6),
+                    borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+                  ),
+                  child: const Row(
+                    children: [
+                      Icon(
+                        Icons.brush,
+                        color: Colors.white,
+                        size: 24,
+                      ),
+                      SizedBox(width: 12),
+                      Text(
+                        'Change Template',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Flexible(
+                  child: TemplateSelectionSection(
+                    selectedTemplate: _selectedTemplate,
+                    onTemplateSelected: (templateId) {
+                      setState(() {
+                        _selectedTemplate = templateId;
+                        _resumeData['template'] = templateId;
+                      });
+                      Navigator.of(context).pop();
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text('Template changed to ${_getTemplateName(templateId)}'),
+                          duration: const Duration(seconds: 2),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  String _getTemplateName(String templateId) {
+    final template = models.ResumeTemplate.getById(templateId);
+    return template?.name ?? 'Professional';
   }
 
   Widget _buildCollapsibleSection(
@@ -380,6 +591,8 @@ class _ResumeBuilderScreenState extends State<ResumeBuilderScreen> {
 
   String _getNextSectionName() {
     switch (_currentStep) {
+      case OnboardingStep.templateSelection:
+        return 'Personal Details';
       case OnboardingStep.personalDetails:
         return 'Professional Summary';
       case OnboardingStep.professionalSummary:
@@ -397,8 +610,10 @@ class _ResumeBuilderScreenState extends State<ResumeBuilderScreen> {
 
   String _getPreviousSectionName() {
     switch (_currentStep) {
-      case OnboardingStep.personalDetails:
+      case OnboardingStep.templateSelection:
         return 'Back';
+      case OnboardingStep.personalDetails:
+        return 'Template Selection';
       case OnboardingStep.professionalSummary:
         return 'Personal Details';
       case OnboardingStep.employmentHistory:
@@ -416,7 +631,7 @@ class _ResumeBuilderScreenState extends State<ResumeBuilderScreen> {
     return Column(
       children: [
         // Previous button (only show if not on first step)
-        if (_currentStep != OnboardingStep.personalDetails) ...[
+        if (_currentStep != OnboardingStep.templateSelection) ...[
           Container(
             width: double.infinity,
             decoration: BoxDecoration(
@@ -543,21 +758,32 @@ class _ResumeBuilderScreenState extends State<ResumeBuilderScreen> {
     );
   }
 
-  void _uploadPhoto() {
-    // TODO: Implement photo upload functionality
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Photo upload functionality coming soon!'),
-        duration: Duration(seconds: 2),
-      ),
-    );
+  void _onPhotoChanged(String? photoPath) {
+    setState(() {
+      if (photoPath != null) {
+        _resumeData['photoPath'] = photoPath;
+      } else {
+        _resumeData.remove('photoPath');
+      }
+    });
   }
 
   void _handleNextStep() {
     // Only validate if the current step has a form that needs validation
     bool shouldProceed = true;
     
-    if (_currentStep == OnboardingStep.personalDetails) {
+    if (_currentStep == OnboardingStep.templateSelection) {
+      // Template selection needs a template to be selected
+      shouldProceed = _selectedTemplate.isNotEmpty;
+      if (!shouldProceed) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Please select a template before proceeding'),
+            duration: Duration(seconds: 2),
+          ),
+        );
+      }
+    } else if (_currentStep == OnboardingStep.personalDetails) {
       // Personal details has a form that needs validation
       shouldProceed = _formKey.currentState?.validate() ?? false;
     }
@@ -586,7 +812,7 @@ class _ResumeBuilderScreenState extends State<ResumeBuilderScreen> {
   }
 
   void _handlePreviousStep() {
-    if (_currentStep != OnboardingStep.personalDetails) {
+    if (_currentStep != OnboardingStep.templateSelection) {
       setState(() {
         _currentStep = OnboardingStep.values[_currentStep.index - 1];
         _updateProgress();

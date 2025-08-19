@@ -64,8 +64,19 @@ class LevelSelector extends SectionFormField {
 
   @override
   Widget buildField(Map<String, dynamic> entry, Function(String, dynamic) onChanged) {
-    final selectedLevel = entry[key] ?? levels.first;
-    final selectedIndex = levels.indexOf(selectedLevel);
+    // Handle both string and integer values for backward compatibility
+    final currentValue = entry[key];
+    int selectedIndex;
+    
+    if (currentValue is int) {
+      // Convert 1-5 scale to 0-4 index
+      selectedIndex = (currentValue - 1).clamp(0, levels.length - 1);
+    } else if (currentValue is String) {
+      selectedIndex = levels.indexOf(currentValue);
+      if (selectedIndex == -1) selectedIndex = 2; // Default to intermediate
+    } else {
+      selectedIndex = 2; // Default to intermediate (index 2)
+    }
     
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -80,16 +91,24 @@ class LevelSelector extends SectionFormField {
         ),
         const SizedBox(height: 8),
         Row(
-          children: levels.asMap().entries.map((entry) {
-            final index = entry.key;
-            final level = entry.value;
+          children: levels.asMap().entries.map((mapEntry) {
+            final index = mapEntry.key;
+            final level = mapEntry.value;
             final isActive = index <= selectedIndex;
             final isSelected = index == selectedIndex;
             final levelColor = levelColors[index % levelColors.length];
             
             return Expanded(
               child: GestureDetector(
-                onTap: () => onChanged(key, level),
+                onTap: () {
+                  // For skills, we want to return the integer value (1-5 scale)
+                  if (key == 'proficiencyLevel') {
+                    onChanged(key, index + 1);
+                  } else {
+                    // For other uses, return the string value
+                    onChanged(key, level);
+                  }
+                },
                 child: Container(
                   margin: EdgeInsets.only(
                     right: index < levels.length - 1 ? 8 : 0,
@@ -105,6 +124,17 @@ class LevelSelector extends SectionFormField {
                         offset: const Offset(0, 2),
                       )
                     ] : null,
+                  ),
+                  child: Center(
+                    child: Text(
+                      level,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: isActive ? Colors.white : Colors.grey[600],
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
                   ),
                 ),
               ),

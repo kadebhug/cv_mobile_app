@@ -1,4 +1,3 @@
-
 // date_picker_dialogs.dart
 import 'package:flutter/material.dart';
 
@@ -11,7 +10,7 @@ class DatePickerDialogs {
     required String toggleLabel,
     Color accentColor = const Color(0xFF8B5CF6),
   }) async {
-    bool currentlyWorking = entry['isCurrentJob'] ?? false;
+    bool currentlyWorking = entry['isCurrentJob'] ?? entry['isCurrent'] ?? false;
     int selectedYear = DateTime.now().year;
     int selectedMonth = DateTime.now().month;
     
@@ -54,9 +53,11 @@ class DatePickerDialogs {
                         ),
                       ),
                       const SizedBox(width: 8),
-                      Text(
-                        toggleLabel,
-                        style: const TextStyle(fontSize: 14),
+                      Expanded(
+                        child: Text(
+                          toggleLabel,
+                          style: const TextStyle(fontSize: 14),
+                        ),
                       ),
                     ],
                   ),
@@ -97,7 +98,7 @@ class DatePickerDialogs {
                           child: DropdownButton<int>(
                             value: selectedMonth,
                             isExpanded: true,
-                            items: [
+                            items: const [
                               'January', 'February', 'March', 'April', 'May', 'June',
                               'July', 'August', 'September', 'October', 'November', 'December'
                             ].asMap().entries.map((entry) {
@@ -129,6 +130,7 @@ class DatePickerDialogs {
                   onPressed: () {
                     Navigator.of(context).pop({
                       'isCurrentJob': currentlyWorking,
+                      'isCurrent': currentlyWorking,
                       'selectedMonth': selectedMonth,
                       'selectedYear': selectedYear,
                     });
@@ -147,16 +149,18 @@ class DatePickerDialogs {
     );
 
     if (result != null) {
-      final isCurrentJobResult = result['isCurrentJob'] as bool;
-      if (isCurrentJobResult) {
+      final isCurrentResult = result['isCurrentJob'] as bool? ?? result['isCurrent'] as bool? ?? false;
+      if (isCurrentResult) {
         onChanged('endDate', 'Present');
         onChanged('isCurrentJob', true);
+        onChanged('isCurrent', true);
       } else {
         final month = result['selectedMonth'] as int;
         final year = result['selectedYear'] as int;
         final formattedDate = '${month.toString().padLeft(2, '0')}/$year';
         onChanged('endDate', formattedDate);
         onChanged('isCurrentJob', false);
+        onChanged('isCurrent', false);
       }
     }
   }
@@ -228,7 +232,7 @@ class DatePickerDialogs {
                         child: DropdownButton<int>(
                           value: selectedMonth,
                           isExpanded: true,
-                          items: [
+                          items: const [
                             'January', 'February', 'March', 'April', 'May', 'June',
                             'July', 'August', 'September', 'October', 'November', 'December'
                           ].asMap().entries.map((entry) {

@@ -1,7 +1,8 @@
 targets:
   $default:
     builders:
-      drift_dev|drift_dev:
-        enabled: true
-        generate_for:
-          - lib/core/database/**.dart 
+      drift_dev:
+        options:
+          sql:
+            dialects:
+              - sqlite 

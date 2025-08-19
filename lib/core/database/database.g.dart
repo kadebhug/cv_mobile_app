@@ -3,11 +3,11 @@
 part of 'database.dart';
 
 // ignore_for_file: type=lint
-class $ResumesTable extends Resumes with TableInfo<$ResumesTable, Resume> {
+class $ResumeTable extends Resume with TableInfo<$ResumeTable, ResumeData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
-  $ResumesTable(this.attachedDatabase, [this._alias]);
+  $ResumeTable(this.attachedDatabase, [this._alias]);
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -87,10 +87,10 @@ class $ResumesTable extends Resumes with TableInfo<$ResumesTable, Resume> {
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
-  static const String $name = 'resumes';
+  static const String $name = 'resume';
   @override
   VerificationContext validateIntegrity(
-    Insertable<Resume> instance, {
+    Insertable<ResumeData> instance, {
     bool isInserting = false,
   }) {
     final context = VerificationContext();
@@ -144,9 +144,9 @@ class $ResumesTable extends Resumes with TableInfo<$ResumesTable, Resume> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Resume map(Map<String, dynamic> data, {String? tablePrefix}) {
+  ResumeData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Resume(
+    return ResumeData(
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -175,19 +175,19 @@ class $ResumesTable extends Resumes with TableInfo<$ResumesTable, Resume> {
   }
 
   @override
-  $ResumesTable createAlias(String alias) {
-    return $ResumesTable(attachedDatabase, alias);
+  $ResumeTable createAlias(String alias) {
+    return $ResumeTable(attachedDatabase, alias);
   }
 }
 
-class Resume extends DataClass implements Insertable<Resume> {
+class ResumeData extends DataClass implements Insertable<ResumeData> {
   final String id;
   final String title;
   final String template;
   final DateTime createdAt;
   final DateTime updatedAt;
   final bool isActive;
-  const Resume({
+  const ResumeData({
     required this.id,
     required this.title,
     required this.template,
@@ -207,8 +207,8 @@ class Resume extends DataClass implements Insertable<Resume> {
     return map;
   }
 
-  ResumesCompanion toCompanion(bool nullToAbsent) {
-    return ResumesCompanion(
+  ResumeCompanion toCompanion(bool nullToAbsent) {
+    return ResumeCompanion(
       id: Value(id),
       title: Value(title),
       template: Value(template),
@@ -218,12 +218,12 @@ class Resume extends DataClass implements Insertable<Resume> {
     );
   }
 
-  factory Resume.fromJson(
+  factory ResumeData.fromJson(
     Map<String, dynamic> json, {
     ValueSerializer? serializer,
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Resume(
+    return ResumeData(
       id: serializer.fromJson<String>(json['id']),
       title: serializer.fromJson<String>(json['title']),
       template: serializer.fromJson<String>(json['template']),
@@ -245,14 +245,14 @@ class Resume extends DataClass implements Insertable<Resume> {
     };
   }
 
-  Resume copyWith({
+  ResumeData copyWith({
     String? id,
     String? title,
     String? template,
     DateTime? createdAt,
     DateTime? updatedAt,
     bool? isActive,
-  }) => Resume(
+  }) => ResumeData(
     id: id ?? this.id,
     title: title ?? this.title,
     template: template ?? this.template,
@@ -260,8 +260,8 @@ class Resume extends DataClass implements Insertable<Resume> {
     updatedAt: updatedAt ?? this.updatedAt,
     isActive: isActive ?? this.isActive,
   );
-  Resume copyWithCompanion(ResumesCompanion data) {
-    return Resume(
+  ResumeData copyWithCompanion(ResumeCompanion data) {
+    return ResumeData(
       id: data.id.present ? data.id.value : this.id,
       title: data.title.present ? data.title.value : this.title,
       template: data.template.present ? data.template.value : this.template,
@@ -273,7 +273,7 @@ class Resume extends DataClass implements Insertable<Resume> {
 
   @override
   String toString() {
-    return (StringBuffer('Resume(')
+    return (StringBuffer('ResumeData(')
           ..write('id: $id, ')
           ..write('title: $title, ')
           ..write('template: $template, ')
@@ -290,7 +290,7 @@ class Resume extends DataClass implements Insertable<Resume> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Resume &&
+      (other is ResumeData &&
           other.id == this.id &&
           other.title == this.title &&
           other.template == this.template &&
@@ -299,7 +299,7 @@ class Resume extends DataClass implements Insertable<Resume> {
           other.isActive == this.isActive);
 }
 
-class ResumesCompanion extends UpdateCompanion<Resume> {
+class ResumeCompanion extends UpdateCompanion<ResumeData> {
   final Value<String> id;
   final Value<String> title;
   final Value<String> template;
@@ -307,7 +307,7 @@ class ResumesCompanion extends UpdateCompanion<Resume> {
   final Value<DateTime> updatedAt;
   final Value<bool> isActive;
   final Value<int> rowid;
-  const ResumesCompanion({
+  const ResumeCompanion({
     this.id = const Value.absent(),
     this.title = const Value.absent(),
     this.template = const Value.absent(),
@@ -316,7 +316,7 @@ class ResumesCompanion extends UpdateCompanion<Resume> {
     this.isActive = const Value.absent(),
     this.rowid = const Value.absent(),
   });
-  ResumesCompanion.insert({
+  ResumeCompanion.insert({
     required String id,
     required String title,
     required String template,
@@ -329,7 +329,7 @@ class ResumesCompanion extends UpdateCompanion<Resume> {
        template = Value(template),
        createdAt = Value(createdAt),
        updatedAt = Value(updatedAt);
-  static Insertable<Resume> custom({
+  static Insertable<ResumeData> custom({
     Expression<String>? id,
     Expression<String>? title,
     Expression<String>? template,
@@ -349,7 +349,7 @@ class ResumesCompanion extends UpdateCompanion<Resume> {
     });
   }
 
-  ResumesCompanion copyWith({
+  ResumeCompanion copyWith({
     Value<String>? id,
     Value<String>? title,
     Value<String>? template,
@@ -358,7 +358,7 @@ class ResumesCompanion extends UpdateCompanion<Resume> {
     Value<bool>? isActive,
     Value<int>? rowid,
   }) {
-    return ResumesCompanion(
+    return ResumeCompanion(
       id: id ?? this.id,
       title: title ?? this.title,
       template: template ?? this.template,
@@ -398,7 +398,7 @@ class ResumesCompanion extends UpdateCompanion<Resume> {
 
   @override
   String toString() {
-    return (StringBuffer('ResumesCompanion(')
+    return (StringBuffer('ResumeCompanion(')
           ..write('id: $id, ')
           ..write('title: $title, ')
           ..write('template: $template, ')
@@ -437,7 +437,7 @@ class $PersonalInfoTable extends PersonalInfo
     type: DriftSqlType.string,
     requiredDuringInsert: true,
     defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES resumes (id)',
+      'REFERENCES resume (id) ON DELETE CASCADE',
     ),
   );
   static const VerificationMeta _firstNameMeta = const VerificationMeta(
@@ -461,6 +461,17 @@ class $PersonalInfoTable extends PersonalInfo
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: true,
+  );
+  static const VerificationMeta _jobTitleMeta = const VerificationMeta(
+    'jobTitle',
+  );
+  @override
+  late final GeneratedColumn<String> jobTitle = GeneratedColumn<String>(
+    'job_title',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
   );
   static const VerificationMeta _emailMeta = const VerificationMeta('email');
   @override
@@ -581,6 +592,7 @@ class $PersonalInfoTable extends PersonalInfo
     resumeId,
     firstName,
     lastName,
+    jobTitle,
     email,
     phone,
     address,
@@ -633,6 +645,12 @@ class $PersonalInfoTable extends PersonalInfo
       );
     } else if (isInserting) {
       context.missing(_lastNameMeta);
+    }
+    if (data.containsKey('job_title')) {
+      context.handle(
+        _jobTitleMeta,
+        jobTitle.isAcceptableOrUnknown(data['job_title']!, _jobTitleMeta),
+      );
     }
     if (data.containsKey('email')) {
       context.handle(
@@ -744,6 +762,10 @@ class $PersonalInfoTable extends PersonalInfo
         DriftSqlType.string,
         data['${effectivePrefix}last_name'],
       )!,
+      jobTitle: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}job_title'],
+      ),
       email: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}email'],
@@ -803,6 +825,7 @@ class PersonalInfoData extends DataClass
   final String resumeId;
   final String firstName;
   final String lastName;
+  final String? jobTitle;
   final String email;
   final String phone;
   final String address;
@@ -819,6 +842,7 @@ class PersonalInfoData extends DataClass
     required this.resumeId,
     required this.firstName,
     required this.lastName,
+    this.jobTitle,
     required this.email,
     required this.phone,
     required this.address,
@@ -838,6 +862,9 @@ class PersonalInfoData extends DataClass
     map['resume_id'] = Variable<String>(resumeId);
     map['first_name'] = Variable<String>(firstName);
     map['last_name'] = Variable<String>(lastName);
+    if (!nullToAbsent || jobTitle != null) {
+      map['job_title'] = Variable<String>(jobTitle);
+    }
     map['email'] = Variable<String>(email);
     map['phone'] = Variable<String>(phone);
     map['address'] = Variable<String>(address);
@@ -864,6 +891,9 @@ class PersonalInfoData extends DataClass
       resumeId: Value(resumeId),
       firstName: Value(firstName),
       lastName: Value(lastName),
+      jobTitle: jobTitle == null && nullToAbsent
+          ? const Value.absent()
+          : Value(jobTitle),
       email: Value(email),
       phone: Value(phone),
       address: Value(address),
@@ -894,6 +924,7 @@ class PersonalInfoData extends DataClass
       resumeId: serializer.fromJson<String>(json['resumeId']),
       firstName: serializer.fromJson<String>(json['firstName']),
       lastName: serializer.fromJson<String>(json['lastName']),
+      jobTitle: serializer.fromJson<String?>(json['jobTitle']),
       email: serializer.fromJson<String>(json['email']),
       phone: serializer.fromJson<String>(json['phone']),
       address: serializer.fromJson<String>(json['address']),
@@ -915,6 +946,7 @@ class PersonalInfoData extends DataClass
       'resumeId': serializer.toJson<String>(resumeId),
       'firstName': serializer.toJson<String>(firstName),
       'lastName': serializer.toJson<String>(lastName),
+      'jobTitle': serializer.toJson<String?>(jobTitle),
       'email': serializer.toJson<String>(email),
       'phone': serializer.toJson<String>(phone),
       'address': serializer.toJson<String>(address),
@@ -934,6 +966,7 @@ class PersonalInfoData extends DataClass
     String? resumeId,
     String? firstName,
     String? lastName,
+    Value<String?> jobTitle = const Value.absent(),
     String? email,
     String? phone,
     String? address,
@@ -950,6 +983,7 @@ class PersonalInfoData extends DataClass
     resumeId: resumeId ?? this.resumeId,
     firstName: firstName ?? this.firstName,
     lastName: lastName ?? this.lastName,
+    jobTitle: jobTitle.present ? jobTitle.value : this.jobTitle,
     email: email ?? this.email,
     phone: phone ?? this.phone,
     address: address ?? this.address,
@@ -968,6 +1002,7 @@ class PersonalInfoData extends DataClass
       resumeId: data.resumeId.present ? data.resumeId.value : this.resumeId,
       firstName: data.firstName.present ? data.firstName.value : this.firstName,
       lastName: data.lastName.present ? data.lastName.value : this.lastName,
+      jobTitle: data.jobTitle.present ? data.jobTitle.value : this.jobTitle,
       email: data.email.present ? data.email.value : this.email,
       phone: data.phone.present ? data.phone.value : this.phone,
       address: data.address.present ? data.address.value : this.address,
@@ -993,6 +1028,7 @@ class PersonalInfoData extends DataClass
           ..write('resumeId: $resumeId, ')
           ..write('firstName: $firstName, ')
           ..write('lastName: $lastName, ')
+          ..write('jobTitle: $jobTitle, ')
           ..write('email: $email, ')
           ..write('phone: $phone, ')
           ..write('address: $address, ')
@@ -1014,6 +1050,7 @@ class PersonalInfoData extends DataClass
     resumeId,
     firstName,
     lastName,
+    jobTitle,
     email,
     phone,
     address,
@@ -1034,6 +1071,7 @@ class PersonalInfoData extends DataClass
           other.resumeId == this.resumeId &&
           other.firstName == this.firstName &&
           other.lastName == this.lastName &&
+          other.jobTitle == this.jobTitle &&
           other.email == this.email &&
           other.phone == this.phone &&
           other.address == this.address &&
@@ -1052,6 +1090,7 @@ class PersonalInfoCompanion extends UpdateCompanion<PersonalInfoData> {
   final Value<String> resumeId;
   final Value<String> firstName;
   final Value<String> lastName;
+  final Value<String?> jobTitle;
   final Value<String> email;
   final Value<String> phone;
   final Value<String> address;
@@ -1069,6 +1108,7 @@ class PersonalInfoCompanion extends UpdateCompanion<PersonalInfoData> {
     this.resumeId = const Value.absent(),
     this.firstName = const Value.absent(),
     this.lastName = const Value.absent(),
+    this.jobTitle = const Value.absent(),
     this.email = const Value.absent(),
     this.phone = const Value.absent(),
     this.address = const Value.absent(),
@@ -1087,6 +1127,7 @@ class PersonalInfoCompanion extends UpdateCompanion<PersonalInfoData> {
     required String resumeId,
     required String firstName,
     required String lastName,
+    this.jobTitle = const Value.absent(),
     required String email,
     required String phone,
     required String address,
@@ -1116,6 +1157,7 @@ class PersonalInfoCompanion extends UpdateCompanion<PersonalInfoData> {
     Expression<String>? resumeId,
     Expression<String>? firstName,
     Expression<String>? lastName,
+    Expression<String>? jobTitle,
     Expression<String>? email,
     Expression<String>? phone,
     Expression<String>? address,
@@ -1134,6 +1176,7 @@ class PersonalInfoCompanion extends UpdateCompanion<PersonalInfoData> {
       if (resumeId != null) 'resume_id': resumeId,
       if (firstName != null) 'first_name': firstName,
       if (lastName != null) 'last_name': lastName,
+      if (jobTitle != null) 'job_title': jobTitle,
       if (email != null) 'email': email,
       if (phone != null) 'phone': phone,
       if (address != null) 'address': address,
@@ -1154,6 +1197,7 @@ class PersonalInfoCompanion extends UpdateCompanion<PersonalInfoData> {
     Value<String>? resumeId,
     Value<String>? firstName,
     Value<String>? lastName,
+    Value<String?>? jobTitle,
     Value<String>? email,
     Value<String>? phone,
     Value<String>? address,
@@ -1172,6 +1216,7 @@ class PersonalInfoCompanion extends UpdateCompanion<PersonalInfoData> {
       resumeId: resumeId ?? this.resumeId,
       firstName: firstName ?? this.firstName,
       lastName: lastName ?? this.lastName,
+      jobTitle: jobTitle ?? this.jobTitle,
       email: email ?? this.email,
       phone: phone ?? this.phone,
       address: address ?? this.address,
@@ -1201,6 +1246,9 @@ class PersonalInfoCompanion extends UpdateCompanion<PersonalInfoData> {
     }
     if (lastName.present) {
       map['last_name'] = Variable<String>(lastName.value);
+    }
+    if (jobTitle.present) {
+      map['job_title'] = Variable<String>(jobTitle.value);
     }
     if (email.present) {
       map['email'] = Variable<String>(email.value);
@@ -1248,6 +1296,7 @@ class PersonalInfoCompanion extends UpdateCompanion<PersonalInfoData> {
           ..write('resumeId: $resumeId, ')
           ..write('firstName: $firstName, ')
           ..write('lastName: $lastName, ')
+          ..write('jobTitle: $jobTitle, ')
           ..write('email: $email, ')
           ..write('phone: $phone, ')
           ..write('address: $address, ')
@@ -1291,7 +1340,7 @@ class $ExperienceTable extends Experience
     type: DriftSqlType.string,
     requiredDuringInsert: true,
     defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES resumes (id)',
+      'REFERENCES resume (id) ON DELETE CASCADE',
     ),
   );
   static const VerificationMeta _companyNameMeta = const VerificationMeta(
@@ -1916,7 +1965,7 @@ class $EducationTable extends Education
     type: DriftSqlType.string,
     requiredDuringInsert: true,
     defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES resumes (id)',
+      'REFERENCES resume (id) ON DELETE CASCADE',
     ),
   );
   static const VerificationMeta _schoolNameMeta = const VerificationMeta(
@@ -2602,11 +2651,11 @@ class EducationCompanion extends UpdateCompanion<EducationData> {
   }
 }
 
-class $SkillsTable extends Skills with TableInfo<$SkillsTable, Skill> {
+class $SkillTable extends Skill with TableInfo<$SkillTable, SkillData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
-  $SkillsTable(this.attachedDatabase, [this._alias]);
+  $SkillTable(this.attachedDatabase, [this._alias]);
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -2627,7 +2676,7 @@ class $SkillsTable extends Skills with TableInfo<$SkillsTable, Skill> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
     defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES resumes (id)',
+      'REFERENCES resume (id) ON DELETE CASCADE',
     ),
   );
   static const VerificationMeta _nameMeta = const VerificationMeta('name');
@@ -2686,10 +2735,10 @@ class $SkillsTable extends Skills with TableInfo<$SkillsTable, Skill> {
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
-  static const String $name = 'skills';
+  static const String $name = 'skill';
   @override
   VerificationContext validateIntegrity(
-    Insertable<Skill> instance, {
+    Insertable<SkillData> instance, {
     bool isInserting = false,
   }) {
     final context = VerificationContext();
@@ -2746,9 +2795,9 @@ class $SkillsTable extends Skills with TableInfo<$SkillsTable, Skill> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Skill map(Map<String, dynamic> data, {String? tablePrefix}) {
+  SkillData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Skill(
+    return SkillData(
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -2777,19 +2826,19 @@ class $SkillsTable extends Skills with TableInfo<$SkillsTable, Skill> {
   }
 
   @override
-  $SkillsTable createAlias(String alias) {
-    return $SkillsTable(attachedDatabase, alias);
+  $SkillTable createAlias(String alias) {
+    return $SkillTable(attachedDatabase, alias);
   }
 }
 
-class Skill extends DataClass implements Insertable<Skill> {
+class SkillData extends DataClass implements Insertable<SkillData> {
   final String id;
   final String resumeId;
   final String name;
   final String category;
   final int proficiencyLevel;
   final int orderIndex;
-  const Skill({
+  const SkillData({
     required this.id,
     required this.resumeId,
     required this.name,
@@ -2809,8 +2858,8 @@ class Skill extends DataClass implements Insertable<Skill> {
     return map;
   }
 
-  SkillsCompanion toCompanion(bool nullToAbsent) {
-    return SkillsCompanion(
+  SkillCompanion toCompanion(bool nullToAbsent) {
+    return SkillCompanion(
       id: Value(id),
       resumeId: Value(resumeId),
       name: Value(name),
@@ -2820,12 +2869,12 @@ class Skill extends DataClass implements Insertable<Skill> {
     );
   }
 
-  factory Skill.fromJson(
+  factory SkillData.fromJson(
     Map<String, dynamic> json, {
     ValueSerializer? serializer,
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Skill(
+    return SkillData(
       id: serializer.fromJson<String>(json['id']),
       resumeId: serializer.fromJson<String>(json['resumeId']),
       name: serializer.fromJson<String>(json['name']),
@@ -2847,14 +2896,14 @@ class Skill extends DataClass implements Insertable<Skill> {
     };
   }
 
-  Skill copyWith({
+  SkillData copyWith({
     String? id,
     String? resumeId,
     String? name,
     String? category,
     int? proficiencyLevel,
     int? orderIndex,
-  }) => Skill(
+  }) => SkillData(
     id: id ?? this.id,
     resumeId: resumeId ?? this.resumeId,
     name: name ?? this.name,
@@ -2862,8 +2911,8 @@ class Skill extends DataClass implements Insertable<Skill> {
     proficiencyLevel: proficiencyLevel ?? this.proficiencyLevel,
     orderIndex: orderIndex ?? this.orderIndex,
   );
-  Skill copyWithCompanion(SkillsCompanion data) {
-    return Skill(
+  SkillData copyWithCompanion(SkillCompanion data) {
+    return SkillData(
       id: data.id.present ? data.id.value : this.id,
       resumeId: data.resumeId.present ? data.resumeId.value : this.resumeId,
       name: data.name.present ? data.name.value : this.name,
@@ -2879,7 +2928,7 @@ class Skill extends DataClass implements Insertable<Skill> {
 
   @override
   String toString() {
-    return (StringBuffer('Skill(')
+    return (StringBuffer('SkillData(')
           ..write('id: $id, ')
           ..write('resumeId: $resumeId, ')
           ..write('name: $name, ')
@@ -2896,7 +2945,7 @@ class Skill extends DataClass implements Insertable<Skill> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Skill &&
+      (other is SkillData &&
           other.id == this.id &&
           other.resumeId == this.resumeId &&
           other.name == this.name &&
@@ -2905,7 +2954,7 @@ class Skill extends DataClass implements Insertable<Skill> {
           other.orderIndex == this.orderIndex);
 }
 
-class SkillsCompanion extends UpdateCompanion<Skill> {
+class SkillCompanion extends UpdateCompanion<SkillData> {
   final Value<String> id;
   final Value<String> resumeId;
   final Value<String> name;
@@ -2913,7 +2962,7 @@ class SkillsCompanion extends UpdateCompanion<Skill> {
   final Value<int> proficiencyLevel;
   final Value<int> orderIndex;
   final Value<int> rowid;
-  const SkillsCompanion({
+  const SkillCompanion({
     this.id = const Value.absent(),
     this.resumeId = const Value.absent(),
     this.name = const Value.absent(),
@@ -2922,7 +2971,7 @@ class SkillsCompanion extends UpdateCompanion<Skill> {
     this.orderIndex = const Value.absent(),
     this.rowid = const Value.absent(),
   });
-  SkillsCompanion.insert({
+  SkillCompanion.insert({
     required String id,
     required String resumeId,
     required String name,
@@ -2935,7 +2984,7 @@ class SkillsCompanion extends UpdateCompanion<Skill> {
        name = Value(name),
        category = Value(category),
        orderIndex = Value(orderIndex);
-  static Insertable<Skill> custom({
+  static Insertable<SkillData> custom({
     Expression<String>? id,
     Expression<String>? resumeId,
     Expression<String>? name,
@@ -2955,7 +3004,7 @@ class SkillsCompanion extends UpdateCompanion<Skill> {
     });
   }
 
-  SkillsCompanion copyWith({
+  SkillCompanion copyWith({
     Value<String>? id,
     Value<String>? resumeId,
     Value<String>? name,
@@ -2964,7 +3013,7 @@ class SkillsCompanion extends UpdateCompanion<Skill> {
     Value<int>? orderIndex,
     Value<int>? rowid,
   }) {
-    return SkillsCompanion(
+    return SkillCompanion(
       id: id ?? this.id,
       resumeId: resumeId ?? this.resumeId,
       name: name ?? this.name,
@@ -3004,7 +3053,7 @@ class SkillsCompanion extends UpdateCompanion<Skill> {
 
   @override
   String toString() {
-    return (StringBuffer('SkillsCompanion(')
+    return (StringBuffer('SkillCompanion(')
           ..write('id: $id, ')
           ..write('resumeId: $resumeId, ')
           ..write('name: $name, ')
@@ -3017,11 +3066,11 @@ class SkillsCompanion extends UpdateCompanion<Skill> {
   }
 }
 
-class $ProjectsTable extends Projects with TableInfo<$ProjectsTable, Project> {
+class $ProjectTable extends Project with TableInfo<$ProjectTable, ProjectData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
-  $ProjectsTable(this.attachedDatabase, [this._alias]);
+  $ProjectTable(this.attachedDatabase, [this._alias]);
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -3042,7 +3091,7 @@ class $ProjectsTable extends Projects with TableInfo<$ProjectsTable, Project> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
     defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES resumes (id)',
+      'REFERENCES resume (id) ON DELETE CASCADE',
     ),
   );
   static const VerificationMeta _nameMeta = const VerificationMeta('name');
@@ -3150,10 +3199,10 @@ class $ProjectsTable extends Projects with TableInfo<$ProjectsTable, Project> {
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
-  static const String $name = 'projects';
+  static const String $name = 'project';
   @override
   VerificationContext validateIntegrity(
-    Insertable<Project> instance, {
+    Insertable<ProjectData> instance, {
     bool isInserting = false,
   }) {
     final context = VerificationContext();
@@ -3241,9 +3290,9 @@ class $ProjectsTable extends Projects with TableInfo<$ProjectsTable, Project> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Project map(Map<String, dynamic> data, {String? tablePrefix}) {
+  ProjectData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Project(
+    return ProjectData(
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -3288,12 +3337,12 @@ class $ProjectsTable extends Projects with TableInfo<$ProjectsTable, Project> {
   }
 
   @override
-  $ProjectsTable createAlias(String alias) {
-    return $ProjectsTable(attachedDatabase, alias);
+  $ProjectTable createAlias(String alias) {
+    return $ProjectTable(attachedDatabase, alias);
   }
 }
 
-class Project extends DataClass implements Insertable<Project> {
+class ProjectData extends DataClass implements Insertable<ProjectData> {
   final String id;
   final String resumeId;
   final String name;
@@ -3304,7 +3353,7 @@ class Project extends DataClass implements Insertable<Project> {
   final DateTime? endDate;
   final bool isCurrent;
   final int orderIndex;
-  const Project({
+  const ProjectData({
     required this.id,
     required this.resumeId,
     required this.name,
@@ -3336,8 +3385,8 @@ class Project extends DataClass implements Insertable<Project> {
     return map;
   }
 
-  ProjectsCompanion toCompanion(bool nullToAbsent) {
-    return ProjectsCompanion(
+  ProjectCompanion toCompanion(bool nullToAbsent) {
+    return ProjectCompanion(
       id: Value(id),
       resumeId: Value(resumeId),
       name: Value(name),
@@ -3353,12 +3402,12 @@ class Project extends DataClass implements Insertable<Project> {
     );
   }
 
-  factory Project.fromJson(
+  factory ProjectData.fromJson(
     Map<String, dynamic> json, {
     ValueSerializer? serializer,
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Project(
+    return ProjectData(
       id: serializer.fromJson<String>(json['id']),
       resumeId: serializer.fromJson<String>(json['resumeId']),
       name: serializer.fromJson<String>(json['name']),
@@ -3388,7 +3437,7 @@ class Project extends DataClass implements Insertable<Project> {
     };
   }
 
-  Project copyWith({
+  ProjectData copyWith({
     String? id,
     String? resumeId,
     String? name,
@@ -3399,7 +3448,7 @@ class Project extends DataClass implements Insertable<Project> {
     Value<DateTime?> endDate = const Value.absent(),
     bool? isCurrent,
     int? orderIndex,
-  }) => Project(
+  }) => ProjectData(
     id: id ?? this.id,
     resumeId: resumeId ?? this.resumeId,
     name: name ?? this.name,
@@ -3411,8 +3460,8 @@ class Project extends DataClass implements Insertable<Project> {
     isCurrent: isCurrent ?? this.isCurrent,
     orderIndex: orderIndex ?? this.orderIndex,
   );
-  Project copyWithCompanion(ProjectsCompanion data) {
-    return Project(
+  ProjectData copyWithCompanion(ProjectCompanion data) {
+    return ProjectData(
       id: data.id.present ? data.id.value : this.id,
       resumeId: data.resumeId.present ? data.resumeId.value : this.resumeId,
       name: data.name.present ? data.name.value : this.name,
@@ -3434,7 +3483,7 @@ class Project extends DataClass implements Insertable<Project> {
 
   @override
   String toString() {
-    return (StringBuffer('Project(')
+    return (StringBuffer('ProjectData(')
           ..write('id: $id, ')
           ..write('resumeId: $resumeId, ')
           ..write('name: $name, ')
@@ -3465,7 +3514,7 @@ class Project extends DataClass implements Insertable<Project> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Project &&
+      (other is ProjectData &&
           other.id == this.id &&
           other.resumeId == this.resumeId &&
           other.name == this.name &&
@@ -3478,7 +3527,7 @@ class Project extends DataClass implements Insertable<Project> {
           other.orderIndex == this.orderIndex);
 }
 
-class ProjectsCompanion extends UpdateCompanion<Project> {
+class ProjectCompanion extends UpdateCompanion<ProjectData> {
   final Value<String> id;
   final Value<String> resumeId;
   final Value<String> name;
@@ -3490,7 +3539,7 @@ class ProjectsCompanion extends UpdateCompanion<Project> {
   final Value<bool> isCurrent;
   final Value<int> orderIndex;
   final Value<int> rowid;
-  const ProjectsCompanion({
+  const ProjectCompanion({
     this.id = const Value.absent(),
     this.resumeId = const Value.absent(),
     this.name = const Value.absent(),
@@ -3503,7 +3552,7 @@ class ProjectsCompanion extends UpdateCompanion<Project> {
     this.orderIndex = const Value.absent(),
     this.rowid = const Value.absent(),
   });
-  ProjectsCompanion.insert({
+  ProjectCompanion.insert({
     required String id,
     required String resumeId,
     required String name,
@@ -3522,7 +3571,7 @@ class ProjectsCompanion extends UpdateCompanion<Project> {
        technologies = Value(technologies),
        startDate = Value(startDate),
        orderIndex = Value(orderIndex);
-  static Insertable<Project> custom({
+  static Insertable<ProjectData> custom({
     Expression<String>? id,
     Expression<String>? resumeId,
     Expression<String>? name,
@@ -3550,7 +3599,7 @@ class ProjectsCompanion extends UpdateCompanion<Project> {
     });
   }
 
-  ProjectsCompanion copyWith({
+  ProjectCompanion copyWith({
     Value<String>? id,
     Value<String>? resumeId,
     Value<String>? name,
@@ -3563,7 +3612,7 @@ class ProjectsCompanion extends UpdateCompanion<Project> {
     Value<int>? orderIndex,
     Value<int>? rowid,
   }) {
-    return ProjectsCompanion(
+    return ProjectCompanion(
       id: id ?? this.id,
       resumeId: resumeId ?? this.resumeId,
       name: name ?? this.name,
@@ -3619,7 +3668,7 @@ class ProjectsCompanion extends UpdateCompanion<Project> {
 
   @override
   String toString() {
-    return (StringBuffer('ProjectsCompanion(')
+    return (StringBuffer('ProjectCompanion(')
           ..write('id: $id, ')
           ..write('resumeId: $resumeId, ')
           ..write('name: $name, ')
@@ -3636,12 +3685,12 @@ class ProjectsCompanion extends UpdateCompanion<Project> {
   }
 }
 
-class $CertificationsTable extends Certifications
-    with TableInfo<$CertificationsTable, Certification> {
+class $CertificationTable extends Certification
+    with TableInfo<$CertificationTable, CertificationData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
-  $CertificationsTable(this.attachedDatabase, [this._alias]);
+  $CertificationTable(this.attachedDatabase, [this._alias]);
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -3662,7 +3711,7 @@ class $CertificationsTable extends Certifications
     type: DriftSqlType.string,
     requiredDuringInsert: true,
     defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES resumes (id)',
+      'REFERENCES resume (id) ON DELETE CASCADE',
     ),
   );
   static const VerificationMeta _nameMeta = const VerificationMeta('name');
@@ -3754,10 +3803,10 @@ class $CertificationsTable extends Certifications
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
-  static const String $name = 'certifications';
+  static const String $name = 'certification';
   @override
   VerificationContext validateIntegrity(
-    Insertable<Certification> instance, {
+    Insertable<CertificationData> instance, {
     bool isInserting = false,
   }) {
     final context = VerificationContext();
@@ -3837,9 +3886,9 @@ class $CertificationsTable extends Certifications
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Certification map(Map<String, dynamic> data, {String? tablePrefix}) {
+  CertificationData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Certification(
+    return CertificationData(
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -3880,12 +3929,13 @@ class $CertificationsTable extends Certifications
   }
 
   @override
-  $CertificationsTable createAlias(String alias) {
-    return $CertificationsTable(attachedDatabase, alias);
+  $CertificationTable createAlias(String alias) {
+    return $CertificationTable(attachedDatabase, alias);
   }
 }
 
-class Certification extends DataClass implements Insertable<Certification> {
+class CertificationData extends DataClass
+    implements Insertable<CertificationData> {
   final String id;
   final String resumeId;
   final String name;
@@ -3895,7 +3945,7 @@ class Certification extends DataClass implements Insertable<Certification> {
   final String? credentialId;
   final String? url;
   final int orderIndex;
-  const Certification({
+  const CertificationData({
     required this.id,
     required this.resumeId,
     required this.name,
@@ -3927,8 +3977,8 @@ class Certification extends DataClass implements Insertable<Certification> {
     return map;
   }
 
-  CertificationsCompanion toCompanion(bool nullToAbsent) {
-    return CertificationsCompanion(
+  CertificationCompanion toCompanion(bool nullToAbsent) {
+    return CertificationCompanion(
       id: Value(id),
       resumeId: Value(resumeId),
       name: Value(name),
@@ -3945,12 +3995,12 @@ class Certification extends DataClass implements Insertable<Certification> {
     );
   }
 
-  factory Certification.fromJson(
+  factory CertificationData.fromJson(
     Map<String, dynamic> json, {
     ValueSerializer? serializer,
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Certification(
+    return CertificationData(
       id: serializer.fromJson<String>(json['id']),
       resumeId: serializer.fromJson<String>(json['resumeId']),
       name: serializer.fromJson<String>(json['name']),
@@ -3980,7 +4030,7 @@ class Certification extends DataClass implements Insertable<Certification> {
     };
   }
 
-  Certification copyWith({
+  CertificationData copyWith({
     String? id,
     String? resumeId,
     String? name,
@@ -3990,7 +4040,7 @@ class Certification extends DataClass implements Insertable<Certification> {
     Value<String?> credentialId = const Value.absent(),
     Value<String?> url = const Value.absent(),
     int? orderIndex,
-  }) => Certification(
+  }) => CertificationData(
     id: id ?? this.id,
     resumeId: resumeId ?? this.resumeId,
     name: name ?? this.name,
@@ -4001,8 +4051,8 @@ class Certification extends DataClass implements Insertable<Certification> {
     url: url.present ? url.value : this.url,
     orderIndex: orderIndex ?? this.orderIndex,
   );
-  Certification copyWithCompanion(CertificationsCompanion data) {
-    return Certification(
+  CertificationData copyWithCompanion(CertificationCompanion data) {
+    return CertificationData(
       id: data.id.present ? data.id.value : this.id,
       resumeId: data.resumeId.present ? data.resumeId.value : this.resumeId,
       name: data.name.present ? data.name.value : this.name,
@@ -4025,7 +4075,7 @@ class Certification extends DataClass implements Insertable<Certification> {
 
   @override
   String toString() {
-    return (StringBuffer('Certification(')
+    return (StringBuffer('CertificationData(')
           ..write('id: $id, ')
           ..write('resumeId: $resumeId, ')
           ..write('name: $name, ')
@@ -4054,7 +4104,7 @@ class Certification extends DataClass implements Insertable<Certification> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Certification &&
+      (other is CertificationData &&
           other.id == this.id &&
           other.resumeId == this.resumeId &&
           other.name == this.name &&
@@ -4066,7 +4116,7 @@ class Certification extends DataClass implements Insertable<Certification> {
           other.orderIndex == this.orderIndex);
 }
 
-class CertificationsCompanion extends UpdateCompanion<Certification> {
+class CertificationCompanion extends UpdateCompanion<CertificationData> {
   final Value<String> id;
   final Value<String> resumeId;
   final Value<String> name;
@@ -4077,7 +4127,7 @@ class CertificationsCompanion extends UpdateCompanion<Certification> {
   final Value<String?> url;
   final Value<int> orderIndex;
   final Value<int> rowid;
-  const CertificationsCompanion({
+  const CertificationCompanion({
     this.id = const Value.absent(),
     this.resumeId = const Value.absent(),
     this.name = const Value.absent(),
@@ -4089,7 +4139,7 @@ class CertificationsCompanion extends UpdateCompanion<Certification> {
     this.orderIndex = const Value.absent(),
     this.rowid = const Value.absent(),
   });
-  CertificationsCompanion.insert({
+  CertificationCompanion.insert({
     required String id,
     required String resumeId,
     required String name,
@@ -4106,7 +4156,7 @@ class CertificationsCompanion extends UpdateCompanion<Certification> {
        issuingOrganization = Value(issuingOrganization),
        issueDate = Value(issueDate),
        orderIndex = Value(orderIndex);
-  static Insertable<Certification> custom({
+  static Insertable<CertificationData> custom({
     Expression<String>? id,
     Expression<String>? resumeId,
     Expression<String>? name,
@@ -4133,7 +4183,7 @@ class CertificationsCompanion extends UpdateCompanion<Certification> {
     });
   }
 
-  CertificationsCompanion copyWith({
+  CertificationCompanion copyWith({
     Value<String>? id,
     Value<String>? resumeId,
     Value<String>? name,
@@ -4145,7 +4195,7 @@ class CertificationsCompanion extends UpdateCompanion<Certification> {
     Value<int>? orderIndex,
     Value<int>? rowid,
   }) {
-    return CertificationsCompanion(
+    return CertificationCompanion(
       id: id ?? this.id,
       resumeId: resumeId ?? this.resumeId,
       name: name ?? this.name,
@@ -4197,7 +4247,7 @@ class CertificationsCompanion extends UpdateCompanion<Certification> {
 
   @override
   String toString() {
-    return (StringBuffer('CertificationsCompanion(')
+    return (StringBuffer('CertificationCompanion(')
           ..write('id: $id, ')
           ..write('resumeId: $resumeId, ')
           ..write('name: $name, ')
@@ -4213,12 +4263,12 @@ class CertificationsCompanion extends UpdateCompanion<Certification> {
   }
 }
 
-class $LanguagesTable extends Languages
-    with TableInfo<$LanguagesTable, Language> {
+class $LanguageTable extends Language
+    with TableInfo<$LanguageTable, LanguageData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
-  $LanguagesTable(this.attachedDatabase, [this._alias]);
+  $LanguageTable(this.attachedDatabase, [this._alias]);
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -4239,7 +4289,7 @@ class $LanguagesTable extends Languages
     type: DriftSqlType.string,
     requiredDuringInsert: true,
     defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES resumes (id)',
+      'REFERENCES resume (id) ON DELETE CASCADE',
     ),
   );
   static const VerificationMeta _nameMeta = const VerificationMeta('name');
@@ -4285,10 +4335,10 @@ class $LanguagesTable extends Languages
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
-  static const String $name = 'languages';
+  static const String $name = 'language';
   @override
   VerificationContext validateIntegrity(
-    Insertable<Language> instance, {
+    Insertable<LanguageData> instance, {
     bool isInserting = false,
   }) {
     final context = VerificationContext();
@@ -4339,9 +4389,9 @@ class $LanguagesTable extends Languages
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Language map(Map<String, dynamic> data, {String? tablePrefix}) {
+  LanguageData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Language(
+    return LanguageData(
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -4366,18 +4416,18 @@ class $LanguagesTable extends Languages
   }
 
   @override
-  $LanguagesTable createAlias(String alias) {
-    return $LanguagesTable(attachedDatabase, alias);
+  $LanguageTable createAlias(String alias) {
+    return $LanguageTable(attachedDatabase, alias);
   }
 }
 
-class Language extends DataClass implements Insertable<Language> {
+class LanguageData extends DataClass implements Insertable<LanguageData> {
   final String id;
   final String resumeId;
   final String name;
   final String proficiency;
   final int orderIndex;
-  const Language({
+  const LanguageData({
     required this.id,
     required this.resumeId,
     required this.name,
@@ -4395,8 +4445,8 @@ class Language extends DataClass implements Insertable<Language> {
     return map;
   }
 
-  LanguagesCompanion toCompanion(bool nullToAbsent) {
-    return LanguagesCompanion(
+  LanguageCompanion toCompanion(bool nullToAbsent) {
+    return LanguageCompanion(
       id: Value(id),
       resumeId: Value(resumeId),
       name: Value(name),
@@ -4405,12 +4455,12 @@ class Language extends DataClass implements Insertable<Language> {
     );
   }
 
-  factory Language.fromJson(
+  factory LanguageData.fromJson(
     Map<String, dynamic> json, {
     ValueSerializer? serializer,
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Language(
+    return LanguageData(
       id: serializer.fromJson<String>(json['id']),
       resumeId: serializer.fromJson<String>(json['resumeId']),
       name: serializer.fromJson<String>(json['name']),
@@ -4430,21 +4480,21 @@ class Language extends DataClass implements Insertable<Language> {
     };
   }
 
-  Language copyWith({
+  LanguageData copyWith({
     String? id,
     String? resumeId,
     String? name,
     String? proficiency,
     int? orderIndex,
-  }) => Language(
+  }) => LanguageData(
     id: id ?? this.id,
     resumeId: resumeId ?? this.resumeId,
     name: name ?? this.name,
     proficiency: proficiency ?? this.proficiency,
     orderIndex: orderIndex ?? this.orderIndex,
   );
-  Language copyWithCompanion(LanguagesCompanion data) {
-    return Language(
+  LanguageData copyWithCompanion(LanguageCompanion data) {
+    return LanguageData(
       id: data.id.present ? data.id.value : this.id,
       resumeId: data.resumeId.present ? data.resumeId.value : this.resumeId,
       name: data.name.present ? data.name.value : this.name,
@@ -4459,7 +4509,7 @@ class Language extends DataClass implements Insertable<Language> {
 
   @override
   String toString() {
-    return (StringBuffer('Language(')
+    return (StringBuffer('LanguageData(')
           ..write('id: $id, ')
           ..write('resumeId: $resumeId, ')
           ..write('name: $name, ')
@@ -4474,7 +4524,7 @@ class Language extends DataClass implements Insertable<Language> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Language &&
+      (other is LanguageData &&
           other.id == this.id &&
           other.resumeId == this.resumeId &&
           other.name == this.name &&
@@ -4482,14 +4532,14 @@ class Language extends DataClass implements Insertable<Language> {
           other.orderIndex == this.orderIndex);
 }
 
-class LanguagesCompanion extends UpdateCompanion<Language> {
+class LanguageCompanion extends UpdateCompanion<LanguageData> {
   final Value<String> id;
   final Value<String> resumeId;
   final Value<String> name;
   final Value<String> proficiency;
   final Value<int> orderIndex;
   final Value<int> rowid;
-  const LanguagesCompanion({
+  const LanguageCompanion({
     this.id = const Value.absent(),
     this.resumeId = const Value.absent(),
     this.name = const Value.absent(),
@@ -4497,7 +4547,7 @@ class LanguagesCompanion extends UpdateCompanion<Language> {
     this.orderIndex = const Value.absent(),
     this.rowid = const Value.absent(),
   });
-  LanguagesCompanion.insert({
+  LanguageCompanion.insert({
     required String id,
     required String resumeId,
     required String name,
@@ -4509,7 +4559,7 @@ class LanguagesCompanion extends UpdateCompanion<Language> {
        name = Value(name),
        proficiency = Value(proficiency),
        orderIndex = Value(orderIndex);
-  static Insertable<Language> custom({
+  static Insertable<LanguageData> custom({
     Expression<String>? id,
     Expression<String>? resumeId,
     Expression<String>? name,
@@ -4527,7 +4577,7 @@ class LanguagesCompanion extends UpdateCompanion<Language> {
     });
   }
 
-  LanguagesCompanion copyWith({
+  LanguageCompanion copyWith({
     Value<String>? id,
     Value<String>? resumeId,
     Value<String>? name,
@@ -4535,7 +4585,7 @@ class LanguagesCompanion extends UpdateCompanion<Language> {
     Value<int>? orderIndex,
     Value<int>? rowid,
   }) {
-    return LanguagesCompanion(
+    return LanguageCompanion(
       id: id ?? this.id,
       resumeId: resumeId ?? this.resumeId,
       name: name ?? this.name,
@@ -4571,7 +4621,7 @@ class LanguagesCompanion extends UpdateCompanion<Language> {
 
   @override
   String toString() {
-    return (StringBuffer('LanguagesCompanion(')
+    return (StringBuffer('LanguageCompanion(')
           ..write('id: $id, ')
           ..write('resumeId: $resumeId, ')
           ..write('name: $name, ')
@@ -4583,11 +4633,11 @@ class LanguagesCompanion extends UpdateCompanion<Language> {
   }
 }
 
-class $HobbiesTable extends Hobbies with TableInfo<$HobbiesTable, Hobby> {
+class $HobbyTable extends Hobby with TableInfo<$HobbyTable, HobbyData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
-  $HobbiesTable(this.attachedDatabase, [this._alias]);
+  $HobbyTable(this.attachedDatabase, [this._alias]);
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -4608,7 +4658,7 @@ class $HobbiesTable extends Hobbies with TableInfo<$HobbiesTable, Hobby> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
     defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES resumes (id)',
+      'REFERENCES resume (id) ON DELETE CASCADE',
     ),
   );
   static const VerificationMeta _nameMeta = const VerificationMeta('name');
@@ -4666,10 +4716,10 @@ class $HobbiesTable extends Hobbies with TableInfo<$HobbiesTable, Hobby> {
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
-  static const String $name = 'hobbies';
+  static const String $name = 'hobby';
   @override
   VerificationContext validateIntegrity(
-    Insertable<Hobby> instance, {
+    Insertable<HobbyData> instance, {
     bool isInserting = false,
   }) {
     final context = VerificationContext();
@@ -4728,9 +4778,9 @@ class $HobbiesTable extends Hobbies with TableInfo<$HobbiesTable, Hobby> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Hobby map(Map<String, dynamic> data, {String? tablePrefix}) {
+  HobbyData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Hobby(
+    return HobbyData(
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -4759,19 +4809,19 @@ class $HobbiesTable extends Hobbies with TableInfo<$HobbiesTable, Hobby> {
   }
 
   @override
-  $HobbiesTable createAlias(String alias) {
-    return $HobbiesTable(attachedDatabase, alias);
+  $HobbyTable createAlias(String alias) {
+    return $HobbyTable(attachedDatabase, alias);
   }
 }
 
-class Hobby extends DataClass implements Insertable<Hobby> {
+class HobbyData extends DataClass implements Insertable<HobbyData> {
   final String id;
   final String resumeId;
   final String name;
   final String description;
   final String category;
   final int orderIndex;
-  const Hobby({
+  const HobbyData({
     required this.id,
     required this.resumeId,
     required this.name,
@@ -4791,8 +4841,8 @@ class Hobby extends DataClass implements Insertable<Hobby> {
     return map;
   }
 
-  HobbiesCompanion toCompanion(bool nullToAbsent) {
-    return HobbiesCompanion(
+  HobbyCompanion toCompanion(bool nullToAbsent) {
+    return HobbyCompanion(
       id: Value(id),
       resumeId: Value(resumeId),
       name: Value(name),
@@ -4802,12 +4852,12 @@ class Hobby extends DataClass implements Insertable<Hobby> {
     );
   }
 
-  factory Hobby.fromJson(
+  factory HobbyData.fromJson(
     Map<String, dynamic> json, {
     ValueSerializer? serializer,
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Hobby(
+    return HobbyData(
       id: serializer.fromJson<String>(json['id']),
       resumeId: serializer.fromJson<String>(json['resumeId']),
       name: serializer.fromJson<String>(json['name']),
@@ -4829,14 +4879,14 @@ class Hobby extends DataClass implements Insertable<Hobby> {
     };
   }
 
-  Hobby copyWith({
+  HobbyData copyWith({
     String? id,
     String? resumeId,
     String? name,
     String? description,
     String? category,
     int? orderIndex,
-  }) => Hobby(
+  }) => HobbyData(
     id: id ?? this.id,
     resumeId: resumeId ?? this.resumeId,
     name: name ?? this.name,
@@ -4844,8 +4894,8 @@ class Hobby extends DataClass implements Insertable<Hobby> {
     category: category ?? this.category,
     orderIndex: orderIndex ?? this.orderIndex,
   );
-  Hobby copyWithCompanion(HobbiesCompanion data) {
-    return Hobby(
+  HobbyData copyWithCompanion(HobbyCompanion data) {
+    return HobbyData(
       id: data.id.present ? data.id.value : this.id,
       resumeId: data.resumeId.present ? data.resumeId.value : this.resumeId,
       name: data.name.present ? data.name.value : this.name,
@@ -4861,7 +4911,7 @@ class Hobby extends DataClass implements Insertable<Hobby> {
 
   @override
   String toString() {
-    return (StringBuffer('Hobby(')
+    return (StringBuffer('HobbyData(')
           ..write('id: $id, ')
           ..write('resumeId: $resumeId, ')
           ..write('name: $name, ')
@@ -4878,7 +4928,7 @@ class Hobby extends DataClass implements Insertable<Hobby> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Hobby &&
+      (other is HobbyData &&
           other.id == this.id &&
           other.resumeId == this.resumeId &&
           other.name == this.name &&
@@ -4887,7 +4937,7 @@ class Hobby extends DataClass implements Insertable<Hobby> {
           other.orderIndex == this.orderIndex);
 }
 
-class HobbiesCompanion extends UpdateCompanion<Hobby> {
+class HobbyCompanion extends UpdateCompanion<HobbyData> {
   final Value<String> id;
   final Value<String> resumeId;
   final Value<String> name;
@@ -4895,7 +4945,7 @@ class HobbiesCompanion extends UpdateCompanion<Hobby> {
   final Value<String> category;
   final Value<int> orderIndex;
   final Value<int> rowid;
-  const HobbiesCompanion({
+  const HobbyCompanion({
     this.id = const Value.absent(),
     this.resumeId = const Value.absent(),
     this.name = const Value.absent(),
@@ -4904,7 +4954,7 @@ class HobbiesCompanion extends UpdateCompanion<Hobby> {
     this.orderIndex = const Value.absent(),
     this.rowid = const Value.absent(),
   });
-  HobbiesCompanion.insert({
+  HobbyCompanion.insert({
     required String id,
     required String resumeId,
     required String name,
@@ -4918,7 +4968,7 @@ class HobbiesCompanion extends UpdateCompanion<Hobby> {
        description = Value(description),
        category = Value(category),
        orderIndex = Value(orderIndex);
-  static Insertable<Hobby> custom({
+  static Insertable<HobbyData> custom({
     Expression<String>? id,
     Expression<String>? resumeId,
     Expression<String>? name,
@@ -4938,7 +4988,7 @@ class HobbiesCompanion extends UpdateCompanion<Hobby> {
     });
   }
 
-  HobbiesCompanion copyWith({
+  HobbyCompanion copyWith({
     Value<String>? id,
     Value<String>? resumeId,
     Value<String>? name,
@@ -4947,7 +4997,7 @@ class HobbiesCompanion extends UpdateCompanion<Hobby> {
     Value<int>? orderIndex,
     Value<int>? rowid,
   }) {
-    return HobbiesCompanion(
+    return HobbyCompanion(
       id: id ?? this.id,
       resumeId: resumeId ?? this.resumeId,
       name: name ?? this.name,
@@ -4987,7 +5037,7 @@ class HobbiesCompanion extends UpdateCompanion<Hobby> {
 
   @override
   String toString() {
-    return (StringBuffer('HobbiesCompanion(')
+    return (StringBuffer('HobbyCompanion(')
           ..write('id: $id, ')
           ..write('resumeId: $resumeId, ')
           ..write('name: $name, ')
@@ -5000,12 +5050,12 @@ class HobbiesCompanion extends UpdateCompanion<Hobby> {
   }
 }
 
-class $CustomSectionsTable extends CustomSections
-    with TableInfo<$CustomSectionsTable, CustomSection> {
+class $CustomSectionTable extends CustomSection
+    with TableInfo<$CustomSectionTable, CustomSectionData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
-  $CustomSectionsTable(this.attachedDatabase, [this._alias]);
+  $CustomSectionTable(this.attachedDatabase, [this._alias]);
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -5026,7 +5076,7 @@ class $CustomSectionsTable extends CustomSections
     type: DriftSqlType.string,
     requiredDuringInsert: true,
     defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES resumes (id)',
+      'REFERENCES resume (id) ON DELETE CASCADE',
     ),
   );
   static const VerificationMeta _titleMeta = const VerificationMeta('title');
@@ -5072,10 +5122,10 @@ class $CustomSectionsTable extends CustomSections
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
-  static const String $name = 'custom_sections';
+  static const String $name = 'custom_section';
   @override
   VerificationContext validateIntegrity(
-    Insertable<CustomSection> instance, {
+    Insertable<CustomSectionData> instance, {
     bool isInserting = false,
   }) {
     final context = VerificationContext();
@@ -5123,9 +5173,9 @@ class $CustomSectionsTable extends CustomSections
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  CustomSection map(Map<String, dynamic> data, {String? tablePrefix}) {
+  CustomSectionData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return CustomSection(
+    return CustomSectionData(
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -5150,18 +5200,19 @@ class $CustomSectionsTable extends CustomSections
   }
 
   @override
-  $CustomSectionsTable createAlias(String alias) {
-    return $CustomSectionsTable(attachedDatabase, alias);
+  $CustomSectionTable createAlias(String alias) {
+    return $CustomSectionTable(attachedDatabase, alias);
   }
 }
 
-class CustomSection extends DataClass implements Insertable<CustomSection> {
+class CustomSectionData extends DataClass
+    implements Insertable<CustomSectionData> {
   final String id;
   final String resumeId;
   final String title;
   final String content;
   final int orderIndex;
-  const CustomSection({
+  const CustomSectionData({
     required this.id,
     required this.resumeId,
     required this.title,
@@ -5179,8 +5230,8 @@ class CustomSection extends DataClass implements Insertable<CustomSection> {
     return map;
   }
 
-  CustomSectionsCompanion toCompanion(bool nullToAbsent) {
-    return CustomSectionsCompanion(
+  CustomSectionCompanion toCompanion(bool nullToAbsent) {
+    return CustomSectionCompanion(
       id: Value(id),
       resumeId: Value(resumeId),
       title: Value(title),
@@ -5189,12 +5240,12 @@ class CustomSection extends DataClass implements Insertable<CustomSection> {
     );
   }
 
-  factory CustomSection.fromJson(
+  factory CustomSectionData.fromJson(
     Map<String, dynamic> json, {
     ValueSerializer? serializer,
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return CustomSection(
+    return CustomSectionData(
       id: serializer.fromJson<String>(json['id']),
       resumeId: serializer.fromJson<String>(json['resumeId']),
       title: serializer.fromJson<String>(json['title']),
@@ -5214,21 +5265,21 @@ class CustomSection extends DataClass implements Insertable<CustomSection> {
     };
   }
 
-  CustomSection copyWith({
+  CustomSectionData copyWith({
     String? id,
     String? resumeId,
     String? title,
     String? content,
     int? orderIndex,
-  }) => CustomSection(
+  }) => CustomSectionData(
     id: id ?? this.id,
     resumeId: resumeId ?? this.resumeId,
     title: title ?? this.title,
     content: content ?? this.content,
     orderIndex: orderIndex ?? this.orderIndex,
   );
-  CustomSection copyWithCompanion(CustomSectionsCompanion data) {
-    return CustomSection(
+  CustomSectionData copyWithCompanion(CustomSectionCompanion data) {
+    return CustomSectionData(
       id: data.id.present ? data.id.value : this.id,
       resumeId: data.resumeId.present ? data.resumeId.value : this.resumeId,
       title: data.title.present ? data.title.value : this.title,
@@ -5241,7 +5292,7 @@ class CustomSection extends DataClass implements Insertable<CustomSection> {
 
   @override
   String toString() {
-    return (StringBuffer('CustomSection(')
+    return (StringBuffer('CustomSectionData(')
           ..write('id: $id, ')
           ..write('resumeId: $resumeId, ')
           ..write('title: $title, ')
@@ -5256,7 +5307,7 @@ class CustomSection extends DataClass implements Insertable<CustomSection> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is CustomSection &&
+      (other is CustomSectionData &&
           other.id == this.id &&
           other.resumeId == this.resumeId &&
           other.title == this.title &&
@@ -5264,14 +5315,14 @@ class CustomSection extends DataClass implements Insertable<CustomSection> {
           other.orderIndex == this.orderIndex);
 }
 
-class CustomSectionsCompanion extends UpdateCompanion<CustomSection> {
+class CustomSectionCompanion extends UpdateCompanion<CustomSectionData> {
   final Value<String> id;
   final Value<String> resumeId;
   final Value<String> title;
   final Value<String> content;
   final Value<int> orderIndex;
   final Value<int> rowid;
-  const CustomSectionsCompanion({
+  const CustomSectionCompanion({
     this.id = const Value.absent(),
     this.resumeId = const Value.absent(),
     this.title = const Value.absent(),
@@ -5279,7 +5330,7 @@ class CustomSectionsCompanion extends UpdateCompanion<CustomSection> {
     this.orderIndex = const Value.absent(),
     this.rowid = const Value.absent(),
   });
-  CustomSectionsCompanion.insert({
+  CustomSectionCompanion.insert({
     required String id,
     required String resumeId,
     required String title,
@@ -5291,7 +5342,7 @@ class CustomSectionsCompanion extends UpdateCompanion<CustomSection> {
        title = Value(title),
        content = Value(content),
        orderIndex = Value(orderIndex);
-  static Insertable<CustomSection> custom({
+  static Insertable<CustomSectionData> custom({
     Expression<String>? id,
     Expression<String>? resumeId,
     Expression<String>? title,
@@ -5309,7 +5360,7 @@ class CustomSectionsCompanion extends UpdateCompanion<CustomSection> {
     });
   }
 
-  CustomSectionsCompanion copyWith({
+  CustomSectionCompanion copyWith({
     Value<String>? id,
     Value<String>? resumeId,
     Value<String>? title,
@@ -5317,7 +5368,7 @@ class CustomSectionsCompanion extends UpdateCompanion<CustomSection> {
     Value<int>? orderIndex,
     Value<int>? rowid,
   }) {
-    return CustomSectionsCompanion(
+    return CustomSectionCompanion(
       id: id ?? this.id,
       resumeId: resumeId ?? this.resumeId,
       title: title ?? this.title,
@@ -5353,7 +5404,7 @@ class CustomSectionsCompanion extends UpdateCompanion<CustomSection> {
 
   @override
   String toString() {
-    return (StringBuffer('CustomSectionsCompanion(')
+    return (StringBuffer('CustomSectionCompanion(')
           ..write('id: $id, ')
           ..write('resumeId: $resumeId, ')
           ..write('title: $title, ')
@@ -5365,39 +5416,1540 @@ class CustomSectionsCompanion extends UpdateCompanion<CustomSection> {
   }
 }
 
+class $ReferenceTable extends Reference
+    with TableInfo<$ReferenceTable, ReferenceData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ReferenceTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _resumeIdMeta = const VerificationMeta(
+    'resumeId',
+  );
+  @override
+  late final GeneratedColumn<String> resumeId = GeneratedColumn<String>(
+    'resume_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES resume (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _positionMeta = const VerificationMeta(
+    'position',
+  );
+  @override
+  late final GeneratedColumn<String> position = GeneratedColumn<String>(
+    'position',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _companyMeta = const VerificationMeta(
+    'company',
+  );
+  @override
+  late final GeneratedColumn<String> company = GeneratedColumn<String>(
+    'company',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _emailMeta = const VerificationMeta('email');
+  @override
+  late final GeneratedColumn<String> email = GeneratedColumn<String>(
+    'email',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _phoneMeta = const VerificationMeta('phone');
+  @override
+  late final GeneratedColumn<String> phone = GeneratedColumn<String>(
+    'phone',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _orderIndexMeta = const VerificationMeta(
+    'orderIndex',
+  );
+  @override
+  late final GeneratedColumn<int> orderIndex = GeneratedColumn<int>(
+    'order_index',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    resumeId,
+    name,
+    position,
+    company,
+    email,
+    phone,
+    orderIndex,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'reference';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ReferenceData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('resume_id')) {
+      context.handle(
+        _resumeIdMeta,
+        resumeId.isAcceptableOrUnknown(data['resume_id']!, _resumeIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_resumeIdMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('position')) {
+      context.handle(
+        _positionMeta,
+        position.isAcceptableOrUnknown(data['position']!, _positionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_positionMeta);
+    }
+    if (data.containsKey('company')) {
+      context.handle(
+        _companyMeta,
+        company.isAcceptableOrUnknown(data['company']!, _companyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_companyMeta);
+    }
+    if (data.containsKey('email')) {
+      context.handle(
+        _emailMeta,
+        email.isAcceptableOrUnknown(data['email']!, _emailMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_emailMeta);
+    }
+    if (data.containsKey('phone')) {
+      context.handle(
+        _phoneMeta,
+        phone.isAcceptableOrUnknown(data['phone']!, _phoneMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_phoneMeta);
+    }
+    if (data.containsKey('order_index')) {
+      context.handle(
+        _orderIndexMeta,
+        orderIndex.isAcceptableOrUnknown(data['order_index']!, _orderIndexMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_orderIndexMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ReferenceData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ReferenceData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      resumeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}resume_id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      position: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}position'],
+      )!,
+      company: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}company'],
+      )!,
+      email: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}email'],
+      )!,
+      phone: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}phone'],
+      )!,
+      orderIndex: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}order_index'],
+      )!,
+    );
+  }
+
+  @override
+  $ReferenceTable createAlias(String alias) {
+    return $ReferenceTable(attachedDatabase, alias);
+  }
+}
+
+class ReferenceData extends DataClass implements Insertable<ReferenceData> {
+  final String id;
+  final String resumeId;
+  final String name;
+  final String position;
+  final String company;
+  final String email;
+  final String phone;
+  final int orderIndex;
+  const ReferenceData({
+    required this.id,
+    required this.resumeId,
+    required this.name,
+    required this.position,
+    required this.company,
+    required this.email,
+    required this.phone,
+    required this.orderIndex,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['resume_id'] = Variable<String>(resumeId);
+    map['name'] = Variable<String>(name);
+    map['position'] = Variable<String>(position);
+    map['company'] = Variable<String>(company);
+    map['email'] = Variable<String>(email);
+    map['phone'] = Variable<String>(phone);
+    map['order_index'] = Variable<int>(orderIndex);
+    return map;
+  }
+
+  ReferenceCompanion toCompanion(bool nullToAbsent) {
+    return ReferenceCompanion(
+      id: Value(id),
+      resumeId: Value(resumeId),
+      name: Value(name),
+      position: Value(position),
+      company: Value(company),
+      email: Value(email),
+      phone: Value(phone),
+      orderIndex: Value(orderIndex),
+    );
+  }
+
+  factory ReferenceData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ReferenceData(
+      id: serializer.fromJson<String>(json['id']),
+      resumeId: serializer.fromJson<String>(json['resumeId']),
+      name: serializer.fromJson<String>(json['name']),
+      position: serializer.fromJson<String>(json['position']),
+      company: serializer.fromJson<String>(json['company']),
+      email: serializer.fromJson<String>(json['email']),
+      phone: serializer.fromJson<String>(json['phone']),
+      orderIndex: serializer.fromJson<int>(json['orderIndex']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'resumeId': serializer.toJson<String>(resumeId),
+      'name': serializer.toJson<String>(name),
+      'position': serializer.toJson<String>(position),
+      'company': serializer.toJson<String>(company),
+      'email': serializer.toJson<String>(email),
+      'phone': serializer.toJson<String>(phone),
+      'orderIndex': serializer.toJson<int>(orderIndex),
+    };
+  }
+
+  ReferenceData copyWith({
+    String? id,
+    String? resumeId,
+    String? name,
+    String? position,
+    String? company,
+    String? email,
+    String? phone,
+    int? orderIndex,
+  }) => ReferenceData(
+    id: id ?? this.id,
+    resumeId: resumeId ?? this.resumeId,
+    name: name ?? this.name,
+    position: position ?? this.position,
+    company: company ?? this.company,
+    email: email ?? this.email,
+    phone: phone ?? this.phone,
+    orderIndex: orderIndex ?? this.orderIndex,
+  );
+  ReferenceData copyWithCompanion(ReferenceCompanion data) {
+    return ReferenceData(
+      id: data.id.present ? data.id.value : this.id,
+      resumeId: data.resumeId.present ? data.resumeId.value : this.resumeId,
+      name: data.name.present ? data.name.value : this.name,
+      position: data.position.present ? data.position.value : this.position,
+      company: data.company.present ? data.company.value : this.company,
+      email: data.email.present ? data.email.value : this.email,
+      phone: data.phone.present ? data.phone.value : this.phone,
+      orderIndex: data.orderIndex.present
+          ? data.orderIndex.value
+          : this.orderIndex,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReferenceData(')
+          ..write('id: $id, ')
+          ..write('resumeId: $resumeId, ')
+          ..write('name: $name, ')
+          ..write('position: $position, ')
+          ..write('company: $company, ')
+          ..write('email: $email, ')
+          ..write('phone: $phone, ')
+          ..write('orderIndex: $orderIndex')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    resumeId,
+    name,
+    position,
+    company,
+    email,
+    phone,
+    orderIndex,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ReferenceData &&
+          other.id == this.id &&
+          other.resumeId == this.resumeId &&
+          other.name == this.name &&
+          other.position == this.position &&
+          other.company == this.company &&
+          other.email == this.email &&
+          other.phone == this.phone &&
+          other.orderIndex == this.orderIndex);
+}
+
+class ReferenceCompanion extends UpdateCompanion<ReferenceData> {
+  final Value<String> id;
+  final Value<String> resumeId;
+  final Value<String> name;
+  final Value<String> position;
+  final Value<String> company;
+  final Value<String> email;
+  final Value<String> phone;
+  final Value<int> orderIndex;
+  final Value<int> rowid;
+  const ReferenceCompanion({
+    this.id = const Value.absent(),
+    this.resumeId = const Value.absent(),
+    this.name = const Value.absent(),
+    this.position = const Value.absent(),
+    this.company = const Value.absent(),
+    this.email = const Value.absent(),
+    this.phone = const Value.absent(),
+    this.orderIndex = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ReferenceCompanion.insert({
+    required String id,
+    required String resumeId,
+    required String name,
+    required String position,
+    required String company,
+    required String email,
+    required String phone,
+    required int orderIndex,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       resumeId = Value(resumeId),
+       name = Value(name),
+       position = Value(position),
+       company = Value(company),
+       email = Value(email),
+       phone = Value(phone),
+       orderIndex = Value(orderIndex);
+  static Insertable<ReferenceData> custom({
+    Expression<String>? id,
+    Expression<String>? resumeId,
+    Expression<String>? name,
+    Expression<String>? position,
+    Expression<String>? company,
+    Expression<String>? email,
+    Expression<String>? phone,
+    Expression<int>? orderIndex,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (resumeId != null) 'resume_id': resumeId,
+      if (name != null) 'name': name,
+      if (position != null) 'position': position,
+      if (company != null) 'company': company,
+      if (email != null) 'email': email,
+      if (phone != null) 'phone': phone,
+      if (orderIndex != null) 'order_index': orderIndex,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ReferenceCompanion copyWith({
+    Value<String>? id,
+    Value<String>? resumeId,
+    Value<String>? name,
+    Value<String>? position,
+    Value<String>? company,
+    Value<String>? email,
+    Value<String>? phone,
+    Value<int>? orderIndex,
+    Value<int>? rowid,
+  }) {
+    return ReferenceCompanion(
+      id: id ?? this.id,
+      resumeId: resumeId ?? this.resumeId,
+      name: name ?? this.name,
+      position: position ?? this.position,
+      company: company ?? this.company,
+      email: email ?? this.email,
+      phone: phone ?? this.phone,
+      orderIndex: orderIndex ?? this.orderIndex,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (resumeId.present) {
+      map['resume_id'] = Variable<String>(resumeId.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (position.present) {
+      map['position'] = Variable<String>(position.value);
+    }
+    if (company.present) {
+      map['company'] = Variable<String>(company.value);
+    }
+    if (email.present) {
+      map['email'] = Variable<String>(email.value);
+    }
+    if (phone.present) {
+      map['phone'] = Variable<String>(phone.value);
+    }
+    if (orderIndex.present) {
+      map['order_index'] = Variable<int>(orderIndex.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReferenceCompanion(')
+          ..write('id: $id, ')
+          ..write('resumeId: $resumeId, ')
+          ..write('name: $name, ')
+          ..write('position: $position, ')
+          ..write('company: $company, ')
+          ..write('email: $email, ')
+          ..write('phone: $phone, ')
+          ..write('orderIndex: $orderIndex, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $CourseTable extends Course with TableInfo<$CourseTable, CourseData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CourseTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _resumeIdMeta = const VerificationMeta(
+    'resumeId',
+  );
+  @override
+  late final GeneratedColumn<String> resumeId = GeneratedColumn<String>(
+    'resume_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES resume (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _institutionMeta = const VerificationMeta(
+    'institution',
+  );
+  @override
+  late final GeneratedColumn<String> institution = GeneratedColumn<String>(
+    'institution',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _completionDateMeta = const VerificationMeta(
+    'completionDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> completionDate =
+      GeneratedColumn<DateTime>(
+        'completion_date',
+        aliasedName,
+        false,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _descriptionMeta = const VerificationMeta(
+    'description',
+  );
+  @override
+  late final GeneratedColumn<String> description = GeneratedColumn<String>(
+    'description',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _certificateUrlMeta = const VerificationMeta(
+    'certificateUrl',
+  );
+  @override
+  late final GeneratedColumn<String> certificateUrl = GeneratedColumn<String>(
+    'certificate_url',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _orderIndexMeta = const VerificationMeta(
+    'orderIndex',
+  );
+  @override
+  late final GeneratedColumn<int> orderIndex = GeneratedColumn<int>(
+    'order_index',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    resumeId,
+    name,
+    institution,
+    completionDate,
+    description,
+    certificateUrl,
+    orderIndex,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'course';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CourseData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('resume_id')) {
+      context.handle(
+        _resumeIdMeta,
+        resumeId.isAcceptableOrUnknown(data['resume_id']!, _resumeIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_resumeIdMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('institution')) {
+      context.handle(
+        _institutionMeta,
+        institution.isAcceptableOrUnknown(
+          data['institution']!,
+          _institutionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_institutionMeta);
+    }
+    if (data.containsKey('completion_date')) {
+      context.handle(
+        _completionDateMeta,
+        completionDate.isAcceptableOrUnknown(
+          data['completion_date']!,
+          _completionDateMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_completionDateMeta);
+    }
+    if (data.containsKey('description')) {
+      context.handle(
+        _descriptionMeta,
+        description.isAcceptableOrUnknown(
+          data['description']!,
+          _descriptionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('certificate_url')) {
+      context.handle(
+        _certificateUrlMeta,
+        certificateUrl.isAcceptableOrUnknown(
+          data['certificate_url']!,
+          _certificateUrlMeta,
+        ),
+      );
+    }
+    if (data.containsKey('order_index')) {
+      context.handle(
+        _orderIndexMeta,
+        orderIndex.isAcceptableOrUnknown(data['order_index']!, _orderIndexMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_orderIndexMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  CourseData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CourseData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      resumeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}resume_id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      institution: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}institution'],
+      )!,
+      completionDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}completion_date'],
+      )!,
+      description: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}description'],
+      ),
+      certificateUrl: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}certificate_url'],
+      ),
+      orderIndex: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}order_index'],
+      )!,
+    );
+  }
+
+  @override
+  $CourseTable createAlias(String alias) {
+    return $CourseTable(attachedDatabase, alias);
+  }
+}
+
+class CourseData extends DataClass implements Insertable<CourseData> {
+  final String id;
+  final String resumeId;
+  final String name;
+  final String institution;
+  final DateTime completionDate;
+  final String? description;
+  final String? certificateUrl;
+  final int orderIndex;
+  const CourseData({
+    required this.id,
+    required this.resumeId,
+    required this.name,
+    required this.institution,
+    required this.completionDate,
+    this.description,
+    this.certificateUrl,
+    required this.orderIndex,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['resume_id'] = Variable<String>(resumeId);
+    map['name'] = Variable<String>(name);
+    map['institution'] = Variable<String>(institution);
+    map['completion_date'] = Variable<DateTime>(completionDate);
+    if (!nullToAbsent || description != null) {
+      map['description'] = Variable<String>(description);
+    }
+    if (!nullToAbsent || certificateUrl != null) {
+      map['certificate_url'] = Variable<String>(certificateUrl);
+    }
+    map['order_index'] = Variable<int>(orderIndex);
+    return map;
+  }
+
+  CourseCompanion toCompanion(bool nullToAbsent) {
+    return CourseCompanion(
+      id: Value(id),
+      resumeId: Value(resumeId),
+      name: Value(name),
+      institution: Value(institution),
+      completionDate: Value(completionDate),
+      description: description == null && nullToAbsent
+          ? const Value.absent()
+          : Value(description),
+      certificateUrl: certificateUrl == null && nullToAbsent
+          ? const Value.absent()
+          : Value(certificateUrl),
+      orderIndex: Value(orderIndex),
+    );
+  }
+
+  factory CourseData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CourseData(
+      id: serializer.fromJson<String>(json['id']),
+      resumeId: serializer.fromJson<String>(json['resumeId']),
+      name: serializer.fromJson<String>(json['name']),
+      institution: serializer.fromJson<String>(json['institution']),
+      completionDate: serializer.fromJson<DateTime>(json['completionDate']),
+      description: serializer.fromJson<String?>(json['description']),
+      certificateUrl: serializer.fromJson<String?>(json['certificateUrl']),
+      orderIndex: serializer.fromJson<int>(json['orderIndex']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'resumeId': serializer.toJson<String>(resumeId),
+      'name': serializer.toJson<String>(name),
+      'institution': serializer.toJson<String>(institution),
+      'completionDate': serializer.toJson<DateTime>(completionDate),
+      'description': serializer.toJson<String?>(description),
+      'certificateUrl': serializer.toJson<String?>(certificateUrl),
+      'orderIndex': serializer.toJson<int>(orderIndex),
+    };
+  }
+
+  CourseData copyWith({
+    String? id,
+    String? resumeId,
+    String? name,
+    String? institution,
+    DateTime? completionDate,
+    Value<String?> description = const Value.absent(),
+    Value<String?> certificateUrl = const Value.absent(),
+    int? orderIndex,
+  }) => CourseData(
+    id: id ?? this.id,
+    resumeId: resumeId ?? this.resumeId,
+    name: name ?? this.name,
+    institution: institution ?? this.institution,
+    completionDate: completionDate ?? this.completionDate,
+    description: description.present ? description.value : this.description,
+    certificateUrl: certificateUrl.present
+        ? certificateUrl.value
+        : this.certificateUrl,
+    orderIndex: orderIndex ?? this.orderIndex,
+  );
+  CourseData copyWithCompanion(CourseCompanion data) {
+    return CourseData(
+      id: data.id.present ? data.id.value : this.id,
+      resumeId: data.resumeId.present ? data.resumeId.value : this.resumeId,
+      name: data.name.present ? data.name.value : this.name,
+      institution: data.institution.present
+          ? data.institution.value
+          : this.institution,
+      completionDate: data.completionDate.present
+          ? data.completionDate.value
+          : this.completionDate,
+      description: data.description.present
+          ? data.description.value
+          : this.description,
+      certificateUrl: data.certificateUrl.present
+          ? data.certificateUrl.value
+          : this.certificateUrl,
+      orderIndex: data.orderIndex.present
+          ? data.orderIndex.value
+          : this.orderIndex,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CourseData(')
+          ..write('id: $id, ')
+          ..write('resumeId: $resumeId, ')
+          ..write('name: $name, ')
+          ..write('institution: $institution, ')
+          ..write('completionDate: $completionDate, ')
+          ..write('description: $description, ')
+          ..write('certificateUrl: $certificateUrl, ')
+          ..write('orderIndex: $orderIndex')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    resumeId,
+    name,
+    institution,
+    completionDate,
+    description,
+    certificateUrl,
+    orderIndex,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CourseData &&
+          other.id == this.id &&
+          other.resumeId == this.resumeId &&
+          other.name == this.name &&
+          other.institution == this.institution &&
+          other.completionDate == this.completionDate &&
+          other.description == this.description &&
+          other.certificateUrl == this.certificateUrl &&
+          other.orderIndex == this.orderIndex);
+}
+
+class CourseCompanion extends UpdateCompanion<CourseData> {
+  final Value<String> id;
+  final Value<String> resumeId;
+  final Value<String> name;
+  final Value<String> institution;
+  final Value<DateTime> completionDate;
+  final Value<String?> description;
+  final Value<String?> certificateUrl;
+  final Value<int> orderIndex;
+  final Value<int> rowid;
+  const CourseCompanion({
+    this.id = const Value.absent(),
+    this.resumeId = const Value.absent(),
+    this.name = const Value.absent(),
+    this.institution = const Value.absent(),
+    this.completionDate = const Value.absent(),
+    this.description = const Value.absent(),
+    this.certificateUrl = const Value.absent(),
+    this.orderIndex = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CourseCompanion.insert({
+    required String id,
+    required String resumeId,
+    required String name,
+    required String institution,
+    required DateTime completionDate,
+    this.description = const Value.absent(),
+    this.certificateUrl = const Value.absent(),
+    required int orderIndex,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       resumeId = Value(resumeId),
+       name = Value(name),
+       institution = Value(institution),
+       completionDate = Value(completionDate),
+       orderIndex = Value(orderIndex);
+  static Insertable<CourseData> custom({
+    Expression<String>? id,
+    Expression<String>? resumeId,
+    Expression<String>? name,
+    Expression<String>? institution,
+    Expression<DateTime>? completionDate,
+    Expression<String>? description,
+    Expression<String>? certificateUrl,
+    Expression<int>? orderIndex,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (resumeId != null) 'resume_id': resumeId,
+      if (name != null) 'name': name,
+      if (institution != null) 'institution': institution,
+      if (completionDate != null) 'completion_date': completionDate,
+      if (description != null) 'description': description,
+      if (certificateUrl != null) 'certificate_url': certificateUrl,
+      if (orderIndex != null) 'order_index': orderIndex,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CourseCompanion copyWith({
+    Value<String>? id,
+    Value<String>? resumeId,
+    Value<String>? name,
+    Value<String>? institution,
+    Value<DateTime>? completionDate,
+    Value<String?>? description,
+    Value<String?>? certificateUrl,
+    Value<int>? orderIndex,
+    Value<int>? rowid,
+  }) {
+    return CourseCompanion(
+      id: id ?? this.id,
+      resumeId: resumeId ?? this.resumeId,
+      name: name ?? this.name,
+      institution: institution ?? this.institution,
+      completionDate: completionDate ?? this.completionDate,
+      description: description ?? this.description,
+      certificateUrl: certificateUrl ?? this.certificateUrl,
+      orderIndex: orderIndex ?? this.orderIndex,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (resumeId.present) {
+      map['resume_id'] = Variable<String>(resumeId.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (institution.present) {
+      map['institution'] = Variable<String>(institution.value);
+    }
+    if (completionDate.present) {
+      map['completion_date'] = Variable<DateTime>(completionDate.value);
+    }
+    if (description.present) {
+      map['description'] = Variable<String>(description.value);
+    }
+    if (certificateUrl.present) {
+      map['certificate_url'] = Variable<String>(certificateUrl.value);
+    }
+    if (orderIndex.present) {
+      map['order_index'] = Variable<int>(orderIndex.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CourseCompanion(')
+          ..write('id: $id, ')
+          ..write('resumeId: $resumeId, ')
+          ..write('name: $name, ')
+          ..write('institution: $institution, ')
+          ..write('completionDate: $completionDate, ')
+          ..write('description: $description, ')
+          ..write('certificateUrl: $certificateUrl, ')
+          ..write('orderIndex: $orderIndex, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $WebsiteSocialTable extends WebsiteSocial
+    with TableInfo<$WebsiteSocialTable, WebsiteSocialData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $WebsiteSocialTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _resumeIdMeta = const VerificationMeta(
+    'resumeId',
+  );
+  @override
+  late final GeneratedColumn<String> resumeId = GeneratedColumn<String>(
+    'resume_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES resume (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _labelMeta = const VerificationMeta('label');
+  @override
+  late final GeneratedColumn<String> label = GeneratedColumn<String>(
+    'label',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _urlMeta = const VerificationMeta('url');
+  @override
+  late final GeneratedColumn<String> url = GeneratedColumn<String>(
+    'url',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _orderIndexMeta = const VerificationMeta(
+    'orderIndex',
+  );
+  @override
+  late final GeneratedColumn<int> orderIndex = GeneratedColumn<int>(
+    'order_index',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, resumeId, label, url, orderIndex];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'website_social';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<WebsiteSocialData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('resume_id')) {
+      context.handle(
+        _resumeIdMeta,
+        resumeId.isAcceptableOrUnknown(data['resume_id']!, _resumeIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_resumeIdMeta);
+    }
+    if (data.containsKey('label')) {
+      context.handle(
+        _labelMeta,
+        label.isAcceptableOrUnknown(data['label']!, _labelMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_labelMeta);
+    }
+    if (data.containsKey('url')) {
+      context.handle(
+        _urlMeta,
+        url.isAcceptableOrUnknown(data['url']!, _urlMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_urlMeta);
+    }
+    if (data.containsKey('order_index')) {
+      context.handle(
+        _orderIndexMeta,
+        orderIndex.isAcceptableOrUnknown(data['order_index']!, _orderIndexMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_orderIndexMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  WebsiteSocialData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return WebsiteSocialData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      resumeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}resume_id'],
+      )!,
+      label: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}label'],
+      )!,
+      url: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}url'],
+      )!,
+      orderIndex: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}order_index'],
+      )!,
+    );
+  }
+
+  @override
+  $WebsiteSocialTable createAlias(String alias) {
+    return $WebsiteSocialTable(attachedDatabase, alias);
+  }
+}
+
+class WebsiteSocialData extends DataClass
+    implements Insertable<WebsiteSocialData> {
+  final String id;
+  final String resumeId;
+  final String label;
+  final String url;
+  final int orderIndex;
+  const WebsiteSocialData({
+    required this.id,
+    required this.resumeId,
+    required this.label,
+    required this.url,
+    required this.orderIndex,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['resume_id'] = Variable<String>(resumeId);
+    map['label'] = Variable<String>(label);
+    map['url'] = Variable<String>(url);
+    map['order_index'] = Variable<int>(orderIndex);
+    return map;
+  }
+
+  WebsiteSocialCompanion toCompanion(bool nullToAbsent) {
+    return WebsiteSocialCompanion(
+      id: Value(id),
+      resumeId: Value(resumeId),
+      label: Value(label),
+      url: Value(url),
+      orderIndex: Value(orderIndex),
+    );
+  }
+
+  factory WebsiteSocialData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return WebsiteSocialData(
+      id: serializer.fromJson<String>(json['id']),
+      resumeId: serializer.fromJson<String>(json['resumeId']),
+      label: serializer.fromJson<String>(json['label']),
+      url: serializer.fromJson<String>(json['url']),
+      orderIndex: serializer.fromJson<int>(json['orderIndex']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'resumeId': serializer.toJson<String>(resumeId),
+      'label': serializer.toJson<String>(label),
+      'url': serializer.toJson<String>(url),
+      'orderIndex': serializer.toJson<int>(orderIndex),
+    };
+  }
+
+  WebsiteSocialData copyWith({
+    String? id,
+    String? resumeId,
+    String? label,
+    String? url,
+    int? orderIndex,
+  }) => WebsiteSocialData(
+    id: id ?? this.id,
+    resumeId: resumeId ?? this.resumeId,
+    label: label ?? this.label,
+    url: url ?? this.url,
+    orderIndex: orderIndex ?? this.orderIndex,
+  );
+  WebsiteSocialData copyWithCompanion(WebsiteSocialCompanion data) {
+    return WebsiteSocialData(
+      id: data.id.present ? data.id.value : this.id,
+      resumeId: data.resumeId.present ? data.resumeId.value : this.resumeId,
+      label: data.label.present ? data.label.value : this.label,
+      url: data.url.present ? data.url.value : this.url,
+      orderIndex: data.orderIndex.present
+          ? data.orderIndex.value
+          : this.orderIndex,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WebsiteSocialData(')
+          ..write('id: $id, ')
+          ..write('resumeId: $resumeId, ')
+          ..write('label: $label, ')
+          ..write('url: $url, ')
+          ..write('orderIndex: $orderIndex')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, resumeId, label, url, orderIndex);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is WebsiteSocialData &&
+          other.id == this.id &&
+          other.resumeId == this.resumeId &&
+          other.label == this.label &&
+          other.url == this.url &&
+          other.orderIndex == this.orderIndex);
+}
+
+class WebsiteSocialCompanion extends UpdateCompanion<WebsiteSocialData> {
+  final Value<String> id;
+  final Value<String> resumeId;
+  final Value<String> label;
+  final Value<String> url;
+  final Value<int> orderIndex;
+  final Value<int> rowid;
+  const WebsiteSocialCompanion({
+    this.id = const Value.absent(),
+    this.resumeId = const Value.absent(),
+    this.label = const Value.absent(),
+    this.url = const Value.absent(),
+    this.orderIndex = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  WebsiteSocialCompanion.insert({
+    required String id,
+    required String resumeId,
+    required String label,
+    required String url,
+    required int orderIndex,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       resumeId = Value(resumeId),
+       label = Value(label),
+       url = Value(url),
+       orderIndex = Value(orderIndex);
+  static Insertable<WebsiteSocialData> custom({
+    Expression<String>? id,
+    Expression<String>? resumeId,
+    Expression<String>? label,
+    Expression<String>? url,
+    Expression<int>? orderIndex,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (resumeId != null) 'resume_id': resumeId,
+      if (label != null) 'label': label,
+      if (url != null) 'url': url,
+      if (orderIndex != null) 'order_index': orderIndex,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  WebsiteSocialCompanion copyWith({
+    Value<String>? id,
+    Value<String>? resumeId,
+    Value<String>? label,
+    Value<String>? url,
+    Value<int>? orderIndex,
+    Value<int>? rowid,
+  }) {
+    return WebsiteSocialCompanion(
+      id: id ?? this.id,
+      resumeId: resumeId ?? this.resumeId,
+      label: label ?? this.label,
+      url: url ?? this.url,
+      orderIndex: orderIndex ?? this.orderIndex,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (resumeId.present) {
+      map['resume_id'] = Variable<String>(resumeId.value);
+    }
+    if (label.present) {
+      map['label'] = Variable<String>(label.value);
+    }
+    if (url.present) {
+      map['url'] = Variable<String>(url.value);
+    }
+    if (orderIndex.present) {
+      map['order_index'] = Variable<int>(orderIndex.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WebsiteSocialCompanion(')
+          ..write('id: $id, ')
+          ..write('resumeId: $resumeId, ')
+          ..write('label: $label, ')
+          ..write('url: $url, ')
+          ..write('orderIndex: $orderIndex, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$ResumeDatabase extends GeneratedDatabase {
   _$ResumeDatabase(QueryExecutor e) : super(e);
   $ResumeDatabaseManager get managers => $ResumeDatabaseManager(this);
-  late final $ResumesTable resumes = $ResumesTable(this);
+  late final $ResumeTable resume = $ResumeTable(this);
   late final $PersonalInfoTable personalInfo = $PersonalInfoTable(this);
   late final $ExperienceTable experience = $ExperienceTable(this);
   late final $EducationTable education = $EducationTable(this);
-  late final $SkillsTable skills = $SkillsTable(this);
-  late final $ProjectsTable projects = $ProjectsTable(this);
-  late final $CertificationsTable certifications = $CertificationsTable(this);
-  late final $LanguagesTable languages = $LanguagesTable(this);
-  late final $HobbiesTable hobbies = $HobbiesTable(this);
-  late final $CustomSectionsTable customSections = $CustomSectionsTable(this);
+  late final $SkillTable skill = $SkillTable(this);
+  late final $ProjectTable project = $ProjectTable(this);
+  late final $CertificationTable certification = $CertificationTable(this);
+  late final $LanguageTable language = $LanguageTable(this);
+  late final $HobbyTable hobby = $HobbyTable(this);
+  late final $CustomSectionTable customSection = $CustomSectionTable(this);
+  late final $ReferenceTable reference = $ReferenceTable(this);
+  late final $CourseTable course = $CourseTable(this);
+  late final $WebsiteSocialTable websiteSocial = $WebsiteSocialTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
   List<DatabaseSchemaEntity> get allSchemaEntities => [
-    resumes,
+    resume,
     personalInfo,
     experience,
     education,
-    skills,
-    projects,
-    certifications,
-    languages,
-    hobbies,
-    customSections,
+    skill,
+    project,
+    certification,
+    language,
+    hobby,
+    customSection,
+    reference,
+    course,
+    websiteSocial,
   ];
+  @override
+  StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'resume',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('personal_info', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'resume',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('experience', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'resume',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('education', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'resume',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('skill', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'resume',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('project', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'resume',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('certification', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'resume',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('language', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'resume',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('hobby', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'resume',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('custom_section', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'resume',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('reference', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'resume',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('course', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'resume',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('website_social', kind: UpdateKind.delete)],
+    ),
+  ]);
 }
 
-typedef $$ResumesTableCreateCompanionBuilder =
-    ResumesCompanion Function({
+typedef $$ResumeTableCreateCompanionBuilder =
+    ResumeCompanion Function({
       required String id,
       required String title,
       required String template,
@@ -5406,8 +6958,8 @@ typedef $$ResumesTableCreateCompanionBuilder =
       Value<bool> isActive,
       Value<int> rowid,
     });
-typedef $$ResumesTableUpdateCompanionBuilder =
-    ResumesCompanion Function({
+typedef $$ResumeTableUpdateCompanionBuilder =
+    ResumeCompanion Function({
       Value<String> id,
       Value<String> title,
       Value<String> template,
@@ -5417,14 +6969,14 @@ typedef $$ResumesTableUpdateCompanionBuilder =
       Value<int> rowid,
     });
 
-final class $$ResumesTableReferences
-    extends BaseReferences<_$ResumeDatabase, $ResumesTable, Resume> {
-  $$ResumesTableReferences(super.$_db, super.$_table, super.$_typedResult);
+final class $$ResumeTableReferences
+    extends BaseReferences<_$ResumeDatabase, $ResumeTable, ResumeData> {
+  $$ResumeTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static MultiTypedResultKey<$PersonalInfoTable, List<PersonalInfoData>>
   _personalInfoRefsTable(_$ResumeDatabase db) => MultiTypedResultKey.fromTable(
     db.personalInfo,
-    aliasName: $_aliasNameGenerator(db.resumes.id, db.personalInfo.resumeId),
+    aliasName: $_aliasNameGenerator(db.resume.id, db.personalInfo.resumeId),
   );
 
   $$PersonalInfoTableProcessedTableManager get personalInfoRefs {
@@ -5442,7 +6994,7 @@ final class $$ResumesTableReferences
   static MultiTypedResultKey<$ExperienceTable, List<ExperienceData>>
   _experienceRefsTable(_$ResumeDatabase db) => MultiTypedResultKey.fromTable(
     db.experience,
-    aliasName: $_aliasNameGenerator(db.resumes.id, db.experience.resumeId),
+    aliasName: $_aliasNameGenerator(db.resume.id, db.experience.resumeId),
   );
 
   $$ExperienceTableProcessedTableManager get experienceRefs {
@@ -5460,7 +7012,7 @@ final class $$ResumesTableReferences
   static MultiTypedResultKey<$EducationTable, List<EducationData>>
   _educationRefsTable(_$ResumeDatabase db) => MultiTypedResultKey.fromTable(
     db.education,
-    aliasName: $_aliasNameGenerator(db.resumes.id, db.education.resumeId),
+    aliasName: $_aliasNameGenerator(db.resume.id, db.education.resumeId),
   );
 
   $$EducationTableProcessedTableManager get educationRefs {
@@ -5475,129 +7027,175 @@ final class $$ResumesTableReferences
     );
   }
 
-  static MultiTypedResultKey<$SkillsTable, List<Skill>> _skillsRefsTable(
+  static MultiTypedResultKey<$SkillTable, List<SkillData>> _skillRefsTable(
     _$ResumeDatabase db,
   ) => MultiTypedResultKey.fromTable(
-    db.skills,
-    aliasName: $_aliasNameGenerator(db.resumes.id, db.skills.resumeId),
+    db.skill,
+    aliasName: $_aliasNameGenerator(db.resume.id, db.skill.resumeId),
   );
 
-  $$SkillsTableProcessedTableManager get skillsRefs {
-    final manager = $$SkillsTableTableManager(
+  $$SkillTableProcessedTableManager get skillRefs {
+    final manager = $$SkillTableTableManager(
       $_db,
-      $_db.skills,
+      $_db.skill,
     ).filter((f) => f.resumeId.id.sqlEquals($_itemColumn<String>('id')!));
 
-    final cache = $_typedResult.readTableOrNull(_skillsRefsTable($_db));
+    final cache = $_typedResult.readTableOrNull(_skillRefsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
 
-  static MultiTypedResultKey<$ProjectsTable, List<Project>> _projectsRefsTable(
+  static MultiTypedResultKey<$ProjectTable, List<ProjectData>>
+  _projectRefsTable(_$ResumeDatabase db) => MultiTypedResultKey.fromTable(
+    db.project,
+    aliasName: $_aliasNameGenerator(db.resume.id, db.project.resumeId),
+  );
+
+  $$ProjectTableProcessedTableManager get projectRefs {
+    final manager = $$ProjectTableTableManager(
+      $_db,
+      $_db.project,
+    ).filter((f) => f.resumeId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_projectRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$CertificationTable, List<CertificationData>>
+  _certificationRefsTable(_$ResumeDatabase db) => MultiTypedResultKey.fromTable(
+    db.certification,
+    aliasName: $_aliasNameGenerator(db.resume.id, db.certification.resumeId),
+  );
+
+  $$CertificationTableProcessedTableManager get certificationRefs {
+    final manager = $$CertificationTableTableManager(
+      $_db,
+      $_db.certification,
+    ).filter((f) => f.resumeId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_certificationRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$LanguageTable, List<LanguageData>>
+  _languageRefsTable(_$ResumeDatabase db) => MultiTypedResultKey.fromTable(
+    db.language,
+    aliasName: $_aliasNameGenerator(db.resume.id, db.language.resumeId),
+  );
+
+  $$LanguageTableProcessedTableManager get languageRefs {
+    final manager = $$LanguageTableTableManager(
+      $_db,
+      $_db.language,
+    ).filter((f) => f.resumeId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_languageRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$HobbyTable, List<HobbyData>> _hobbyRefsTable(
     _$ResumeDatabase db,
   ) => MultiTypedResultKey.fromTable(
-    db.projects,
-    aliasName: $_aliasNameGenerator(db.resumes.id, db.projects.resumeId),
+    db.hobby,
+    aliasName: $_aliasNameGenerator(db.resume.id, db.hobby.resumeId),
   );
 
-  $$ProjectsTableProcessedTableManager get projectsRefs {
-    final manager = $$ProjectsTableTableManager(
+  $$HobbyTableProcessedTableManager get hobbyRefs {
+    final manager = $$HobbyTableTableManager(
       $_db,
-      $_db.projects,
+      $_db.hobby,
     ).filter((f) => f.resumeId.id.sqlEquals($_itemColumn<String>('id')!));
 
-    final cache = $_typedResult.readTableOrNull(_projectsRefsTable($_db));
+    final cache = $_typedResult.readTableOrNull(_hobbyRefsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
 
-  static MultiTypedResultKey<$CertificationsTable, List<Certification>>
-  _certificationsRefsTable(_$ResumeDatabase db) =>
-      MultiTypedResultKey.fromTable(
-        db.certifications,
-        aliasName: $_aliasNameGenerator(
-          db.resumes.id,
-          db.certifications.resumeId,
-        ),
-      );
-
-  $$CertificationsTableProcessedTableManager get certificationsRefs {
-    final manager = $$CertificationsTableTableManager(
-      $_db,
-      $_db.certifications,
-    ).filter((f) => f.resumeId.id.sqlEquals($_itemColumn<String>('id')!));
-
-    final cache = $_typedResult.readTableOrNull(_certificationsRefsTable($_db));
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: cache),
-    );
-  }
-
-  static MultiTypedResultKey<$LanguagesTable, List<Language>>
-  _languagesRefsTable(_$ResumeDatabase db) => MultiTypedResultKey.fromTable(
-    db.languages,
-    aliasName: $_aliasNameGenerator(db.resumes.id, db.languages.resumeId),
+  static MultiTypedResultKey<$CustomSectionTable, List<CustomSectionData>>
+  _customSectionRefsTable(_$ResumeDatabase db) => MultiTypedResultKey.fromTable(
+    db.customSection,
+    aliasName: $_aliasNameGenerator(db.resume.id, db.customSection.resumeId),
   );
 
-  $$LanguagesTableProcessedTableManager get languagesRefs {
-    final manager = $$LanguagesTableTableManager(
+  $$CustomSectionTableProcessedTableManager get customSectionRefs {
+    final manager = $$CustomSectionTableTableManager(
       $_db,
-      $_db.languages,
+      $_db.customSection,
     ).filter((f) => f.resumeId.id.sqlEquals($_itemColumn<String>('id')!));
 
-    final cache = $_typedResult.readTableOrNull(_languagesRefsTable($_db));
+    final cache = $_typedResult.readTableOrNull(_customSectionRefsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
 
-  static MultiTypedResultKey<$HobbiesTable, List<Hobby>> _hobbiesRefsTable(
+  static MultiTypedResultKey<$ReferenceTable, List<ReferenceData>>
+  _referenceRefsTable(_$ResumeDatabase db) => MultiTypedResultKey.fromTable(
+    db.reference,
+    aliasName: $_aliasNameGenerator(db.resume.id, db.reference.resumeId),
+  );
+
+  $$ReferenceTableProcessedTableManager get referenceRefs {
+    final manager = $$ReferenceTableTableManager(
+      $_db,
+      $_db.reference,
+    ).filter((f) => f.resumeId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_referenceRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$CourseTable, List<CourseData>> _courseRefsTable(
     _$ResumeDatabase db,
   ) => MultiTypedResultKey.fromTable(
-    db.hobbies,
-    aliasName: $_aliasNameGenerator(db.resumes.id, db.hobbies.resumeId),
+    db.course,
+    aliasName: $_aliasNameGenerator(db.resume.id, db.course.resumeId),
   );
 
-  $$HobbiesTableProcessedTableManager get hobbiesRefs {
-    final manager = $$HobbiesTableTableManager(
+  $$CourseTableProcessedTableManager get courseRefs {
+    final manager = $$CourseTableTableManager(
       $_db,
-      $_db.hobbies,
+      $_db.course,
     ).filter((f) => f.resumeId.id.sqlEquals($_itemColumn<String>('id')!));
 
-    final cache = $_typedResult.readTableOrNull(_hobbiesRefsTable($_db));
+    final cache = $_typedResult.readTableOrNull(_courseRefsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
 
-  static MultiTypedResultKey<$CustomSectionsTable, List<CustomSection>>
-  _customSectionsRefsTable(_$ResumeDatabase db) =>
-      MultiTypedResultKey.fromTable(
-        db.customSections,
-        aliasName: $_aliasNameGenerator(
-          db.resumes.id,
-          db.customSections.resumeId,
-        ),
-      );
+  static MultiTypedResultKey<$WebsiteSocialTable, List<WebsiteSocialData>>
+  _websiteSocialRefsTable(_$ResumeDatabase db) => MultiTypedResultKey.fromTable(
+    db.websiteSocial,
+    aliasName: $_aliasNameGenerator(db.resume.id, db.websiteSocial.resumeId),
+  );
 
-  $$CustomSectionsTableProcessedTableManager get customSectionsRefs {
-    final manager = $$CustomSectionsTableTableManager(
+  $$WebsiteSocialTableProcessedTableManager get websiteSocialRefs {
+    final manager = $$WebsiteSocialTableTableManager(
       $_db,
-      $_db.customSections,
+      $_db.websiteSocial,
     ).filter((f) => f.resumeId.id.sqlEquals($_itemColumn<String>('id')!));
 
-    final cache = $_typedResult.readTableOrNull(_customSectionsRefsTable($_db));
+    final cache = $_typedResult.readTableOrNull(_websiteSocialRefsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
 }
 
-class $$ResumesTableFilterComposer
-    extends Composer<_$ResumeDatabase, $ResumesTable> {
-  $$ResumesTableFilterComposer({
+class $$ResumeTableFilterComposer
+    extends Composer<_$ResumeDatabase, $ResumeTable> {
+  $$ResumeTableFilterComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -5709,22 +7307,22 @@ class $$ResumesTableFilterComposer
     return f(composer);
   }
 
-  Expression<bool> skillsRefs(
-    Expression<bool> Function($$SkillsTableFilterComposer f) f,
+  Expression<bool> skillRefs(
+    Expression<bool> Function($$SkillTableFilterComposer f) f,
   ) {
-    final $$SkillsTableFilterComposer composer = $composerBuilder(
+    final $$SkillTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
-      referencedTable: $db.skills,
+      referencedTable: $db.skill,
       getReferencedColumn: (t) => t.resumeId,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$SkillsTableFilterComposer(
+          }) => $$SkillTableFilterComposer(
             $db: $db,
-            $table: $db.skills,
+            $table: $db.skill,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -5734,22 +7332,22 @@ class $$ResumesTableFilterComposer
     return f(composer);
   }
 
-  Expression<bool> projectsRefs(
-    Expression<bool> Function($$ProjectsTableFilterComposer f) f,
+  Expression<bool> projectRefs(
+    Expression<bool> Function($$ProjectTableFilterComposer f) f,
   ) {
-    final $$ProjectsTableFilterComposer composer = $composerBuilder(
+    final $$ProjectTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
-      referencedTable: $db.projects,
+      referencedTable: $db.project,
       getReferencedColumn: (t) => t.resumeId,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$ProjectsTableFilterComposer(
+          }) => $$ProjectTableFilterComposer(
             $db: $db,
-            $table: $db.projects,
+            $table: $db.project,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -5759,22 +7357,22 @@ class $$ResumesTableFilterComposer
     return f(composer);
   }
 
-  Expression<bool> certificationsRefs(
-    Expression<bool> Function($$CertificationsTableFilterComposer f) f,
+  Expression<bool> certificationRefs(
+    Expression<bool> Function($$CertificationTableFilterComposer f) f,
   ) {
-    final $$CertificationsTableFilterComposer composer = $composerBuilder(
+    final $$CertificationTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
-      referencedTable: $db.certifications,
+      referencedTable: $db.certification,
       getReferencedColumn: (t) => t.resumeId,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$CertificationsTableFilterComposer(
+          }) => $$CertificationTableFilterComposer(
             $db: $db,
-            $table: $db.certifications,
+            $table: $db.certification,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -5784,22 +7382,22 @@ class $$ResumesTableFilterComposer
     return f(composer);
   }
 
-  Expression<bool> languagesRefs(
-    Expression<bool> Function($$LanguagesTableFilterComposer f) f,
+  Expression<bool> languageRefs(
+    Expression<bool> Function($$LanguageTableFilterComposer f) f,
   ) {
-    final $$LanguagesTableFilterComposer composer = $composerBuilder(
+    final $$LanguageTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
-      referencedTable: $db.languages,
+      referencedTable: $db.language,
       getReferencedColumn: (t) => t.resumeId,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$LanguagesTableFilterComposer(
+          }) => $$LanguageTableFilterComposer(
             $db: $db,
-            $table: $db.languages,
+            $table: $db.language,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -5809,22 +7407,22 @@ class $$ResumesTableFilterComposer
     return f(composer);
   }
 
-  Expression<bool> hobbiesRefs(
-    Expression<bool> Function($$HobbiesTableFilterComposer f) f,
+  Expression<bool> hobbyRefs(
+    Expression<bool> Function($$HobbyTableFilterComposer f) f,
   ) {
-    final $$HobbiesTableFilterComposer composer = $composerBuilder(
+    final $$HobbyTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
-      referencedTable: $db.hobbies,
+      referencedTable: $db.hobby,
       getReferencedColumn: (t) => t.resumeId,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$HobbiesTableFilterComposer(
+          }) => $$HobbyTableFilterComposer(
             $db: $db,
-            $table: $db.hobbies,
+            $table: $db.hobby,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -5834,22 +7432,97 @@ class $$ResumesTableFilterComposer
     return f(composer);
   }
 
-  Expression<bool> customSectionsRefs(
-    Expression<bool> Function($$CustomSectionsTableFilterComposer f) f,
+  Expression<bool> customSectionRefs(
+    Expression<bool> Function($$CustomSectionTableFilterComposer f) f,
   ) {
-    final $$CustomSectionsTableFilterComposer composer = $composerBuilder(
+    final $$CustomSectionTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
-      referencedTable: $db.customSections,
+      referencedTable: $db.customSection,
       getReferencedColumn: (t) => t.resumeId,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$CustomSectionsTableFilterComposer(
+          }) => $$CustomSectionTableFilterComposer(
             $db: $db,
-            $table: $db.customSections,
+            $table: $db.customSection,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> referenceRefs(
+    Expression<bool> Function($$ReferenceTableFilterComposer f) f,
+  ) {
+    final $$ReferenceTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.reference,
+      getReferencedColumn: (t) => t.resumeId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ReferenceTableFilterComposer(
+            $db: $db,
+            $table: $db.reference,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> courseRefs(
+    Expression<bool> Function($$CourseTableFilterComposer f) f,
+  ) {
+    final $$CourseTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.course,
+      getReferencedColumn: (t) => t.resumeId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CourseTableFilterComposer(
+            $db: $db,
+            $table: $db.course,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> websiteSocialRefs(
+    Expression<bool> Function($$WebsiteSocialTableFilterComposer f) f,
+  ) {
+    final $$WebsiteSocialTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.websiteSocial,
+      getReferencedColumn: (t) => t.resumeId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$WebsiteSocialTableFilterComposer(
+            $db: $db,
+            $table: $db.websiteSocial,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -5860,9 +7533,9 @@ class $$ResumesTableFilterComposer
   }
 }
 
-class $$ResumesTableOrderingComposer
-    extends Composer<_$ResumeDatabase, $ResumesTable> {
-  $$ResumesTableOrderingComposer({
+class $$ResumeTableOrderingComposer
+    extends Composer<_$ResumeDatabase, $ResumeTable> {
+  $$ResumeTableOrderingComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -5900,9 +7573,9 @@ class $$ResumesTableOrderingComposer
   );
 }
 
-class $$ResumesTableAnnotationComposer
-    extends Composer<_$ResumeDatabase, $ResumesTable> {
-  $$ResumesTableAnnotationComposer({
+class $$ResumeTableAnnotationComposer
+    extends Composer<_$ResumeDatabase, $ResumeTable> {
+  $$ResumeTableAnnotationComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -6002,22 +7675,22 @@ class $$ResumesTableAnnotationComposer
     return f(composer);
   }
 
-  Expression<T> skillsRefs<T extends Object>(
-    Expression<T> Function($$SkillsTableAnnotationComposer a) f,
+  Expression<T> skillRefs<T extends Object>(
+    Expression<T> Function($$SkillTableAnnotationComposer a) f,
   ) {
-    final $$SkillsTableAnnotationComposer composer = $composerBuilder(
+    final $$SkillTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
-      referencedTable: $db.skills,
+      referencedTable: $db.skill,
       getReferencedColumn: (t) => t.resumeId,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$SkillsTableAnnotationComposer(
+          }) => $$SkillTableAnnotationComposer(
             $db: $db,
-            $table: $db.skills,
+            $table: $db.skill,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -6027,22 +7700,22 @@ class $$ResumesTableAnnotationComposer
     return f(composer);
   }
 
-  Expression<T> projectsRefs<T extends Object>(
-    Expression<T> Function($$ProjectsTableAnnotationComposer a) f,
+  Expression<T> projectRefs<T extends Object>(
+    Expression<T> Function($$ProjectTableAnnotationComposer a) f,
   ) {
-    final $$ProjectsTableAnnotationComposer composer = $composerBuilder(
+    final $$ProjectTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
-      referencedTable: $db.projects,
+      referencedTable: $db.project,
       getReferencedColumn: (t) => t.resumeId,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$ProjectsTableAnnotationComposer(
+          }) => $$ProjectTableAnnotationComposer(
             $db: $db,
-            $table: $db.projects,
+            $table: $db.project,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -6052,22 +7725,22 @@ class $$ResumesTableAnnotationComposer
     return f(composer);
   }
 
-  Expression<T> certificationsRefs<T extends Object>(
-    Expression<T> Function($$CertificationsTableAnnotationComposer a) f,
+  Expression<T> certificationRefs<T extends Object>(
+    Expression<T> Function($$CertificationTableAnnotationComposer a) f,
   ) {
-    final $$CertificationsTableAnnotationComposer composer = $composerBuilder(
+    final $$CertificationTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
-      referencedTable: $db.certifications,
+      referencedTable: $db.certification,
       getReferencedColumn: (t) => t.resumeId,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$CertificationsTableAnnotationComposer(
+          }) => $$CertificationTableAnnotationComposer(
             $db: $db,
-            $table: $db.certifications,
+            $table: $db.certification,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -6077,22 +7750,22 @@ class $$ResumesTableAnnotationComposer
     return f(composer);
   }
 
-  Expression<T> languagesRefs<T extends Object>(
-    Expression<T> Function($$LanguagesTableAnnotationComposer a) f,
+  Expression<T> languageRefs<T extends Object>(
+    Expression<T> Function($$LanguageTableAnnotationComposer a) f,
   ) {
-    final $$LanguagesTableAnnotationComposer composer = $composerBuilder(
+    final $$LanguageTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
-      referencedTable: $db.languages,
+      referencedTable: $db.language,
       getReferencedColumn: (t) => t.resumeId,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$LanguagesTableAnnotationComposer(
+          }) => $$LanguageTableAnnotationComposer(
             $db: $db,
-            $table: $db.languages,
+            $table: $db.language,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -6102,22 +7775,22 @@ class $$ResumesTableAnnotationComposer
     return f(composer);
   }
 
-  Expression<T> hobbiesRefs<T extends Object>(
-    Expression<T> Function($$HobbiesTableAnnotationComposer a) f,
+  Expression<T> hobbyRefs<T extends Object>(
+    Expression<T> Function($$HobbyTableAnnotationComposer a) f,
   ) {
-    final $$HobbiesTableAnnotationComposer composer = $composerBuilder(
+    final $$HobbyTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
-      referencedTable: $db.hobbies,
+      referencedTable: $db.hobby,
       getReferencedColumn: (t) => t.resumeId,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$HobbiesTableAnnotationComposer(
+          }) => $$HobbyTableAnnotationComposer(
             $db: $db,
-            $table: $db.hobbies,
+            $table: $db.hobby,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -6127,22 +7800,97 @@ class $$ResumesTableAnnotationComposer
     return f(composer);
   }
 
-  Expression<T> customSectionsRefs<T extends Object>(
-    Expression<T> Function($$CustomSectionsTableAnnotationComposer a) f,
+  Expression<T> customSectionRefs<T extends Object>(
+    Expression<T> Function($$CustomSectionTableAnnotationComposer a) f,
   ) {
-    final $$CustomSectionsTableAnnotationComposer composer = $composerBuilder(
+    final $$CustomSectionTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
-      referencedTable: $db.customSections,
+      referencedTable: $db.customSection,
       getReferencedColumn: (t) => t.resumeId,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$CustomSectionsTableAnnotationComposer(
+          }) => $$CustomSectionTableAnnotationComposer(
             $db: $db,
-            $table: $db.customSections,
+            $table: $db.customSection,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> referenceRefs<T extends Object>(
+    Expression<T> Function($$ReferenceTableAnnotationComposer a) f,
+  ) {
+    final $$ReferenceTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.reference,
+      getReferencedColumn: (t) => t.resumeId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ReferenceTableAnnotationComposer(
+            $db: $db,
+            $table: $db.reference,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> courseRefs<T extends Object>(
+    Expression<T> Function($$CourseTableAnnotationComposer a) f,
+  ) {
+    final $$CourseTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.course,
+      getReferencedColumn: (t) => t.resumeId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CourseTableAnnotationComposer(
+            $db: $db,
+            $table: $db.course,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> websiteSocialRefs<T extends Object>(
+    Expression<T> Function($$WebsiteSocialTableAnnotationComposer a) f,
+  ) {
+    final $$WebsiteSocialTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.websiteSocial,
+      getReferencedColumn: (t) => t.resumeId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$WebsiteSocialTableAnnotationComposer(
+            $db: $db,
+            $table: $db.websiteSocial,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -6153,42 +7901,45 @@ class $$ResumesTableAnnotationComposer
   }
 }
 
-class $$ResumesTableTableManager
+class $$ResumeTableTableManager
     extends
         RootTableManager<
           _$ResumeDatabase,
-          $ResumesTable,
-          Resume,
-          $$ResumesTableFilterComposer,
-          $$ResumesTableOrderingComposer,
-          $$ResumesTableAnnotationComposer,
-          $$ResumesTableCreateCompanionBuilder,
-          $$ResumesTableUpdateCompanionBuilder,
-          (Resume, $$ResumesTableReferences),
-          Resume,
+          $ResumeTable,
+          ResumeData,
+          $$ResumeTableFilterComposer,
+          $$ResumeTableOrderingComposer,
+          $$ResumeTableAnnotationComposer,
+          $$ResumeTableCreateCompanionBuilder,
+          $$ResumeTableUpdateCompanionBuilder,
+          (ResumeData, $$ResumeTableReferences),
+          ResumeData,
           PrefetchHooks Function({
             bool personalInfoRefs,
             bool experienceRefs,
             bool educationRefs,
-            bool skillsRefs,
-            bool projectsRefs,
-            bool certificationsRefs,
-            bool languagesRefs,
-            bool hobbiesRefs,
-            bool customSectionsRefs,
+            bool skillRefs,
+            bool projectRefs,
+            bool certificationRefs,
+            bool languageRefs,
+            bool hobbyRefs,
+            bool customSectionRefs,
+            bool referenceRefs,
+            bool courseRefs,
+            bool websiteSocialRefs,
           })
         > {
-  $$ResumesTableTableManager(_$ResumeDatabase db, $ResumesTable table)
+  $$ResumeTableTableManager(_$ResumeDatabase db, $ResumeTable table)
     : super(
         TableManagerState(
           db: db,
           table: table,
           createFilteringComposer: () =>
-              $$ResumesTableFilterComposer($db: db, $table: table),
+              $$ResumeTableFilterComposer($db: db, $table: table),
           createOrderingComposer: () =>
-              $$ResumesTableOrderingComposer($db: db, $table: table),
+              $$ResumeTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
-              $$ResumesTableAnnotationComposer($db: db, $table: table),
+              $$ResumeTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<String> id = const Value.absent(),
@@ -6198,7 +7949,7 @@ class $$ResumesTableTableManager
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<bool> isActive = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
-              }) => ResumesCompanion(
+              }) => ResumeCompanion(
                 id: id,
                 title: title,
                 template: template,
@@ -6216,7 +7967,7 @@ class $$ResumesTableTableManager
                 required DateTime updatedAt,
                 Value<bool> isActive = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
-              }) => ResumesCompanion.insert(
+              }) => ResumeCompanion.insert(
                 id: id,
                 title: title,
                 template: template,
@@ -6227,10 +7978,8 @@ class $$ResumesTableTableManager
               ),
           withReferenceMapper: (p0) => p0
               .map(
-                (e) => (
-                  e.readTable(table),
-                  $$ResumesTableReferences(db, table, e),
-                ),
+                (e) =>
+                    (e.readTable(table), $$ResumeTableReferences(db, table, e)),
               )
               .toList(),
           prefetchHooksCallback:
@@ -6238,12 +7987,15 @@ class $$ResumesTableTableManager
                 personalInfoRefs = false,
                 experienceRefs = false,
                 educationRefs = false,
-                skillsRefs = false,
-                projectsRefs = false,
-                certificationsRefs = false,
-                languagesRefs = false,
-                hobbiesRefs = false,
-                customSectionsRefs = false,
+                skillRefs = false,
+                projectRefs = false,
+                certificationRefs = false,
+                languageRefs = false,
+                hobbyRefs = false,
+                customSectionRefs = false,
+                referenceRefs = false,
+                courseRefs = false,
+                websiteSocialRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -6251,27 +8003,30 @@ class $$ResumesTableTableManager
                     if (personalInfoRefs) db.personalInfo,
                     if (experienceRefs) db.experience,
                     if (educationRefs) db.education,
-                    if (skillsRefs) db.skills,
-                    if (projectsRefs) db.projects,
-                    if (certificationsRefs) db.certifications,
-                    if (languagesRefs) db.languages,
-                    if (hobbiesRefs) db.hobbies,
-                    if (customSectionsRefs) db.customSections,
+                    if (skillRefs) db.skill,
+                    if (projectRefs) db.project,
+                    if (certificationRefs) db.certification,
+                    if (languageRefs) db.language,
+                    if (hobbyRefs) db.hobby,
+                    if (customSectionRefs) db.customSection,
+                    if (referenceRefs) db.reference,
+                    if (courseRefs) db.course,
+                    if (websiteSocialRefs) db.websiteSocial,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (personalInfoRefs)
                         await $_getPrefetchedData<
-                          Resume,
-                          $ResumesTable,
+                          ResumeData,
+                          $ResumeTable,
                           PersonalInfoData
                         >(
                           currentTable: table,
-                          referencedTable: $$ResumesTableReferences
+                          referencedTable: $$ResumeTableReferences
                               ._personalInfoRefsTable(db),
                           managerFromTypedResult: (p0) =>
-                              $$ResumesTableReferences(
+                              $$ResumeTableReferences(
                                 db,
                                 table,
                                 p0,
@@ -6284,15 +8039,15 @@ class $$ResumesTableTableManager
                         ),
                       if (experienceRefs)
                         await $_getPrefetchedData<
-                          Resume,
-                          $ResumesTable,
+                          ResumeData,
+                          $ResumeTable,
                           ExperienceData
                         >(
                           currentTable: table,
-                          referencedTable: $$ResumesTableReferences
+                          referencedTable: $$ResumeTableReferences
                               ._experienceRefsTable(db),
                           managerFromTypedResult: (p0) =>
-                              $$ResumesTableReferences(
+                              $$ResumeTableReferences(
                                 db,
                                 table,
                                 p0,
@@ -6305,15 +8060,15 @@ class $$ResumesTableTableManager
                         ),
                       if (educationRefs)
                         await $_getPrefetchedData<
-                          Resume,
-                          $ResumesTable,
+                          ResumeData,
+                          $ResumeTable,
                           EducationData
                         >(
                           currentTable: table,
-                          referencedTable: $$ResumesTableReferences
+                          referencedTable: $$ResumeTableReferences
                               ._educationRefsTable(db),
                           managerFromTypedResult: (p0) =>
-                              $$ResumesTableReferences(
+                              $$ResumeTableReferences(
                                 db,
                                 table,
                                 p0,
@@ -6324,118 +8079,177 @@ class $$ResumesTableTableManager
                               ),
                           typedResults: items,
                         ),
-                      if (skillsRefs)
-                        await $_getPrefetchedData<Resume, $ResumesTable, Skill>(
-                          currentTable: table,
-                          referencedTable: $$ResumesTableReferences
-                              ._skillsRefsTable(db),
-                          managerFromTypedResult: (p0) =>
-                              $$ResumesTableReferences(
-                                db,
-                                table,
-                                p0,
-                              ).skillsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.resumeId == item.id,
-                              ),
-                          typedResults: items,
-                        ),
-                      if (projectsRefs)
+                      if (skillRefs)
                         await $_getPrefetchedData<
-                          Resume,
-                          $ResumesTable,
-                          Project
+                          ResumeData,
+                          $ResumeTable,
+                          SkillData
                         >(
                           currentTable: table,
-                          referencedTable: $$ResumesTableReferences
-                              ._projectsRefsTable(db),
+                          referencedTable: $$ResumeTableReferences
+                              ._skillRefsTable(db),
                           managerFromTypedResult: (p0) =>
-                              $$ResumesTableReferences(
-                                db,
-                                table,
-                                p0,
-                              ).projectsRefs,
+                              $$ResumeTableReferences(db, table, p0).skillRefs,
                           referencedItemsForCurrentItem:
                               (item, referencedItems) => referencedItems.where(
                                 (e) => e.resumeId == item.id,
                               ),
                           typedResults: items,
                         ),
-                      if (certificationsRefs)
+                      if (projectRefs)
                         await $_getPrefetchedData<
-                          Resume,
-                          $ResumesTable,
-                          Certification
+                          ResumeData,
+                          $ResumeTable,
+                          ProjectData
                         >(
                           currentTable: table,
-                          referencedTable: $$ResumesTableReferences
-                              ._certificationsRefsTable(db),
+                          referencedTable: $$ResumeTableReferences
+                              ._projectRefsTable(db),
                           managerFromTypedResult: (p0) =>
-                              $$ResumesTableReferences(
+                              $$ResumeTableReferences(
                                 db,
                                 table,
                                 p0,
-                              ).certificationsRefs,
+                              ).projectRefs,
                           referencedItemsForCurrentItem:
                               (item, referencedItems) => referencedItems.where(
                                 (e) => e.resumeId == item.id,
                               ),
                           typedResults: items,
                         ),
-                      if (languagesRefs)
+                      if (certificationRefs)
                         await $_getPrefetchedData<
-                          Resume,
-                          $ResumesTable,
-                          Language
+                          ResumeData,
+                          $ResumeTable,
+                          CertificationData
                         >(
                           currentTable: table,
-                          referencedTable: $$ResumesTableReferences
-                              ._languagesRefsTable(db),
+                          referencedTable: $$ResumeTableReferences
+                              ._certificationRefsTable(db),
                           managerFromTypedResult: (p0) =>
-                              $$ResumesTableReferences(
+                              $$ResumeTableReferences(
                                 db,
                                 table,
                                 p0,
-                              ).languagesRefs,
+                              ).certificationRefs,
                           referencedItemsForCurrentItem:
                               (item, referencedItems) => referencedItems.where(
                                 (e) => e.resumeId == item.id,
                               ),
                           typedResults: items,
                         ),
-                      if (hobbiesRefs)
-                        await $_getPrefetchedData<Resume, $ResumesTable, Hobby>(
-                          currentTable: table,
-                          referencedTable: $$ResumesTableReferences
-                              ._hobbiesRefsTable(db),
-                          managerFromTypedResult: (p0) =>
-                              $$ResumesTableReferences(
-                                db,
-                                table,
-                                p0,
-                              ).hobbiesRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.resumeId == item.id,
-                              ),
-                          typedResults: items,
-                        ),
-                      if (customSectionsRefs)
+                      if (languageRefs)
                         await $_getPrefetchedData<
-                          Resume,
-                          $ResumesTable,
-                          CustomSection
+                          ResumeData,
+                          $ResumeTable,
+                          LanguageData
                         >(
                           currentTable: table,
-                          referencedTable: $$ResumesTableReferences
-                              ._customSectionsRefsTable(db),
+                          referencedTable: $$ResumeTableReferences
+                              ._languageRefsTable(db),
                           managerFromTypedResult: (p0) =>
-                              $$ResumesTableReferences(
+                              $$ResumeTableReferences(
                                 db,
                                 table,
                                 p0,
-                              ).customSectionsRefs,
+                              ).languageRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.resumeId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (hobbyRefs)
+                        await $_getPrefetchedData<
+                          ResumeData,
+                          $ResumeTable,
+                          HobbyData
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ResumeTableReferences
+                              ._hobbyRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ResumeTableReferences(db, table, p0).hobbyRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.resumeId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (customSectionRefs)
+                        await $_getPrefetchedData<
+                          ResumeData,
+                          $ResumeTable,
+                          CustomSectionData
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ResumeTableReferences
+                              ._customSectionRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ResumeTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).customSectionRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.resumeId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (referenceRefs)
+                        await $_getPrefetchedData<
+                          ResumeData,
+                          $ResumeTable,
+                          ReferenceData
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ResumeTableReferences
+                              ._referenceRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ResumeTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).referenceRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.resumeId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (courseRefs)
+                        await $_getPrefetchedData<
+                          ResumeData,
+                          $ResumeTable,
+                          CourseData
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ResumeTableReferences
+                              ._courseRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ResumeTableReferences(db, table, p0).courseRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.resumeId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (websiteSocialRefs)
+                        await $_getPrefetchedData<
+                          ResumeData,
+                          $ResumeTable,
+                          WebsiteSocialData
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ResumeTableReferences
+                              ._websiteSocialRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ResumeTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).websiteSocialRefs,
                           referencedItemsForCurrentItem:
                               (item, referencedItems) => referencedItems.where(
                                 (e) => e.resumeId == item.id,
@@ -6450,28 +8264,31 @@ class $$ResumesTableTableManager
       );
 }
 
-typedef $$ResumesTableProcessedTableManager =
+typedef $$ResumeTableProcessedTableManager =
     ProcessedTableManager<
       _$ResumeDatabase,
-      $ResumesTable,
-      Resume,
-      $$ResumesTableFilterComposer,
-      $$ResumesTableOrderingComposer,
-      $$ResumesTableAnnotationComposer,
-      $$ResumesTableCreateCompanionBuilder,
-      $$ResumesTableUpdateCompanionBuilder,
-      (Resume, $$ResumesTableReferences),
-      Resume,
+      $ResumeTable,
+      ResumeData,
+      $$ResumeTableFilterComposer,
+      $$ResumeTableOrderingComposer,
+      $$ResumeTableAnnotationComposer,
+      $$ResumeTableCreateCompanionBuilder,
+      $$ResumeTableUpdateCompanionBuilder,
+      (ResumeData, $$ResumeTableReferences),
+      ResumeData,
       PrefetchHooks Function({
         bool personalInfoRefs,
         bool experienceRefs,
         bool educationRefs,
-        bool skillsRefs,
-        bool projectsRefs,
-        bool certificationsRefs,
-        bool languagesRefs,
-        bool hobbiesRefs,
-        bool customSectionsRefs,
+        bool skillRefs,
+        bool projectRefs,
+        bool certificationRefs,
+        bool languageRefs,
+        bool hobbyRefs,
+        bool customSectionRefs,
+        bool referenceRefs,
+        bool courseRefs,
+        bool websiteSocialRefs,
       })
     >;
 typedef $$PersonalInfoTableCreateCompanionBuilder =
@@ -6480,6 +8297,7 @@ typedef $$PersonalInfoTableCreateCompanionBuilder =
       required String resumeId,
       required String firstName,
       required String lastName,
+      Value<String?> jobTitle,
       required String email,
       required String phone,
       required String address,
@@ -6499,6 +8317,7 @@ typedef $$PersonalInfoTableUpdateCompanionBuilder =
       Value<String> resumeId,
       Value<String> firstName,
       Value<String> lastName,
+      Value<String?> jobTitle,
       Value<String> email,
       Value<String> phone,
       Value<String> address,
@@ -6518,17 +8337,17 @@ final class $$PersonalInfoTableReferences
         BaseReferences<_$ResumeDatabase, $PersonalInfoTable, PersonalInfoData> {
   $$PersonalInfoTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $ResumesTable _resumeIdTable(_$ResumeDatabase db) =>
-      db.resumes.createAlias(
-        $_aliasNameGenerator(db.personalInfo.resumeId, db.resumes.id),
+  static $ResumeTable _resumeIdTable(_$ResumeDatabase db) =>
+      db.resume.createAlias(
+        $_aliasNameGenerator(db.personalInfo.resumeId, db.resume.id),
       );
 
-  $$ResumesTableProcessedTableManager get resumeId {
+  $$ResumeTableProcessedTableManager get resumeId {
     final $_column = $_itemColumn<String>('resume_id')!;
 
-    final manager = $$ResumesTableTableManager(
+    final manager = $$ResumeTableTableManager(
       $_db,
-      $_db.resumes,
+      $_db.resume,
     ).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_resumeIdTable($_db));
     if (item == null) return manager;
@@ -6559,6 +8378,11 @@ class $$PersonalInfoTableFilterComposer
 
   ColumnFilters<String> get lastName => $composableBuilder(
     column: $table.lastName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get jobTitle => $composableBuilder(
+    column: $table.jobTitle,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -6617,20 +8441,20 @@ class $$PersonalInfoTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  $$ResumesTableFilterComposer get resumeId {
-    final $$ResumesTableFilterComposer composer = $composerBuilder(
+  $$ResumeTableFilterComposer get resumeId {
+    final $$ResumeTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.resumeId,
-      referencedTable: $db.resumes,
+      referencedTable: $db.resume,
       getReferencedColumn: (t) => t.id,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$ResumesTableFilterComposer(
+          }) => $$ResumeTableFilterComposer(
             $db: $db,
-            $table: $db.resumes,
+            $table: $db.resume,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -6662,6 +8486,11 @@ class $$PersonalInfoTableOrderingComposer
 
   ColumnOrderings<String> get lastName => $composableBuilder(
     column: $table.lastName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get jobTitle => $composableBuilder(
+    column: $table.jobTitle,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -6720,20 +8549,20 @@ class $$PersonalInfoTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  $$ResumesTableOrderingComposer get resumeId {
-    final $$ResumesTableOrderingComposer composer = $composerBuilder(
+  $$ResumeTableOrderingComposer get resumeId {
+    final $$ResumeTableOrderingComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.resumeId,
-      referencedTable: $db.resumes,
+      referencedTable: $db.resume,
       getReferencedColumn: (t) => t.id,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$ResumesTableOrderingComposer(
+          }) => $$ResumeTableOrderingComposer(
             $db: $db,
-            $table: $db.resumes,
+            $table: $db.resume,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -6761,6 +8590,9 @@ class $$PersonalInfoTableAnnotationComposer
 
   GeneratedColumn<String> get lastName =>
       $composableBuilder(column: $table.lastName, builder: (column) => column);
+
+  GeneratedColumn<String> get jobTitle =>
+      $composableBuilder(column: $table.jobTitle, builder: (column) => column);
 
   GeneratedColumn<String> get email =>
       $composableBuilder(column: $table.email, builder: (column) => column);
@@ -6799,20 +8631,20 @@ class $$PersonalInfoTableAnnotationComposer
     builder: (column) => column,
   );
 
-  $$ResumesTableAnnotationComposer get resumeId {
-    final $$ResumesTableAnnotationComposer composer = $composerBuilder(
+  $$ResumeTableAnnotationComposer get resumeId {
+    final $$ResumeTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.resumeId,
-      referencedTable: $db.resumes,
+      referencedTable: $db.resume,
       getReferencedColumn: (t) => t.id,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$ResumesTableAnnotationComposer(
+          }) => $$ResumeTableAnnotationComposer(
             $db: $db,
-            $table: $db.resumes,
+            $table: $db.resume,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -6855,6 +8687,7 @@ class $$PersonalInfoTableTableManager
                 Value<String> resumeId = const Value.absent(),
                 Value<String> firstName = const Value.absent(),
                 Value<String> lastName = const Value.absent(),
+                Value<String?> jobTitle = const Value.absent(),
                 Value<String> email = const Value.absent(),
                 Value<String> phone = const Value.absent(),
                 Value<String> address = const Value.absent(),
@@ -6872,6 +8705,7 @@ class $$PersonalInfoTableTableManager
                 resumeId: resumeId,
                 firstName: firstName,
                 lastName: lastName,
+                jobTitle: jobTitle,
                 email: email,
                 phone: phone,
                 address: address,
@@ -6891,6 +8725,7 @@ class $$PersonalInfoTableTableManager
                 required String resumeId,
                 required String firstName,
                 required String lastName,
+                Value<String?> jobTitle = const Value.absent(),
                 required String email,
                 required String phone,
                 required String address,
@@ -6908,6 +8743,7 @@ class $$PersonalInfoTableTableManager
                 resumeId: resumeId,
                 firstName: firstName,
                 lastName: lastName,
+                jobTitle: jobTitle,
                 email: email,
                 phone: phone,
                 address: address,
@@ -7021,15 +8857,15 @@ final class $$ExperienceTableReferences
     extends BaseReferences<_$ResumeDatabase, $ExperienceTable, ExperienceData> {
   $$ExperienceTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $ResumesTable _resumeIdTable(_$ResumeDatabase db) => db.resumes
-      .createAlias($_aliasNameGenerator(db.experience.resumeId, db.resumes.id));
+  static $ResumeTable _resumeIdTable(_$ResumeDatabase db) => db.resume
+      .createAlias($_aliasNameGenerator(db.experience.resumeId, db.resume.id));
 
-  $$ResumesTableProcessedTableManager get resumeId {
+  $$ResumeTableProcessedTableManager get resumeId {
     final $_column = $_itemColumn<String>('resume_id')!;
 
-    final manager = $$ResumesTableTableManager(
+    final manager = $$ResumeTableTableManager(
       $_db,
-      $_db.resumes,
+      $_db.resume,
     ).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_resumeIdTable($_db));
     if (item == null) return manager;
@@ -7093,20 +8929,20 @@ class $$ExperienceTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  $$ResumesTableFilterComposer get resumeId {
-    final $$ResumesTableFilterComposer composer = $composerBuilder(
+  $$ResumeTableFilterComposer get resumeId {
+    final $$ResumeTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.resumeId,
-      referencedTable: $db.resumes,
+      referencedTable: $db.resume,
       getReferencedColumn: (t) => t.id,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$ResumesTableFilterComposer(
+          }) => $$ResumeTableFilterComposer(
             $db: $db,
-            $table: $db.resumes,
+            $table: $db.resume,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -7171,20 +9007,20 @@ class $$ExperienceTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  $$ResumesTableOrderingComposer get resumeId {
-    final $$ResumesTableOrderingComposer composer = $composerBuilder(
+  $$ResumeTableOrderingComposer get resumeId {
+    final $$ResumeTableOrderingComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.resumeId,
-      referencedTable: $db.resumes,
+      referencedTable: $db.resume,
       getReferencedColumn: (t) => t.id,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$ResumesTableOrderingComposer(
+          }) => $$ResumeTableOrderingComposer(
             $db: $db,
-            $table: $db.resumes,
+            $table: $db.resume,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -7237,20 +9073,20 @@ class $$ExperienceTableAnnotationComposer
     builder: (column) => column,
   );
 
-  $$ResumesTableAnnotationComposer get resumeId {
-    final $$ResumesTableAnnotationComposer composer = $composerBuilder(
+  $$ResumeTableAnnotationComposer get resumeId {
+    final $$ResumeTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.resumeId,
-      referencedTable: $db.resumes,
+      referencedTable: $db.resume,
       getReferencedColumn: (t) => t.id,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$ResumesTableAnnotationComposer(
+          }) => $$ResumeTableAnnotationComposer(
             $db: $db,
-            $table: $db.resumes,
+            $table: $db.resume,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -7443,15 +9279,15 @@ final class $$EducationTableReferences
     extends BaseReferences<_$ResumeDatabase, $EducationTable, EducationData> {
   $$EducationTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $ResumesTable _resumeIdTable(_$ResumeDatabase db) => db.resumes
-      .createAlias($_aliasNameGenerator(db.education.resumeId, db.resumes.id));
+  static $ResumeTable _resumeIdTable(_$ResumeDatabase db) => db.resume
+      .createAlias($_aliasNameGenerator(db.education.resumeId, db.resume.id));
 
-  $$ResumesTableProcessedTableManager get resumeId {
+  $$ResumeTableProcessedTableManager get resumeId {
     final $_column = $_itemColumn<String>('resume_id')!;
 
-    final manager = $$ResumesTableTableManager(
+    final manager = $$ResumeTableTableManager(
       $_db,
-      $_db.resumes,
+      $_db.resume,
     ).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_resumeIdTable($_db));
     if (item == null) return manager;
@@ -7525,20 +9361,20 @@ class $$EducationTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  $$ResumesTableFilterComposer get resumeId {
-    final $$ResumesTableFilterComposer composer = $composerBuilder(
+  $$ResumeTableFilterComposer get resumeId {
+    final $$ResumeTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.resumeId,
-      referencedTable: $db.resumes,
+      referencedTable: $db.resume,
       getReferencedColumn: (t) => t.id,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$ResumesTableFilterComposer(
+          }) => $$ResumeTableFilterComposer(
             $db: $db,
-            $table: $db.resumes,
+            $table: $db.resume,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -7613,20 +9449,20 @@ class $$EducationTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  $$ResumesTableOrderingComposer get resumeId {
-    final $$ResumesTableOrderingComposer composer = $composerBuilder(
+  $$ResumeTableOrderingComposer get resumeId {
+    final $$ResumeTableOrderingComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.resumeId,
-      referencedTable: $db.resumes,
+      referencedTable: $db.resume,
       getReferencedColumn: (t) => t.id,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$ResumesTableOrderingComposer(
+          }) => $$ResumeTableOrderingComposer(
             $db: $db,
-            $table: $db.resumes,
+            $table: $db.resume,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -7685,20 +9521,20 @@ class $$EducationTableAnnotationComposer
     builder: (column) => column,
   );
 
-  $$ResumesTableAnnotationComposer get resumeId {
-    final $$ResumesTableAnnotationComposer composer = $composerBuilder(
+  $$ResumeTableAnnotationComposer get resumeId {
+    final $$ResumeTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.resumeId,
-      referencedTable: $db.resumes,
+      referencedTable: $db.resume,
       getReferencedColumn: (t) => t.id,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$ResumesTableAnnotationComposer(
+          }) => $$ResumeTableAnnotationComposer(
             $db: $db,
-            $table: $db.resumes,
+            $table: $db.resume,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -7862,8 +9698,8 @@ typedef $$EducationTableProcessedTableManager =
       EducationData,
       PrefetchHooks Function({bool resumeId})
     >;
-typedef $$SkillsTableCreateCompanionBuilder =
-    SkillsCompanion Function({
+typedef $$SkillTableCreateCompanionBuilder =
+    SkillCompanion Function({
       required String id,
       required String resumeId,
       required String name,
@@ -7872,8 +9708,8 @@ typedef $$SkillsTableCreateCompanionBuilder =
       required int orderIndex,
       Value<int> rowid,
     });
-typedef $$SkillsTableUpdateCompanionBuilder =
-    SkillsCompanion Function({
+typedef $$SkillTableUpdateCompanionBuilder =
+    SkillCompanion Function({
       Value<String> id,
       Value<String> resumeId,
       Value<String> name,
@@ -7883,19 +9719,19 @@ typedef $$SkillsTableUpdateCompanionBuilder =
       Value<int> rowid,
     });
 
-final class $$SkillsTableReferences
-    extends BaseReferences<_$ResumeDatabase, $SkillsTable, Skill> {
-  $$SkillsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+final class $$SkillTableReferences
+    extends BaseReferences<_$ResumeDatabase, $SkillTable, SkillData> {
+  $$SkillTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $ResumesTable _resumeIdTable(_$ResumeDatabase db) => db.resumes
-      .createAlias($_aliasNameGenerator(db.skills.resumeId, db.resumes.id));
+  static $ResumeTable _resumeIdTable(_$ResumeDatabase db) => db.resume
+      .createAlias($_aliasNameGenerator(db.skill.resumeId, db.resume.id));
 
-  $$ResumesTableProcessedTableManager get resumeId {
+  $$ResumeTableProcessedTableManager get resumeId {
     final $_column = $_itemColumn<String>('resume_id')!;
 
-    final manager = $$ResumesTableTableManager(
+    final manager = $$ResumeTableTableManager(
       $_db,
-      $_db.resumes,
+      $_db.resume,
     ).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_resumeIdTable($_db));
     if (item == null) return manager;
@@ -7905,9 +9741,9 @@ final class $$SkillsTableReferences
   }
 }
 
-class $$SkillsTableFilterComposer
-    extends Composer<_$ResumeDatabase, $SkillsTable> {
-  $$SkillsTableFilterComposer({
+class $$SkillTableFilterComposer
+    extends Composer<_$ResumeDatabase, $SkillTable> {
+  $$SkillTableFilterComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -7939,20 +9775,20 @@ class $$SkillsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  $$ResumesTableFilterComposer get resumeId {
-    final $$ResumesTableFilterComposer composer = $composerBuilder(
+  $$ResumeTableFilterComposer get resumeId {
+    final $$ResumeTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.resumeId,
-      referencedTable: $db.resumes,
+      referencedTable: $db.resume,
       getReferencedColumn: (t) => t.id,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$ResumesTableFilterComposer(
+          }) => $$ResumeTableFilterComposer(
             $db: $db,
-            $table: $db.resumes,
+            $table: $db.resume,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -7963,9 +9799,9 @@ class $$SkillsTableFilterComposer
   }
 }
 
-class $$SkillsTableOrderingComposer
-    extends Composer<_$ResumeDatabase, $SkillsTable> {
-  $$SkillsTableOrderingComposer({
+class $$SkillTableOrderingComposer
+    extends Composer<_$ResumeDatabase, $SkillTable> {
+  $$SkillTableOrderingComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -7997,20 +9833,20 @@ class $$SkillsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  $$ResumesTableOrderingComposer get resumeId {
-    final $$ResumesTableOrderingComposer composer = $composerBuilder(
+  $$ResumeTableOrderingComposer get resumeId {
+    final $$ResumeTableOrderingComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.resumeId,
-      referencedTable: $db.resumes,
+      referencedTable: $db.resume,
       getReferencedColumn: (t) => t.id,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$ResumesTableOrderingComposer(
+          }) => $$ResumeTableOrderingComposer(
             $db: $db,
-            $table: $db.resumes,
+            $table: $db.resume,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -8021,9 +9857,9 @@ class $$SkillsTableOrderingComposer
   }
 }
 
-class $$SkillsTableAnnotationComposer
-    extends Composer<_$ResumeDatabase, $SkillsTable> {
-  $$SkillsTableAnnotationComposer({
+class $$SkillTableAnnotationComposer
+    extends Composer<_$ResumeDatabase, $SkillTable> {
+  $$SkillTableAnnotationComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -8049,20 +9885,20 @@ class $$SkillsTableAnnotationComposer
     builder: (column) => column,
   );
 
-  $$ResumesTableAnnotationComposer get resumeId {
-    final $$ResumesTableAnnotationComposer composer = $composerBuilder(
+  $$ResumeTableAnnotationComposer get resumeId {
+    final $$ResumeTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.resumeId,
-      referencedTable: $db.resumes,
+      referencedTable: $db.resume,
       getReferencedColumn: (t) => t.id,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$ResumesTableAnnotationComposer(
+          }) => $$ResumeTableAnnotationComposer(
             $db: $db,
-            $table: $db.resumes,
+            $table: $db.resume,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -8073,32 +9909,32 @@ class $$SkillsTableAnnotationComposer
   }
 }
 
-class $$SkillsTableTableManager
+class $$SkillTableTableManager
     extends
         RootTableManager<
           _$ResumeDatabase,
-          $SkillsTable,
-          Skill,
-          $$SkillsTableFilterComposer,
-          $$SkillsTableOrderingComposer,
-          $$SkillsTableAnnotationComposer,
-          $$SkillsTableCreateCompanionBuilder,
-          $$SkillsTableUpdateCompanionBuilder,
-          (Skill, $$SkillsTableReferences),
-          Skill,
+          $SkillTable,
+          SkillData,
+          $$SkillTableFilterComposer,
+          $$SkillTableOrderingComposer,
+          $$SkillTableAnnotationComposer,
+          $$SkillTableCreateCompanionBuilder,
+          $$SkillTableUpdateCompanionBuilder,
+          (SkillData, $$SkillTableReferences),
+          SkillData,
           PrefetchHooks Function({bool resumeId})
         > {
-  $$SkillsTableTableManager(_$ResumeDatabase db, $SkillsTable table)
+  $$SkillTableTableManager(_$ResumeDatabase db, $SkillTable table)
     : super(
         TableManagerState(
           db: db,
           table: table,
           createFilteringComposer: () =>
-              $$SkillsTableFilterComposer($db: db, $table: table),
+              $$SkillTableFilterComposer($db: db, $table: table),
           createOrderingComposer: () =>
-              $$SkillsTableOrderingComposer($db: db, $table: table),
+              $$SkillTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
-              $$SkillsTableAnnotationComposer($db: db, $table: table),
+              $$SkillTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<String> id = const Value.absent(),
@@ -8108,7 +9944,7 @@ class $$SkillsTableTableManager
                 Value<int> proficiencyLevel = const Value.absent(),
                 Value<int> orderIndex = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
-              }) => SkillsCompanion(
+              }) => SkillCompanion(
                 id: id,
                 resumeId: resumeId,
                 name: name,
@@ -8126,7 +9962,7 @@ class $$SkillsTableTableManager
                 Value<int> proficiencyLevel = const Value.absent(),
                 required int orderIndex,
                 Value<int> rowid = const Value.absent(),
-              }) => SkillsCompanion.insert(
+              }) => SkillCompanion.insert(
                 id: id,
                 resumeId: resumeId,
                 name: name,
@@ -8138,7 +9974,7 @@ class $$SkillsTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) =>
-                    (e.readTable(table), $$SkillsTableReferences(db, table, e)),
+                    (e.readTable(table), $$SkillTableReferences(db, table, e)),
               )
               .toList(),
           prefetchHooksCallback: ({resumeId = false}) {
@@ -8166,9 +10002,9 @@ class $$SkillsTableTableManager
                           state.withJoin(
                                 currentTable: table,
                                 currentColumn: table.resumeId,
-                                referencedTable: $$SkillsTableReferences
+                                referencedTable: $$SkillTableReferences
                                     ._resumeIdTable(db),
-                                referencedColumn: $$SkillsTableReferences
+                                referencedColumn: $$SkillTableReferences
                                     ._resumeIdTable(db)
                                     .id,
                               )
@@ -8186,22 +10022,22 @@ class $$SkillsTableTableManager
       );
 }
 
-typedef $$SkillsTableProcessedTableManager =
+typedef $$SkillTableProcessedTableManager =
     ProcessedTableManager<
       _$ResumeDatabase,
-      $SkillsTable,
-      Skill,
-      $$SkillsTableFilterComposer,
-      $$SkillsTableOrderingComposer,
-      $$SkillsTableAnnotationComposer,
-      $$SkillsTableCreateCompanionBuilder,
-      $$SkillsTableUpdateCompanionBuilder,
-      (Skill, $$SkillsTableReferences),
-      Skill,
+      $SkillTable,
+      SkillData,
+      $$SkillTableFilterComposer,
+      $$SkillTableOrderingComposer,
+      $$SkillTableAnnotationComposer,
+      $$SkillTableCreateCompanionBuilder,
+      $$SkillTableUpdateCompanionBuilder,
+      (SkillData, $$SkillTableReferences),
+      SkillData,
       PrefetchHooks Function({bool resumeId})
     >;
-typedef $$ProjectsTableCreateCompanionBuilder =
-    ProjectsCompanion Function({
+typedef $$ProjectTableCreateCompanionBuilder =
+    ProjectCompanion Function({
       required String id,
       required String resumeId,
       required String name,
@@ -8214,8 +10050,8 @@ typedef $$ProjectsTableCreateCompanionBuilder =
       required int orderIndex,
       Value<int> rowid,
     });
-typedef $$ProjectsTableUpdateCompanionBuilder =
-    ProjectsCompanion Function({
+typedef $$ProjectTableUpdateCompanionBuilder =
+    ProjectCompanion Function({
       Value<String> id,
       Value<String> resumeId,
       Value<String> name,
@@ -8229,19 +10065,19 @@ typedef $$ProjectsTableUpdateCompanionBuilder =
       Value<int> rowid,
     });
 
-final class $$ProjectsTableReferences
-    extends BaseReferences<_$ResumeDatabase, $ProjectsTable, Project> {
-  $$ProjectsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+final class $$ProjectTableReferences
+    extends BaseReferences<_$ResumeDatabase, $ProjectTable, ProjectData> {
+  $$ProjectTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $ResumesTable _resumeIdTable(_$ResumeDatabase db) => db.resumes
-      .createAlias($_aliasNameGenerator(db.projects.resumeId, db.resumes.id));
+  static $ResumeTable _resumeIdTable(_$ResumeDatabase db) => db.resume
+      .createAlias($_aliasNameGenerator(db.project.resumeId, db.resume.id));
 
-  $$ResumesTableProcessedTableManager get resumeId {
+  $$ResumeTableProcessedTableManager get resumeId {
     final $_column = $_itemColumn<String>('resume_id')!;
 
-    final manager = $$ResumesTableTableManager(
+    final manager = $$ResumeTableTableManager(
       $_db,
-      $_db.resumes,
+      $_db.resume,
     ).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_resumeIdTable($_db));
     if (item == null) return manager;
@@ -8251,9 +10087,9 @@ final class $$ProjectsTableReferences
   }
 }
 
-class $$ProjectsTableFilterComposer
-    extends Composer<_$ResumeDatabase, $ProjectsTable> {
-  $$ProjectsTableFilterComposer({
+class $$ProjectTableFilterComposer
+    extends Composer<_$ResumeDatabase, $ProjectTable> {
+  $$ProjectTableFilterComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -8305,20 +10141,20 @@ class $$ProjectsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  $$ResumesTableFilterComposer get resumeId {
-    final $$ResumesTableFilterComposer composer = $composerBuilder(
+  $$ResumeTableFilterComposer get resumeId {
+    final $$ResumeTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.resumeId,
-      referencedTable: $db.resumes,
+      referencedTable: $db.resume,
       getReferencedColumn: (t) => t.id,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$ResumesTableFilterComposer(
+          }) => $$ResumeTableFilterComposer(
             $db: $db,
-            $table: $db.resumes,
+            $table: $db.resume,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -8329,9 +10165,9 @@ class $$ProjectsTableFilterComposer
   }
 }
 
-class $$ProjectsTableOrderingComposer
-    extends Composer<_$ResumeDatabase, $ProjectsTable> {
-  $$ProjectsTableOrderingComposer({
+class $$ProjectTableOrderingComposer
+    extends Composer<_$ResumeDatabase, $ProjectTable> {
+  $$ProjectTableOrderingComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -8383,20 +10219,20 @@ class $$ProjectsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  $$ResumesTableOrderingComposer get resumeId {
-    final $$ResumesTableOrderingComposer composer = $composerBuilder(
+  $$ResumeTableOrderingComposer get resumeId {
+    final $$ResumeTableOrderingComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.resumeId,
-      referencedTable: $db.resumes,
+      referencedTable: $db.resume,
       getReferencedColumn: (t) => t.id,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$ResumesTableOrderingComposer(
+          }) => $$ResumeTableOrderingComposer(
             $db: $db,
-            $table: $db.resumes,
+            $table: $db.resume,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -8407,9 +10243,9 @@ class $$ProjectsTableOrderingComposer
   }
 }
 
-class $$ProjectsTableAnnotationComposer
-    extends Composer<_$ResumeDatabase, $ProjectsTable> {
-  $$ProjectsTableAnnotationComposer({
+class $$ProjectTableAnnotationComposer
+    extends Composer<_$ResumeDatabase, $ProjectTable> {
+  $$ProjectTableAnnotationComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -8449,20 +10285,20 @@ class $$ProjectsTableAnnotationComposer
     builder: (column) => column,
   );
 
-  $$ResumesTableAnnotationComposer get resumeId {
-    final $$ResumesTableAnnotationComposer composer = $composerBuilder(
+  $$ResumeTableAnnotationComposer get resumeId {
+    final $$ResumeTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.resumeId,
-      referencedTable: $db.resumes,
+      referencedTable: $db.resume,
       getReferencedColumn: (t) => t.id,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$ResumesTableAnnotationComposer(
+          }) => $$ResumeTableAnnotationComposer(
             $db: $db,
-            $table: $db.resumes,
+            $table: $db.resume,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -8473,32 +10309,32 @@ class $$ProjectsTableAnnotationComposer
   }
 }
 
-class $$ProjectsTableTableManager
+class $$ProjectTableTableManager
     extends
         RootTableManager<
           _$ResumeDatabase,
-          $ProjectsTable,
-          Project,
-          $$ProjectsTableFilterComposer,
-          $$ProjectsTableOrderingComposer,
-          $$ProjectsTableAnnotationComposer,
-          $$ProjectsTableCreateCompanionBuilder,
-          $$ProjectsTableUpdateCompanionBuilder,
-          (Project, $$ProjectsTableReferences),
-          Project,
+          $ProjectTable,
+          ProjectData,
+          $$ProjectTableFilterComposer,
+          $$ProjectTableOrderingComposer,
+          $$ProjectTableAnnotationComposer,
+          $$ProjectTableCreateCompanionBuilder,
+          $$ProjectTableUpdateCompanionBuilder,
+          (ProjectData, $$ProjectTableReferences),
+          ProjectData,
           PrefetchHooks Function({bool resumeId})
         > {
-  $$ProjectsTableTableManager(_$ResumeDatabase db, $ProjectsTable table)
+  $$ProjectTableTableManager(_$ResumeDatabase db, $ProjectTable table)
     : super(
         TableManagerState(
           db: db,
           table: table,
           createFilteringComposer: () =>
-              $$ProjectsTableFilterComposer($db: db, $table: table),
+              $$ProjectTableFilterComposer($db: db, $table: table),
           createOrderingComposer: () =>
-              $$ProjectsTableOrderingComposer($db: db, $table: table),
+              $$ProjectTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
-              $$ProjectsTableAnnotationComposer($db: db, $table: table),
+              $$ProjectTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<String> id = const Value.absent(),
@@ -8512,7 +10348,7 @@ class $$ProjectsTableTableManager
                 Value<bool> isCurrent = const Value.absent(),
                 Value<int> orderIndex = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
-              }) => ProjectsCompanion(
+              }) => ProjectCompanion(
                 id: id,
                 resumeId: resumeId,
                 name: name,
@@ -8538,7 +10374,7 @@ class $$ProjectsTableTableManager
                 Value<bool> isCurrent = const Value.absent(),
                 required int orderIndex,
                 Value<int> rowid = const Value.absent(),
-              }) => ProjectsCompanion.insert(
+              }) => ProjectCompanion.insert(
                 id: id,
                 resumeId: resumeId,
                 name: name,
@@ -8555,7 +10391,7 @@ class $$ProjectsTableTableManager
               .map(
                 (e) => (
                   e.readTable(table),
-                  $$ProjectsTableReferences(db, table, e),
+                  $$ProjectTableReferences(db, table, e),
                 ),
               )
               .toList(),
@@ -8584,9 +10420,9 @@ class $$ProjectsTableTableManager
                           state.withJoin(
                                 currentTable: table,
                                 currentColumn: table.resumeId,
-                                referencedTable: $$ProjectsTableReferences
+                                referencedTable: $$ProjectTableReferences
                                     ._resumeIdTable(db),
-                                referencedColumn: $$ProjectsTableReferences
+                                referencedColumn: $$ProjectTableReferences
                                     ._resumeIdTable(db)
                                     .id,
                               )
@@ -8604,22 +10440,22 @@ class $$ProjectsTableTableManager
       );
 }
 
-typedef $$ProjectsTableProcessedTableManager =
+typedef $$ProjectTableProcessedTableManager =
     ProcessedTableManager<
       _$ResumeDatabase,
-      $ProjectsTable,
-      Project,
-      $$ProjectsTableFilterComposer,
-      $$ProjectsTableOrderingComposer,
-      $$ProjectsTableAnnotationComposer,
-      $$ProjectsTableCreateCompanionBuilder,
-      $$ProjectsTableUpdateCompanionBuilder,
-      (Project, $$ProjectsTableReferences),
-      Project,
+      $ProjectTable,
+      ProjectData,
+      $$ProjectTableFilterComposer,
+      $$ProjectTableOrderingComposer,
+      $$ProjectTableAnnotationComposer,
+      $$ProjectTableCreateCompanionBuilder,
+      $$ProjectTableUpdateCompanionBuilder,
+      (ProjectData, $$ProjectTableReferences),
+      ProjectData,
       PrefetchHooks Function({bool resumeId})
     >;
-typedef $$CertificationsTableCreateCompanionBuilder =
-    CertificationsCompanion Function({
+typedef $$CertificationTableCreateCompanionBuilder =
+    CertificationCompanion Function({
       required String id,
       required String resumeId,
       required String name,
@@ -8631,8 +10467,8 @@ typedef $$CertificationsTableCreateCompanionBuilder =
       required int orderIndex,
       Value<int> rowid,
     });
-typedef $$CertificationsTableUpdateCompanionBuilder =
-    CertificationsCompanion Function({
+typedef $$CertificationTableUpdateCompanionBuilder =
+    CertificationCompanion Function({
       Value<String> id,
       Value<String> resumeId,
       Value<String> name,
@@ -8645,26 +10481,30 @@ typedef $$CertificationsTableUpdateCompanionBuilder =
       Value<int> rowid,
     });
 
-final class $$CertificationsTableReferences
+final class $$CertificationTableReferences
     extends
-        BaseReferences<_$ResumeDatabase, $CertificationsTable, Certification> {
-  $$CertificationsTableReferences(
+        BaseReferences<
+          _$ResumeDatabase,
+          $CertificationTable,
+          CertificationData
+        > {
+  $$CertificationTableReferences(
     super.$_db,
     super.$_table,
     super.$_typedResult,
   );
 
-  static $ResumesTable _resumeIdTable(_$ResumeDatabase db) =>
-      db.resumes.createAlias(
-        $_aliasNameGenerator(db.certifications.resumeId, db.resumes.id),
+  static $ResumeTable _resumeIdTable(_$ResumeDatabase db) =>
+      db.resume.createAlias(
+        $_aliasNameGenerator(db.certification.resumeId, db.resume.id),
       );
 
-  $$ResumesTableProcessedTableManager get resumeId {
+  $$ResumeTableProcessedTableManager get resumeId {
     final $_column = $_itemColumn<String>('resume_id')!;
 
-    final manager = $$ResumesTableTableManager(
+    final manager = $$ResumeTableTableManager(
       $_db,
-      $_db.resumes,
+      $_db.resume,
     ).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_resumeIdTable($_db));
     if (item == null) return manager;
@@ -8674,9 +10514,9 @@ final class $$CertificationsTableReferences
   }
 }
 
-class $$CertificationsTableFilterComposer
-    extends Composer<_$ResumeDatabase, $CertificationsTable> {
-  $$CertificationsTableFilterComposer({
+class $$CertificationTableFilterComposer
+    extends Composer<_$ResumeDatabase, $CertificationTable> {
+  $$CertificationTableFilterComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -8723,20 +10563,20 @@ class $$CertificationsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  $$ResumesTableFilterComposer get resumeId {
-    final $$ResumesTableFilterComposer composer = $composerBuilder(
+  $$ResumeTableFilterComposer get resumeId {
+    final $$ResumeTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.resumeId,
-      referencedTable: $db.resumes,
+      referencedTable: $db.resume,
       getReferencedColumn: (t) => t.id,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$ResumesTableFilterComposer(
+          }) => $$ResumeTableFilterComposer(
             $db: $db,
-            $table: $db.resumes,
+            $table: $db.resume,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -8747,9 +10587,9 @@ class $$CertificationsTableFilterComposer
   }
 }
 
-class $$CertificationsTableOrderingComposer
-    extends Composer<_$ResumeDatabase, $CertificationsTable> {
-  $$CertificationsTableOrderingComposer({
+class $$CertificationTableOrderingComposer
+    extends Composer<_$ResumeDatabase, $CertificationTable> {
+  $$CertificationTableOrderingComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -8796,20 +10636,20 @@ class $$CertificationsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  $$ResumesTableOrderingComposer get resumeId {
-    final $$ResumesTableOrderingComposer composer = $composerBuilder(
+  $$ResumeTableOrderingComposer get resumeId {
+    final $$ResumeTableOrderingComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.resumeId,
-      referencedTable: $db.resumes,
+      referencedTable: $db.resume,
       getReferencedColumn: (t) => t.id,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$ResumesTableOrderingComposer(
+          }) => $$ResumeTableOrderingComposer(
             $db: $db,
-            $table: $db.resumes,
+            $table: $db.resume,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -8820,9 +10660,9 @@ class $$CertificationsTableOrderingComposer
   }
 }
 
-class $$CertificationsTableAnnotationComposer
-    extends Composer<_$ResumeDatabase, $CertificationsTable> {
-  $$CertificationsTableAnnotationComposer({
+class $$CertificationTableAnnotationComposer
+    extends Composer<_$ResumeDatabase, $CertificationTable> {
+  $$CertificationTableAnnotationComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -8861,20 +10701,20 @@ class $$CertificationsTableAnnotationComposer
     builder: (column) => column,
   );
 
-  $$ResumesTableAnnotationComposer get resumeId {
-    final $$ResumesTableAnnotationComposer composer = $composerBuilder(
+  $$ResumeTableAnnotationComposer get resumeId {
+    final $$ResumeTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.resumeId,
-      referencedTable: $db.resumes,
+      referencedTable: $db.resume,
       getReferencedColumn: (t) => t.id,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$ResumesTableAnnotationComposer(
+          }) => $$ResumeTableAnnotationComposer(
             $db: $db,
-            $table: $db.resumes,
+            $table: $db.resume,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -8885,34 +10725,34 @@ class $$CertificationsTableAnnotationComposer
   }
 }
 
-class $$CertificationsTableTableManager
+class $$CertificationTableTableManager
     extends
         RootTableManager<
           _$ResumeDatabase,
-          $CertificationsTable,
-          Certification,
-          $$CertificationsTableFilterComposer,
-          $$CertificationsTableOrderingComposer,
-          $$CertificationsTableAnnotationComposer,
-          $$CertificationsTableCreateCompanionBuilder,
-          $$CertificationsTableUpdateCompanionBuilder,
-          (Certification, $$CertificationsTableReferences),
-          Certification,
+          $CertificationTable,
+          CertificationData,
+          $$CertificationTableFilterComposer,
+          $$CertificationTableOrderingComposer,
+          $$CertificationTableAnnotationComposer,
+          $$CertificationTableCreateCompanionBuilder,
+          $$CertificationTableUpdateCompanionBuilder,
+          (CertificationData, $$CertificationTableReferences),
+          CertificationData,
           PrefetchHooks Function({bool resumeId})
         > {
-  $$CertificationsTableTableManager(
+  $$CertificationTableTableManager(
     _$ResumeDatabase db,
-    $CertificationsTable table,
+    $CertificationTable table,
   ) : super(
         TableManagerState(
           db: db,
           table: table,
           createFilteringComposer: () =>
-              $$CertificationsTableFilterComposer($db: db, $table: table),
+              $$CertificationTableFilterComposer($db: db, $table: table),
           createOrderingComposer: () =>
-              $$CertificationsTableOrderingComposer($db: db, $table: table),
+              $$CertificationTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
-              $$CertificationsTableAnnotationComposer($db: db, $table: table),
+              $$CertificationTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<String> id = const Value.absent(),
@@ -8925,7 +10765,7 @@ class $$CertificationsTableTableManager
                 Value<String?> url = const Value.absent(),
                 Value<int> orderIndex = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
-              }) => CertificationsCompanion(
+              }) => CertificationCompanion(
                 id: id,
                 resumeId: resumeId,
                 name: name,
@@ -8949,7 +10789,7 @@ class $$CertificationsTableTableManager
                 Value<String?> url = const Value.absent(),
                 required int orderIndex,
                 Value<int> rowid = const Value.absent(),
-              }) => CertificationsCompanion.insert(
+              }) => CertificationCompanion.insert(
                 id: id,
                 resumeId: resumeId,
                 name: name,
@@ -8965,7 +10805,7 @@ class $$CertificationsTableTableManager
               .map(
                 (e) => (
                   e.readTable(table),
-                  $$CertificationsTableReferences(db, table, e),
+                  $$CertificationTableReferences(db, table, e),
                 ),
               )
               .toList(),
@@ -8994,12 +10834,11 @@ class $$CertificationsTableTableManager
                           state.withJoin(
                                 currentTable: table,
                                 currentColumn: table.resumeId,
-                                referencedTable: $$CertificationsTableReferences
+                                referencedTable: $$CertificationTableReferences
                                     ._resumeIdTable(db),
-                                referencedColumn:
-                                    $$CertificationsTableReferences
-                                        ._resumeIdTable(db)
-                                        .id,
+                                referencedColumn: $$CertificationTableReferences
+                                    ._resumeIdTable(db)
+                                    .id,
                               )
                               as T;
                     }
@@ -9015,22 +10854,22 @@ class $$CertificationsTableTableManager
       );
 }
 
-typedef $$CertificationsTableProcessedTableManager =
+typedef $$CertificationTableProcessedTableManager =
     ProcessedTableManager<
       _$ResumeDatabase,
-      $CertificationsTable,
-      Certification,
-      $$CertificationsTableFilterComposer,
-      $$CertificationsTableOrderingComposer,
-      $$CertificationsTableAnnotationComposer,
-      $$CertificationsTableCreateCompanionBuilder,
-      $$CertificationsTableUpdateCompanionBuilder,
-      (Certification, $$CertificationsTableReferences),
-      Certification,
+      $CertificationTable,
+      CertificationData,
+      $$CertificationTableFilterComposer,
+      $$CertificationTableOrderingComposer,
+      $$CertificationTableAnnotationComposer,
+      $$CertificationTableCreateCompanionBuilder,
+      $$CertificationTableUpdateCompanionBuilder,
+      (CertificationData, $$CertificationTableReferences),
+      CertificationData,
       PrefetchHooks Function({bool resumeId})
     >;
-typedef $$LanguagesTableCreateCompanionBuilder =
-    LanguagesCompanion Function({
+typedef $$LanguageTableCreateCompanionBuilder =
+    LanguageCompanion Function({
       required String id,
       required String resumeId,
       required String name,
@@ -9038,8 +10877,8 @@ typedef $$LanguagesTableCreateCompanionBuilder =
       required int orderIndex,
       Value<int> rowid,
     });
-typedef $$LanguagesTableUpdateCompanionBuilder =
-    LanguagesCompanion Function({
+typedef $$LanguageTableUpdateCompanionBuilder =
+    LanguageCompanion Function({
       Value<String> id,
       Value<String> resumeId,
       Value<String> name,
@@ -9048,19 +10887,19 @@ typedef $$LanguagesTableUpdateCompanionBuilder =
       Value<int> rowid,
     });
 
-final class $$LanguagesTableReferences
-    extends BaseReferences<_$ResumeDatabase, $LanguagesTable, Language> {
-  $$LanguagesTableReferences(super.$_db, super.$_table, super.$_typedResult);
+final class $$LanguageTableReferences
+    extends BaseReferences<_$ResumeDatabase, $LanguageTable, LanguageData> {
+  $$LanguageTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $ResumesTable _resumeIdTable(_$ResumeDatabase db) => db.resumes
-      .createAlias($_aliasNameGenerator(db.languages.resumeId, db.resumes.id));
+  static $ResumeTable _resumeIdTable(_$ResumeDatabase db) => db.resume
+      .createAlias($_aliasNameGenerator(db.language.resumeId, db.resume.id));
 
-  $$ResumesTableProcessedTableManager get resumeId {
+  $$ResumeTableProcessedTableManager get resumeId {
     final $_column = $_itemColumn<String>('resume_id')!;
 
-    final manager = $$ResumesTableTableManager(
+    final manager = $$ResumeTableTableManager(
       $_db,
-      $_db.resumes,
+      $_db.resume,
     ).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_resumeIdTable($_db));
     if (item == null) return manager;
@@ -9070,9 +10909,9 @@ final class $$LanguagesTableReferences
   }
 }
 
-class $$LanguagesTableFilterComposer
-    extends Composer<_$ResumeDatabase, $LanguagesTable> {
-  $$LanguagesTableFilterComposer({
+class $$LanguageTableFilterComposer
+    extends Composer<_$ResumeDatabase, $LanguageTable> {
+  $$LanguageTableFilterComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -9099,20 +10938,20 @@ class $$LanguagesTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  $$ResumesTableFilterComposer get resumeId {
-    final $$ResumesTableFilterComposer composer = $composerBuilder(
+  $$ResumeTableFilterComposer get resumeId {
+    final $$ResumeTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.resumeId,
-      referencedTable: $db.resumes,
+      referencedTable: $db.resume,
       getReferencedColumn: (t) => t.id,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$ResumesTableFilterComposer(
+          }) => $$ResumeTableFilterComposer(
             $db: $db,
-            $table: $db.resumes,
+            $table: $db.resume,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -9123,9 +10962,9 @@ class $$LanguagesTableFilterComposer
   }
 }
 
-class $$LanguagesTableOrderingComposer
-    extends Composer<_$ResumeDatabase, $LanguagesTable> {
-  $$LanguagesTableOrderingComposer({
+class $$LanguageTableOrderingComposer
+    extends Composer<_$ResumeDatabase, $LanguageTable> {
+  $$LanguageTableOrderingComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -9152,20 +10991,20 @@ class $$LanguagesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  $$ResumesTableOrderingComposer get resumeId {
-    final $$ResumesTableOrderingComposer composer = $composerBuilder(
+  $$ResumeTableOrderingComposer get resumeId {
+    final $$ResumeTableOrderingComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.resumeId,
-      referencedTable: $db.resumes,
+      referencedTable: $db.resume,
       getReferencedColumn: (t) => t.id,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$ResumesTableOrderingComposer(
+          }) => $$ResumeTableOrderingComposer(
             $db: $db,
-            $table: $db.resumes,
+            $table: $db.resume,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -9176,9 +11015,9 @@ class $$LanguagesTableOrderingComposer
   }
 }
 
-class $$LanguagesTableAnnotationComposer
-    extends Composer<_$ResumeDatabase, $LanguagesTable> {
-  $$LanguagesTableAnnotationComposer({
+class $$LanguageTableAnnotationComposer
+    extends Composer<_$ResumeDatabase, $LanguageTable> {
+  $$LanguageTableAnnotationComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -9201,20 +11040,20 @@ class $$LanguagesTableAnnotationComposer
     builder: (column) => column,
   );
 
-  $$ResumesTableAnnotationComposer get resumeId {
-    final $$ResumesTableAnnotationComposer composer = $composerBuilder(
+  $$ResumeTableAnnotationComposer get resumeId {
+    final $$ResumeTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.resumeId,
-      referencedTable: $db.resumes,
+      referencedTable: $db.resume,
       getReferencedColumn: (t) => t.id,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$ResumesTableAnnotationComposer(
+          }) => $$ResumeTableAnnotationComposer(
             $db: $db,
-            $table: $db.resumes,
+            $table: $db.resume,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -9225,32 +11064,32 @@ class $$LanguagesTableAnnotationComposer
   }
 }
 
-class $$LanguagesTableTableManager
+class $$LanguageTableTableManager
     extends
         RootTableManager<
           _$ResumeDatabase,
-          $LanguagesTable,
-          Language,
-          $$LanguagesTableFilterComposer,
-          $$LanguagesTableOrderingComposer,
-          $$LanguagesTableAnnotationComposer,
-          $$LanguagesTableCreateCompanionBuilder,
-          $$LanguagesTableUpdateCompanionBuilder,
-          (Language, $$LanguagesTableReferences),
-          Language,
+          $LanguageTable,
+          LanguageData,
+          $$LanguageTableFilterComposer,
+          $$LanguageTableOrderingComposer,
+          $$LanguageTableAnnotationComposer,
+          $$LanguageTableCreateCompanionBuilder,
+          $$LanguageTableUpdateCompanionBuilder,
+          (LanguageData, $$LanguageTableReferences),
+          LanguageData,
           PrefetchHooks Function({bool resumeId})
         > {
-  $$LanguagesTableTableManager(_$ResumeDatabase db, $LanguagesTable table)
+  $$LanguageTableTableManager(_$ResumeDatabase db, $LanguageTable table)
     : super(
         TableManagerState(
           db: db,
           table: table,
           createFilteringComposer: () =>
-              $$LanguagesTableFilterComposer($db: db, $table: table),
+              $$LanguageTableFilterComposer($db: db, $table: table),
           createOrderingComposer: () =>
-              $$LanguagesTableOrderingComposer($db: db, $table: table),
+              $$LanguageTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
-              $$LanguagesTableAnnotationComposer($db: db, $table: table),
+              $$LanguageTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<String> id = const Value.absent(),
@@ -9259,7 +11098,7 @@ class $$LanguagesTableTableManager
                 Value<String> proficiency = const Value.absent(),
                 Value<int> orderIndex = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
-              }) => LanguagesCompanion(
+              }) => LanguageCompanion(
                 id: id,
                 resumeId: resumeId,
                 name: name,
@@ -9275,7 +11114,7 @@ class $$LanguagesTableTableManager
                 required String proficiency,
                 required int orderIndex,
                 Value<int> rowid = const Value.absent(),
-              }) => LanguagesCompanion.insert(
+              }) => LanguageCompanion.insert(
                 id: id,
                 resumeId: resumeId,
                 name: name,
@@ -9287,7 +11126,7 @@ class $$LanguagesTableTableManager
               .map(
                 (e) => (
                   e.readTable(table),
-                  $$LanguagesTableReferences(db, table, e),
+                  $$LanguageTableReferences(db, table, e),
                 ),
               )
               .toList(),
@@ -9316,9 +11155,9 @@ class $$LanguagesTableTableManager
                           state.withJoin(
                                 currentTable: table,
                                 currentColumn: table.resumeId,
-                                referencedTable: $$LanguagesTableReferences
+                                referencedTable: $$LanguageTableReferences
                                     ._resumeIdTable(db),
-                                referencedColumn: $$LanguagesTableReferences
+                                referencedColumn: $$LanguageTableReferences
                                     ._resumeIdTable(db)
                                     .id,
                               )
@@ -9336,22 +11175,22 @@ class $$LanguagesTableTableManager
       );
 }
 
-typedef $$LanguagesTableProcessedTableManager =
+typedef $$LanguageTableProcessedTableManager =
     ProcessedTableManager<
       _$ResumeDatabase,
-      $LanguagesTable,
-      Language,
-      $$LanguagesTableFilterComposer,
-      $$LanguagesTableOrderingComposer,
-      $$LanguagesTableAnnotationComposer,
-      $$LanguagesTableCreateCompanionBuilder,
-      $$LanguagesTableUpdateCompanionBuilder,
-      (Language, $$LanguagesTableReferences),
-      Language,
+      $LanguageTable,
+      LanguageData,
+      $$LanguageTableFilterComposer,
+      $$LanguageTableOrderingComposer,
+      $$LanguageTableAnnotationComposer,
+      $$LanguageTableCreateCompanionBuilder,
+      $$LanguageTableUpdateCompanionBuilder,
+      (LanguageData, $$LanguageTableReferences),
+      LanguageData,
       PrefetchHooks Function({bool resumeId})
     >;
-typedef $$HobbiesTableCreateCompanionBuilder =
-    HobbiesCompanion Function({
+typedef $$HobbyTableCreateCompanionBuilder =
+    HobbyCompanion Function({
       required String id,
       required String resumeId,
       required String name,
@@ -9360,8 +11199,8 @@ typedef $$HobbiesTableCreateCompanionBuilder =
       required int orderIndex,
       Value<int> rowid,
     });
-typedef $$HobbiesTableUpdateCompanionBuilder =
-    HobbiesCompanion Function({
+typedef $$HobbyTableUpdateCompanionBuilder =
+    HobbyCompanion Function({
       Value<String> id,
       Value<String> resumeId,
       Value<String> name,
@@ -9371,19 +11210,19 @@ typedef $$HobbiesTableUpdateCompanionBuilder =
       Value<int> rowid,
     });
 
-final class $$HobbiesTableReferences
-    extends BaseReferences<_$ResumeDatabase, $HobbiesTable, Hobby> {
-  $$HobbiesTableReferences(super.$_db, super.$_table, super.$_typedResult);
+final class $$HobbyTableReferences
+    extends BaseReferences<_$ResumeDatabase, $HobbyTable, HobbyData> {
+  $$HobbyTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $ResumesTable _resumeIdTable(_$ResumeDatabase db) => db.resumes
-      .createAlias($_aliasNameGenerator(db.hobbies.resumeId, db.resumes.id));
+  static $ResumeTable _resumeIdTable(_$ResumeDatabase db) => db.resume
+      .createAlias($_aliasNameGenerator(db.hobby.resumeId, db.resume.id));
 
-  $$ResumesTableProcessedTableManager get resumeId {
+  $$ResumeTableProcessedTableManager get resumeId {
     final $_column = $_itemColumn<String>('resume_id')!;
 
-    final manager = $$ResumesTableTableManager(
+    final manager = $$ResumeTableTableManager(
       $_db,
-      $_db.resumes,
+      $_db.resume,
     ).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_resumeIdTable($_db));
     if (item == null) return manager;
@@ -9393,9 +11232,9 @@ final class $$HobbiesTableReferences
   }
 }
 
-class $$HobbiesTableFilterComposer
-    extends Composer<_$ResumeDatabase, $HobbiesTable> {
-  $$HobbiesTableFilterComposer({
+class $$HobbyTableFilterComposer
+    extends Composer<_$ResumeDatabase, $HobbyTable> {
+  $$HobbyTableFilterComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -9427,20 +11266,20 @@ class $$HobbiesTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  $$ResumesTableFilterComposer get resumeId {
-    final $$ResumesTableFilterComposer composer = $composerBuilder(
+  $$ResumeTableFilterComposer get resumeId {
+    final $$ResumeTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.resumeId,
-      referencedTable: $db.resumes,
+      referencedTable: $db.resume,
       getReferencedColumn: (t) => t.id,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$ResumesTableFilterComposer(
+          }) => $$ResumeTableFilterComposer(
             $db: $db,
-            $table: $db.resumes,
+            $table: $db.resume,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -9451,9 +11290,9 @@ class $$HobbiesTableFilterComposer
   }
 }
 
-class $$HobbiesTableOrderingComposer
-    extends Composer<_$ResumeDatabase, $HobbiesTable> {
-  $$HobbiesTableOrderingComposer({
+class $$HobbyTableOrderingComposer
+    extends Composer<_$ResumeDatabase, $HobbyTable> {
+  $$HobbyTableOrderingComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -9485,20 +11324,20 @@ class $$HobbiesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  $$ResumesTableOrderingComposer get resumeId {
-    final $$ResumesTableOrderingComposer composer = $composerBuilder(
+  $$ResumeTableOrderingComposer get resumeId {
+    final $$ResumeTableOrderingComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.resumeId,
-      referencedTable: $db.resumes,
+      referencedTable: $db.resume,
       getReferencedColumn: (t) => t.id,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$ResumesTableOrderingComposer(
+          }) => $$ResumeTableOrderingComposer(
             $db: $db,
-            $table: $db.resumes,
+            $table: $db.resume,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -9509,9 +11348,9 @@ class $$HobbiesTableOrderingComposer
   }
 }
 
-class $$HobbiesTableAnnotationComposer
-    extends Composer<_$ResumeDatabase, $HobbiesTable> {
-  $$HobbiesTableAnnotationComposer({
+class $$HobbyTableAnnotationComposer
+    extends Composer<_$ResumeDatabase, $HobbyTable> {
+  $$HobbyTableAnnotationComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -9537,20 +11376,20 @@ class $$HobbiesTableAnnotationComposer
     builder: (column) => column,
   );
 
-  $$ResumesTableAnnotationComposer get resumeId {
-    final $$ResumesTableAnnotationComposer composer = $composerBuilder(
+  $$ResumeTableAnnotationComposer get resumeId {
+    final $$ResumeTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.resumeId,
-      referencedTable: $db.resumes,
+      referencedTable: $db.resume,
       getReferencedColumn: (t) => t.id,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$ResumesTableAnnotationComposer(
+          }) => $$ResumeTableAnnotationComposer(
             $db: $db,
-            $table: $db.resumes,
+            $table: $db.resume,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -9561,32 +11400,32 @@ class $$HobbiesTableAnnotationComposer
   }
 }
 
-class $$HobbiesTableTableManager
+class $$HobbyTableTableManager
     extends
         RootTableManager<
           _$ResumeDatabase,
-          $HobbiesTable,
-          Hobby,
-          $$HobbiesTableFilterComposer,
-          $$HobbiesTableOrderingComposer,
-          $$HobbiesTableAnnotationComposer,
-          $$HobbiesTableCreateCompanionBuilder,
-          $$HobbiesTableUpdateCompanionBuilder,
-          (Hobby, $$HobbiesTableReferences),
-          Hobby,
+          $HobbyTable,
+          HobbyData,
+          $$HobbyTableFilterComposer,
+          $$HobbyTableOrderingComposer,
+          $$HobbyTableAnnotationComposer,
+          $$HobbyTableCreateCompanionBuilder,
+          $$HobbyTableUpdateCompanionBuilder,
+          (HobbyData, $$HobbyTableReferences),
+          HobbyData,
           PrefetchHooks Function({bool resumeId})
         > {
-  $$HobbiesTableTableManager(_$ResumeDatabase db, $HobbiesTable table)
+  $$HobbyTableTableManager(_$ResumeDatabase db, $HobbyTable table)
     : super(
         TableManagerState(
           db: db,
           table: table,
           createFilteringComposer: () =>
-              $$HobbiesTableFilterComposer($db: db, $table: table),
+              $$HobbyTableFilterComposer($db: db, $table: table),
           createOrderingComposer: () =>
-              $$HobbiesTableOrderingComposer($db: db, $table: table),
+              $$HobbyTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
-              $$HobbiesTableAnnotationComposer($db: db, $table: table),
+              $$HobbyTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<String> id = const Value.absent(),
@@ -9596,7 +11435,7 @@ class $$HobbiesTableTableManager
                 Value<String> category = const Value.absent(),
                 Value<int> orderIndex = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
-              }) => HobbiesCompanion(
+              }) => HobbyCompanion(
                 id: id,
                 resumeId: resumeId,
                 name: name,
@@ -9614,7 +11453,7 @@ class $$HobbiesTableTableManager
                 required String category,
                 required int orderIndex,
                 Value<int> rowid = const Value.absent(),
-              }) => HobbiesCompanion.insert(
+              }) => HobbyCompanion.insert(
                 id: id,
                 resumeId: resumeId,
                 name: name,
@@ -9625,10 +11464,8 @@ class $$HobbiesTableTableManager
               ),
           withReferenceMapper: (p0) => p0
               .map(
-                (e) => (
-                  e.readTable(table),
-                  $$HobbiesTableReferences(db, table, e),
-                ),
+                (e) =>
+                    (e.readTable(table), $$HobbyTableReferences(db, table, e)),
               )
               .toList(),
           prefetchHooksCallback: ({resumeId = false}) {
@@ -9656,9 +11493,9 @@ class $$HobbiesTableTableManager
                           state.withJoin(
                                 currentTable: table,
                                 currentColumn: table.resumeId,
-                                referencedTable: $$HobbiesTableReferences
+                                referencedTable: $$HobbyTableReferences
                                     ._resumeIdTable(db),
-                                referencedColumn: $$HobbiesTableReferences
+                                referencedColumn: $$HobbyTableReferences
                                     ._resumeIdTable(db)
                                     .id,
                               )
@@ -9676,22 +11513,22 @@ class $$HobbiesTableTableManager
       );
 }
 
-typedef $$HobbiesTableProcessedTableManager =
+typedef $$HobbyTableProcessedTableManager =
     ProcessedTableManager<
       _$ResumeDatabase,
-      $HobbiesTable,
-      Hobby,
-      $$HobbiesTableFilterComposer,
-      $$HobbiesTableOrderingComposer,
-      $$HobbiesTableAnnotationComposer,
-      $$HobbiesTableCreateCompanionBuilder,
-      $$HobbiesTableUpdateCompanionBuilder,
-      (Hobby, $$HobbiesTableReferences),
-      Hobby,
+      $HobbyTable,
+      HobbyData,
+      $$HobbyTableFilterComposer,
+      $$HobbyTableOrderingComposer,
+      $$HobbyTableAnnotationComposer,
+      $$HobbyTableCreateCompanionBuilder,
+      $$HobbyTableUpdateCompanionBuilder,
+      (HobbyData, $$HobbyTableReferences),
+      HobbyData,
       PrefetchHooks Function({bool resumeId})
     >;
-typedef $$CustomSectionsTableCreateCompanionBuilder =
-    CustomSectionsCompanion Function({
+typedef $$CustomSectionTableCreateCompanionBuilder =
+    CustomSectionCompanion Function({
       required String id,
       required String resumeId,
       required String title,
@@ -9699,8 +11536,8 @@ typedef $$CustomSectionsTableCreateCompanionBuilder =
       required int orderIndex,
       Value<int> rowid,
     });
-typedef $$CustomSectionsTableUpdateCompanionBuilder =
-    CustomSectionsCompanion Function({
+typedef $$CustomSectionTableUpdateCompanionBuilder =
+    CustomSectionCompanion Function({
       Value<String> id,
       Value<String> resumeId,
       Value<String> title,
@@ -9709,26 +11546,30 @@ typedef $$CustomSectionsTableUpdateCompanionBuilder =
       Value<int> rowid,
     });
 
-final class $$CustomSectionsTableReferences
+final class $$CustomSectionTableReferences
     extends
-        BaseReferences<_$ResumeDatabase, $CustomSectionsTable, CustomSection> {
-  $$CustomSectionsTableReferences(
+        BaseReferences<
+          _$ResumeDatabase,
+          $CustomSectionTable,
+          CustomSectionData
+        > {
+  $$CustomSectionTableReferences(
     super.$_db,
     super.$_table,
     super.$_typedResult,
   );
 
-  static $ResumesTable _resumeIdTable(_$ResumeDatabase db) =>
-      db.resumes.createAlias(
-        $_aliasNameGenerator(db.customSections.resumeId, db.resumes.id),
+  static $ResumeTable _resumeIdTable(_$ResumeDatabase db) =>
+      db.resume.createAlias(
+        $_aliasNameGenerator(db.customSection.resumeId, db.resume.id),
       );
 
-  $$ResumesTableProcessedTableManager get resumeId {
+  $$ResumeTableProcessedTableManager get resumeId {
     final $_column = $_itemColumn<String>('resume_id')!;
 
-    final manager = $$ResumesTableTableManager(
+    final manager = $$ResumeTableTableManager(
       $_db,
-      $_db.resumes,
+      $_db.resume,
     ).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_resumeIdTable($_db));
     if (item == null) return manager;
@@ -9738,9 +11579,9 @@ final class $$CustomSectionsTableReferences
   }
 }
 
-class $$CustomSectionsTableFilterComposer
-    extends Composer<_$ResumeDatabase, $CustomSectionsTable> {
-  $$CustomSectionsTableFilterComposer({
+class $$CustomSectionTableFilterComposer
+    extends Composer<_$ResumeDatabase, $CustomSectionTable> {
+  $$CustomSectionTableFilterComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -9767,20 +11608,20 @@ class $$CustomSectionsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  $$ResumesTableFilterComposer get resumeId {
-    final $$ResumesTableFilterComposer composer = $composerBuilder(
+  $$ResumeTableFilterComposer get resumeId {
+    final $$ResumeTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.resumeId,
-      referencedTable: $db.resumes,
+      referencedTable: $db.resume,
       getReferencedColumn: (t) => t.id,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$ResumesTableFilterComposer(
+          }) => $$ResumeTableFilterComposer(
             $db: $db,
-            $table: $db.resumes,
+            $table: $db.resume,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -9791,9 +11632,9 @@ class $$CustomSectionsTableFilterComposer
   }
 }
 
-class $$CustomSectionsTableOrderingComposer
-    extends Composer<_$ResumeDatabase, $CustomSectionsTable> {
-  $$CustomSectionsTableOrderingComposer({
+class $$CustomSectionTableOrderingComposer
+    extends Composer<_$ResumeDatabase, $CustomSectionTable> {
+  $$CustomSectionTableOrderingComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -9820,20 +11661,20 @@ class $$CustomSectionsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  $$ResumesTableOrderingComposer get resumeId {
-    final $$ResumesTableOrderingComposer composer = $composerBuilder(
+  $$ResumeTableOrderingComposer get resumeId {
+    final $$ResumeTableOrderingComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.resumeId,
-      referencedTable: $db.resumes,
+      referencedTable: $db.resume,
       getReferencedColumn: (t) => t.id,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$ResumesTableOrderingComposer(
+          }) => $$ResumeTableOrderingComposer(
             $db: $db,
-            $table: $db.resumes,
+            $table: $db.resume,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -9844,9 +11685,9 @@ class $$CustomSectionsTableOrderingComposer
   }
 }
 
-class $$CustomSectionsTableAnnotationComposer
-    extends Composer<_$ResumeDatabase, $CustomSectionsTable> {
-  $$CustomSectionsTableAnnotationComposer({
+class $$CustomSectionTableAnnotationComposer
+    extends Composer<_$ResumeDatabase, $CustomSectionTable> {
+  $$CustomSectionTableAnnotationComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -9867,20 +11708,20 @@ class $$CustomSectionsTableAnnotationComposer
     builder: (column) => column,
   );
 
-  $$ResumesTableAnnotationComposer get resumeId {
-    final $$ResumesTableAnnotationComposer composer = $composerBuilder(
+  $$ResumeTableAnnotationComposer get resumeId {
+    final $$ResumeTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.resumeId,
-      referencedTable: $db.resumes,
+      referencedTable: $db.resume,
       getReferencedColumn: (t) => t.id,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$ResumesTableAnnotationComposer(
+          }) => $$ResumeTableAnnotationComposer(
             $db: $db,
-            $table: $db.resumes,
+            $table: $db.resume,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -9891,34 +11732,34 @@ class $$CustomSectionsTableAnnotationComposer
   }
 }
 
-class $$CustomSectionsTableTableManager
+class $$CustomSectionTableTableManager
     extends
         RootTableManager<
           _$ResumeDatabase,
-          $CustomSectionsTable,
-          CustomSection,
-          $$CustomSectionsTableFilterComposer,
-          $$CustomSectionsTableOrderingComposer,
-          $$CustomSectionsTableAnnotationComposer,
-          $$CustomSectionsTableCreateCompanionBuilder,
-          $$CustomSectionsTableUpdateCompanionBuilder,
-          (CustomSection, $$CustomSectionsTableReferences),
-          CustomSection,
+          $CustomSectionTable,
+          CustomSectionData,
+          $$CustomSectionTableFilterComposer,
+          $$CustomSectionTableOrderingComposer,
+          $$CustomSectionTableAnnotationComposer,
+          $$CustomSectionTableCreateCompanionBuilder,
+          $$CustomSectionTableUpdateCompanionBuilder,
+          (CustomSectionData, $$CustomSectionTableReferences),
+          CustomSectionData,
           PrefetchHooks Function({bool resumeId})
         > {
-  $$CustomSectionsTableTableManager(
+  $$CustomSectionTableTableManager(
     _$ResumeDatabase db,
-    $CustomSectionsTable table,
+    $CustomSectionTable table,
   ) : super(
         TableManagerState(
           db: db,
           table: table,
           createFilteringComposer: () =>
-              $$CustomSectionsTableFilterComposer($db: db, $table: table),
+              $$CustomSectionTableFilterComposer($db: db, $table: table),
           createOrderingComposer: () =>
-              $$CustomSectionsTableOrderingComposer($db: db, $table: table),
+              $$CustomSectionTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
-              $$CustomSectionsTableAnnotationComposer($db: db, $table: table),
+              $$CustomSectionTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<String> id = const Value.absent(),
@@ -9927,7 +11768,7 @@ class $$CustomSectionsTableTableManager
                 Value<String> content = const Value.absent(),
                 Value<int> orderIndex = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
-              }) => CustomSectionsCompanion(
+              }) => CustomSectionCompanion(
                 id: id,
                 resumeId: resumeId,
                 title: title,
@@ -9943,7 +11784,7 @@ class $$CustomSectionsTableTableManager
                 required String content,
                 required int orderIndex,
                 Value<int> rowid = const Value.absent(),
-              }) => CustomSectionsCompanion.insert(
+              }) => CustomSectionCompanion.insert(
                 id: id,
                 resumeId: resumeId,
                 title: title,
@@ -9955,7 +11796,7 @@ class $$CustomSectionsTableTableManager
               .map(
                 (e) => (
                   e.readTable(table),
-                  $$CustomSectionsTableReferences(db, table, e),
+                  $$CustomSectionTableReferences(db, table, e),
                 ),
               )
               .toList(),
@@ -9984,12 +11825,11 @@ class $$CustomSectionsTableTableManager
                           state.withJoin(
                                 currentTable: table,
                                 currentColumn: table.resumeId,
-                                referencedTable: $$CustomSectionsTableReferences
+                                referencedTable: $$CustomSectionTableReferences
                                     ._resumeIdTable(db),
-                                referencedColumn:
-                                    $$CustomSectionsTableReferences
-                                        ._resumeIdTable(db)
-                                        .id,
+                                referencedColumn: $$CustomSectionTableReferences
+                                    ._resumeIdTable(db)
+                                    .id,
                               )
                               as T;
                     }
@@ -10005,42 +11845,1138 @@ class $$CustomSectionsTableTableManager
       );
 }
 
-typedef $$CustomSectionsTableProcessedTableManager =
+typedef $$CustomSectionTableProcessedTableManager =
     ProcessedTableManager<
       _$ResumeDatabase,
-      $CustomSectionsTable,
-      CustomSection,
-      $$CustomSectionsTableFilterComposer,
-      $$CustomSectionsTableOrderingComposer,
-      $$CustomSectionsTableAnnotationComposer,
-      $$CustomSectionsTableCreateCompanionBuilder,
-      $$CustomSectionsTableUpdateCompanionBuilder,
-      (CustomSection, $$CustomSectionsTableReferences),
-      CustomSection,
+      $CustomSectionTable,
+      CustomSectionData,
+      $$CustomSectionTableFilterComposer,
+      $$CustomSectionTableOrderingComposer,
+      $$CustomSectionTableAnnotationComposer,
+      $$CustomSectionTableCreateCompanionBuilder,
+      $$CustomSectionTableUpdateCompanionBuilder,
+      (CustomSectionData, $$CustomSectionTableReferences),
+      CustomSectionData,
+      PrefetchHooks Function({bool resumeId})
+    >;
+typedef $$ReferenceTableCreateCompanionBuilder =
+    ReferenceCompanion Function({
+      required String id,
+      required String resumeId,
+      required String name,
+      required String position,
+      required String company,
+      required String email,
+      required String phone,
+      required int orderIndex,
+      Value<int> rowid,
+    });
+typedef $$ReferenceTableUpdateCompanionBuilder =
+    ReferenceCompanion Function({
+      Value<String> id,
+      Value<String> resumeId,
+      Value<String> name,
+      Value<String> position,
+      Value<String> company,
+      Value<String> email,
+      Value<String> phone,
+      Value<int> orderIndex,
+      Value<int> rowid,
+    });
+
+final class $$ReferenceTableReferences
+    extends BaseReferences<_$ResumeDatabase, $ReferenceTable, ReferenceData> {
+  $$ReferenceTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $ResumeTable _resumeIdTable(_$ResumeDatabase db) => db.resume
+      .createAlias($_aliasNameGenerator(db.reference.resumeId, db.resume.id));
+
+  $$ResumeTableProcessedTableManager get resumeId {
+    final $_column = $_itemColumn<String>('resume_id')!;
+
+    final manager = $$ResumeTableTableManager(
+      $_db,
+      $_db.resume,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_resumeIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$ReferenceTableFilterComposer
+    extends Composer<_$ResumeDatabase, $ReferenceTable> {
+  $$ReferenceTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get company => $composableBuilder(
+    column: $table.company,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get email => $composableBuilder(
+    column: $table.email,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get phone => $composableBuilder(
+    column: $table.phone,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get orderIndex => $composableBuilder(
+    column: $table.orderIndex,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ResumeTableFilterComposer get resumeId {
+    final $$ResumeTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.resumeId,
+      referencedTable: $db.resume,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ResumeTableFilterComposer(
+            $db: $db,
+            $table: $db.resume,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ReferenceTableOrderingComposer
+    extends Composer<_$ResumeDatabase, $ReferenceTable> {
+  $$ReferenceTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get company => $composableBuilder(
+    column: $table.company,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get email => $composableBuilder(
+    column: $table.email,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get phone => $composableBuilder(
+    column: $table.phone,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get orderIndex => $composableBuilder(
+    column: $table.orderIndex,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ResumeTableOrderingComposer get resumeId {
+    final $$ResumeTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.resumeId,
+      referencedTable: $db.resume,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ResumeTableOrderingComposer(
+            $db: $db,
+            $table: $db.resume,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ReferenceTableAnnotationComposer
+    extends Composer<_$ResumeDatabase, $ReferenceTable> {
+  $$ReferenceTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => column);
+
+  GeneratedColumn<String> get company =>
+      $composableBuilder(column: $table.company, builder: (column) => column);
+
+  GeneratedColumn<String> get email =>
+      $composableBuilder(column: $table.email, builder: (column) => column);
+
+  GeneratedColumn<String> get phone =>
+      $composableBuilder(column: $table.phone, builder: (column) => column);
+
+  GeneratedColumn<int> get orderIndex => $composableBuilder(
+    column: $table.orderIndex,
+    builder: (column) => column,
+  );
+
+  $$ResumeTableAnnotationComposer get resumeId {
+    final $$ResumeTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.resumeId,
+      referencedTable: $db.resume,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ResumeTableAnnotationComposer(
+            $db: $db,
+            $table: $db.resume,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ReferenceTableTableManager
+    extends
+        RootTableManager<
+          _$ResumeDatabase,
+          $ReferenceTable,
+          ReferenceData,
+          $$ReferenceTableFilterComposer,
+          $$ReferenceTableOrderingComposer,
+          $$ReferenceTableAnnotationComposer,
+          $$ReferenceTableCreateCompanionBuilder,
+          $$ReferenceTableUpdateCompanionBuilder,
+          (ReferenceData, $$ReferenceTableReferences),
+          ReferenceData,
+          PrefetchHooks Function({bool resumeId})
+        > {
+  $$ReferenceTableTableManager(_$ResumeDatabase db, $ReferenceTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ReferenceTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ReferenceTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ReferenceTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> resumeId = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String> position = const Value.absent(),
+                Value<String> company = const Value.absent(),
+                Value<String> email = const Value.absent(),
+                Value<String> phone = const Value.absent(),
+                Value<int> orderIndex = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ReferenceCompanion(
+                id: id,
+                resumeId: resumeId,
+                name: name,
+                position: position,
+                company: company,
+                email: email,
+                phone: phone,
+                orderIndex: orderIndex,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String resumeId,
+                required String name,
+                required String position,
+                required String company,
+                required String email,
+                required String phone,
+                required int orderIndex,
+                Value<int> rowid = const Value.absent(),
+              }) => ReferenceCompanion.insert(
+                id: id,
+                resumeId: resumeId,
+                name: name,
+                position: position,
+                company: company,
+                email: email,
+                phone: phone,
+                orderIndex: orderIndex,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$ReferenceTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({resumeId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (resumeId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.resumeId,
+                                referencedTable: $$ReferenceTableReferences
+                                    ._resumeIdTable(db),
+                                referencedColumn: $$ReferenceTableReferences
+                                    ._resumeIdTable(db)
+                                    .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ReferenceTableProcessedTableManager =
+    ProcessedTableManager<
+      _$ResumeDatabase,
+      $ReferenceTable,
+      ReferenceData,
+      $$ReferenceTableFilterComposer,
+      $$ReferenceTableOrderingComposer,
+      $$ReferenceTableAnnotationComposer,
+      $$ReferenceTableCreateCompanionBuilder,
+      $$ReferenceTableUpdateCompanionBuilder,
+      (ReferenceData, $$ReferenceTableReferences),
+      ReferenceData,
+      PrefetchHooks Function({bool resumeId})
+    >;
+typedef $$CourseTableCreateCompanionBuilder =
+    CourseCompanion Function({
+      required String id,
+      required String resumeId,
+      required String name,
+      required String institution,
+      required DateTime completionDate,
+      Value<String?> description,
+      Value<String?> certificateUrl,
+      required int orderIndex,
+      Value<int> rowid,
+    });
+typedef $$CourseTableUpdateCompanionBuilder =
+    CourseCompanion Function({
+      Value<String> id,
+      Value<String> resumeId,
+      Value<String> name,
+      Value<String> institution,
+      Value<DateTime> completionDate,
+      Value<String?> description,
+      Value<String?> certificateUrl,
+      Value<int> orderIndex,
+      Value<int> rowid,
+    });
+
+final class $$CourseTableReferences
+    extends BaseReferences<_$ResumeDatabase, $CourseTable, CourseData> {
+  $$CourseTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $ResumeTable _resumeIdTable(_$ResumeDatabase db) => db.resume
+      .createAlias($_aliasNameGenerator(db.course.resumeId, db.resume.id));
+
+  $$ResumeTableProcessedTableManager get resumeId {
+    final $_column = $_itemColumn<String>('resume_id')!;
+
+    final manager = $$ResumeTableTableManager(
+      $_db,
+      $_db.resume,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_resumeIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$CourseTableFilterComposer
+    extends Composer<_$ResumeDatabase, $CourseTable> {
+  $$CourseTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get institution => $composableBuilder(
+    column: $table.institution,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get completionDate => $composableBuilder(
+    column: $table.completionDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get certificateUrl => $composableBuilder(
+    column: $table.certificateUrl,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get orderIndex => $composableBuilder(
+    column: $table.orderIndex,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ResumeTableFilterComposer get resumeId {
+    final $$ResumeTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.resumeId,
+      referencedTable: $db.resume,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ResumeTableFilterComposer(
+            $db: $db,
+            $table: $db.resume,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$CourseTableOrderingComposer
+    extends Composer<_$ResumeDatabase, $CourseTable> {
+  $$CourseTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get institution => $composableBuilder(
+    column: $table.institution,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get completionDate => $composableBuilder(
+    column: $table.completionDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get certificateUrl => $composableBuilder(
+    column: $table.certificateUrl,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get orderIndex => $composableBuilder(
+    column: $table.orderIndex,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ResumeTableOrderingComposer get resumeId {
+    final $$ResumeTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.resumeId,
+      referencedTable: $db.resume,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ResumeTableOrderingComposer(
+            $db: $db,
+            $table: $db.resume,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$CourseTableAnnotationComposer
+    extends Composer<_$ResumeDatabase, $CourseTable> {
+  $$CourseTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get institution => $composableBuilder(
+    column: $table.institution,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get completionDate => $composableBuilder(
+    column: $table.completionDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get certificateUrl => $composableBuilder(
+    column: $table.certificateUrl,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get orderIndex => $composableBuilder(
+    column: $table.orderIndex,
+    builder: (column) => column,
+  );
+
+  $$ResumeTableAnnotationComposer get resumeId {
+    final $$ResumeTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.resumeId,
+      referencedTable: $db.resume,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ResumeTableAnnotationComposer(
+            $db: $db,
+            $table: $db.resume,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$CourseTableTableManager
+    extends
+        RootTableManager<
+          _$ResumeDatabase,
+          $CourseTable,
+          CourseData,
+          $$CourseTableFilterComposer,
+          $$CourseTableOrderingComposer,
+          $$CourseTableAnnotationComposer,
+          $$CourseTableCreateCompanionBuilder,
+          $$CourseTableUpdateCompanionBuilder,
+          (CourseData, $$CourseTableReferences),
+          CourseData,
+          PrefetchHooks Function({bool resumeId})
+        > {
+  $$CourseTableTableManager(_$ResumeDatabase db, $CourseTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CourseTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CourseTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CourseTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> resumeId = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String> institution = const Value.absent(),
+                Value<DateTime> completionDate = const Value.absent(),
+                Value<String?> description = const Value.absent(),
+                Value<String?> certificateUrl = const Value.absent(),
+                Value<int> orderIndex = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CourseCompanion(
+                id: id,
+                resumeId: resumeId,
+                name: name,
+                institution: institution,
+                completionDate: completionDate,
+                description: description,
+                certificateUrl: certificateUrl,
+                orderIndex: orderIndex,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String resumeId,
+                required String name,
+                required String institution,
+                required DateTime completionDate,
+                Value<String?> description = const Value.absent(),
+                Value<String?> certificateUrl = const Value.absent(),
+                required int orderIndex,
+                Value<int> rowid = const Value.absent(),
+              }) => CourseCompanion.insert(
+                id: id,
+                resumeId: resumeId,
+                name: name,
+                institution: institution,
+                completionDate: completionDate,
+                description: description,
+                certificateUrl: certificateUrl,
+                orderIndex: orderIndex,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) =>
+                    (e.readTable(table), $$CourseTableReferences(db, table, e)),
+              )
+              .toList(),
+          prefetchHooksCallback: ({resumeId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (resumeId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.resumeId,
+                                referencedTable: $$CourseTableReferences
+                                    ._resumeIdTable(db),
+                                referencedColumn: $$CourseTableReferences
+                                    ._resumeIdTable(db)
+                                    .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$CourseTableProcessedTableManager =
+    ProcessedTableManager<
+      _$ResumeDatabase,
+      $CourseTable,
+      CourseData,
+      $$CourseTableFilterComposer,
+      $$CourseTableOrderingComposer,
+      $$CourseTableAnnotationComposer,
+      $$CourseTableCreateCompanionBuilder,
+      $$CourseTableUpdateCompanionBuilder,
+      (CourseData, $$CourseTableReferences),
+      CourseData,
+      PrefetchHooks Function({bool resumeId})
+    >;
+typedef $$WebsiteSocialTableCreateCompanionBuilder =
+    WebsiteSocialCompanion Function({
+      required String id,
+      required String resumeId,
+      required String label,
+      required String url,
+      required int orderIndex,
+      Value<int> rowid,
+    });
+typedef $$WebsiteSocialTableUpdateCompanionBuilder =
+    WebsiteSocialCompanion Function({
+      Value<String> id,
+      Value<String> resumeId,
+      Value<String> label,
+      Value<String> url,
+      Value<int> orderIndex,
+      Value<int> rowid,
+    });
+
+final class $$WebsiteSocialTableReferences
+    extends
+        BaseReferences<
+          _$ResumeDatabase,
+          $WebsiteSocialTable,
+          WebsiteSocialData
+        > {
+  $$WebsiteSocialTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $ResumeTable _resumeIdTable(_$ResumeDatabase db) =>
+      db.resume.createAlias(
+        $_aliasNameGenerator(db.websiteSocial.resumeId, db.resume.id),
+      );
+
+  $$ResumeTableProcessedTableManager get resumeId {
+    final $_column = $_itemColumn<String>('resume_id')!;
+
+    final manager = $$ResumeTableTableManager(
+      $_db,
+      $_db.resume,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_resumeIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$WebsiteSocialTableFilterComposer
+    extends Composer<_$ResumeDatabase, $WebsiteSocialTable> {
+  $$WebsiteSocialTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get label => $composableBuilder(
+    column: $table.label,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get url => $composableBuilder(
+    column: $table.url,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get orderIndex => $composableBuilder(
+    column: $table.orderIndex,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ResumeTableFilterComposer get resumeId {
+    final $$ResumeTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.resumeId,
+      referencedTable: $db.resume,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ResumeTableFilterComposer(
+            $db: $db,
+            $table: $db.resume,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$WebsiteSocialTableOrderingComposer
+    extends Composer<_$ResumeDatabase, $WebsiteSocialTable> {
+  $$WebsiteSocialTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get label => $composableBuilder(
+    column: $table.label,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get url => $composableBuilder(
+    column: $table.url,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get orderIndex => $composableBuilder(
+    column: $table.orderIndex,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ResumeTableOrderingComposer get resumeId {
+    final $$ResumeTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.resumeId,
+      referencedTable: $db.resume,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ResumeTableOrderingComposer(
+            $db: $db,
+            $table: $db.resume,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$WebsiteSocialTableAnnotationComposer
+    extends Composer<_$ResumeDatabase, $WebsiteSocialTable> {
+  $$WebsiteSocialTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get label =>
+      $composableBuilder(column: $table.label, builder: (column) => column);
+
+  GeneratedColumn<String> get url =>
+      $composableBuilder(column: $table.url, builder: (column) => column);
+
+  GeneratedColumn<int> get orderIndex => $composableBuilder(
+    column: $table.orderIndex,
+    builder: (column) => column,
+  );
+
+  $$ResumeTableAnnotationComposer get resumeId {
+    final $$ResumeTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.resumeId,
+      referencedTable: $db.resume,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ResumeTableAnnotationComposer(
+            $db: $db,
+            $table: $db.resume,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$WebsiteSocialTableTableManager
+    extends
+        RootTableManager<
+          _$ResumeDatabase,
+          $WebsiteSocialTable,
+          WebsiteSocialData,
+          $$WebsiteSocialTableFilterComposer,
+          $$WebsiteSocialTableOrderingComposer,
+          $$WebsiteSocialTableAnnotationComposer,
+          $$WebsiteSocialTableCreateCompanionBuilder,
+          $$WebsiteSocialTableUpdateCompanionBuilder,
+          (WebsiteSocialData, $$WebsiteSocialTableReferences),
+          WebsiteSocialData,
+          PrefetchHooks Function({bool resumeId})
+        > {
+  $$WebsiteSocialTableTableManager(
+    _$ResumeDatabase db,
+    $WebsiteSocialTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$WebsiteSocialTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$WebsiteSocialTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$WebsiteSocialTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> resumeId = const Value.absent(),
+                Value<String> label = const Value.absent(),
+                Value<String> url = const Value.absent(),
+                Value<int> orderIndex = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => WebsiteSocialCompanion(
+                id: id,
+                resumeId: resumeId,
+                label: label,
+                url: url,
+                orderIndex: orderIndex,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String resumeId,
+                required String label,
+                required String url,
+                required int orderIndex,
+                Value<int> rowid = const Value.absent(),
+              }) => WebsiteSocialCompanion.insert(
+                id: id,
+                resumeId: resumeId,
+                label: label,
+                url: url,
+                orderIndex: orderIndex,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$WebsiteSocialTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({resumeId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (resumeId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.resumeId,
+                                referencedTable: $$WebsiteSocialTableReferences
+                                    ._resumeIdTable(db),
+                                referencedColumn: $$WebsiteSocialTableReferences
+                                    ._resumeIdTable(db)
+                                    .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$WebsiteSocialTableProcessedTableManager =
+    ProcessedTableManager<
+      _$ResumeDatabase,
+      $WebsiteSocialTable,
+      WebsiteSocialData,
+      $$WebsiteSocialTableFilterComposer,
+      $$WebsiteSocialTableOrderingComposer,
+      $$WebsiteSocialTableAnnotationComposer,
+      $$WebsiteSocialTableCreateCompanionBuilder,
+      $$WebsiteSocialTableUpdateCompanionBuilder,
+      (WebsiteSocialData, $$WebsiteSocialTableReferences),
+      WebsiteSocialData,
       PrefetchHooks Function({bool resumeId})
     >;
 
 class $ResumeDatabaseManager {
   final _$ResumeDatabase _db;
   $ResumeDatabaseManager(this._db);
-  $$ResumesTableTableManager get resumes =>
-      $$ResumesTableTableManager(_db, _db.resumes);
+  $$ResumeTableTableManager get resume =>
+      $$ResumeTableTableManager(_db, _db.resume);
   $$PersonalInfoTableTableManager get personalInfo =>
       $$PersonalInfoTableTableManager(_db, _db.personalInfo);
   $$ExperienceTableTableManager get experience =>
       $$ExperienceTableTableManager(_db, _db.experience);
   $$EducationTableTableManager get education =>
       $$EducationTableTableManager(_db, _db.education);
-  $$SkillsTableTableManager get skills =>
-      $$SkillsTableTableManager(_db, _db.skills);
-  $$ProjectsTableTableManager get projects =>
-      $$ProjectsTableTableManager(_db, _db.projects);
-  $$CertificationsTableTableManager get certifications =>
-      $$CertificationsTableTableManager(_db, _db.certifications);
-  $$LanguagesTableTableManager get languages =>
-      $$LanguagesTableTableManager(_db, _db.languages);
-  $$HobbiesTableTableManager get hobbies =>
-      $$HobbiesTableTableManager(_db, _db.hobbies);
-  $$CustomSectionsTableTableManager get customSections =>
-      $$CustomSectionsTableTableManager(_db, _db.customSections);
+  $$SkillTableTableManager get skill =>
+      $$SkillTableTableManager(_db, _db.skill);
+  $$ProjectTableTableManager get project =>
+      $$ProjectTableTableManager(_db, _db.project);
+  $$CertificationTableTableManager get certification =>
+      $$CertificationTableTableManager(_db, _db.certification);
+  $$LanguageTableTableManager get language =>
+      $$LanguageTableTableManager(_db, _db.language);
+  $$HobbyTableTableManager get hobby =>
+      $$HobbyTableTableManager(_db, _db.hobby);
+  $$CustomSectionTableTableManager get customSection =>
+      $$CustomSectionTableTableManager(_db, _db.customSection);
+  $$ReferenceTableTableManager get reference =>
+      $$ReferenceTableTableManager(_db, _db.reference);
+  $$CourseTableTableManager get course =>
+      $$CourseTableTableManager(_db, _db.course);
+  $$WebsiteSocialTableTableManager get websiteSocial =>
+      $$WebsiteSocialTableTableManager(_db, _db.websiteSocial);
 }
